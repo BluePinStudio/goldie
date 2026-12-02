@@ -111,8 +111,8 @@
         "5mm": { "silver": 70, "gold-10k": 95, "gold-14k": 100, "gold-18k": 105, "platinum": 105 },
         "8mm": { "silver": 75, "gold-10k": 105, "gold-14k": 110, "gold-18k": 115, "platinum": 115 }
       },
-      "quick-polish": 25,
-      "refinish": 50,
+      "quick-polish": 20,
+      "refinish": 40,
       "refinish-rhodium": 85,
       "rhodium-with-repair": 65,
       "retip-prongs": {

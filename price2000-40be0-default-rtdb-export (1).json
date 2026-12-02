@@ -1,0 +1,5902 @@
+{
+  "activity": {
+    "4oPLGoRLsyQGUa0NgzoJl1Bt91F3": {
+      "jobBagsInspected": 0,
+      "lastRecordedLogin": "Mon, 30 Nov 2026 15:12:56 GMT",
+      "lastUsedAt": 1796052263506,
+      "loginEvents": {
+        "-P6kbscAkH74eCyKKoBg": 1795038238000,
+        "-P6klGdOch14VCTxpgwQ": 1795040811000,
+        "-P6omu89Fpzt-eDZ_b7e": 1795108348000,
+        "-P6yZ6uOgo6wm8qMC9hA": 1795272244000,
+        "-P6zhHOF9_0xxwDN9Inb": 1795291423000,
+        "-P7CuyxDdN000PZpc1Wb": 1795529895000,
+        "-P7I3N1Lt-G1JUdkDHOB": 1795616243000,
+        "-P7NMQHXLOSDa6Yk5Qy1": 1795705123000,
+        "-P7Y54QcX8PXDKI7HCYr": 1795885127000,
+        "-P7YMk8jf911TOdIWNLG": 1795889758000,
+        "-P7h01U2twY80-apHFSQ": 1796051576000
+      },
+      "loginsLast31Days": 11,
+      "loginsLast7Days": 6
+    },
+    "MJ82Lugy2jZWQtTEHKsMBQCVo9W2": {
+      "jobBagsInspected": 0,
+      "lastRecordedLogin": "Sat, 14 Nov 2026 14:41:15 GMT",
+      "lastUsedAt": 1795810969874,
+      "loginEvents": {
+        "-P6fYGtSR9f2bFziJ4pN": 1794667275000
+      },
+      "loginsLast31Days": 1,
+      "loginsLast7Days": 0
+    },
+    "ksZwFqi0mCWa7NqX4T5sxwb3VGu2": {
+      "jobBagsInspected": 1,
+      "lastRecordedLogin": "Wed, 02 Dec 2026 16:16:26 GMT",
+      "lastUsedAt": 1796229037804,
+      "loginEvents": {
+        "-P6YIHcKERIhGQaJlnf-": 1794813636000,
+        "-P6dw2SWeURUSxOy7Nak": 1794926196000,
+        "-P6ejV88jGqGyPGUhkI-": 1794939683000,
+        "-P6fZWTYlB-hz065NQLF": 1794953491000,
+        "-P6hlOeBWNuJ1HGP5sBI": 1794990512000,
+        "-P6ktn8cKJvevQCVBLos": 1795043044648,
+        "-P6kz1Gs18l0Syyy5Kx7": 1795044417311,
+        "-P6l1T8hdEkX8eZLOVac": 1795045319000,
+        "-P6l2H6H3rGNqc0A_fUS": 1795045531000,
+        "-P6ojO-rQbxNyn2nG4qe": 1795107425000,
+        "-P6q39_cME5XiE1EBPte": 1795129648000,
+        "-P6tHY7nPmzv5RTCe9uP": 1795183751000,
+        "-P6upZHxVpLP6U0E7Zux": 1795209708000,
+        "-P6vCfVFdttvpc_iMn7L": 1795216029000,
+        "-P6ya55D9Pm4H8Xu4Lof": 1795272761000,
+        "-P6z4uGfXGA7MIbjowSF": 1795281099000,
+        "-P73a4tMgXiMhab7Pjk5": 1795373423000,
+        "-P7CuBrMbjWKKSSl86W3": 1795529690000,
+        "-P7D-MeBNAV0SKEJ_ewr": 1795531307000,
+        "-P7I9eIKiuA7L5uLBLh4": 1795617890000,
+        "-P7KCXm5D38HMR79uVBj": 1795652200000,
+        "-P7M1UN3Sb5OdVVBP-tp": 1795682857000,
+        "-P7SbZ_RK3YjBiQyoDkO": 1795793241000,
+        "-P7XiHhNUYA65MrRO6Qo": 1795878889000,
+        "-P7r9hGQUxmhXIjEduO6": 1796221883000,
+        "-P7rZ5VnhGy8nBlvDPNG": 1796228186000
+      },
+      "loginsLast31Days": 26,
+      "loginsLast7Days": 6
+    },
+    "pH6BQIbKTnXIbgXuZS23eN7CqE82": {
+      "jobBagsInspected": 3,
+      "lastRecordedLogin": "Wed, 18 Nov 2026 23:06:27 GMT",
+      "lastUsedAt": 1795044385939,
+      "loginEvents": {
+        "-P6ks0TZiE5Jn7l-ejDm": 1795042555000,
+        "-P6kuKi2cjnKbSUy6Adv": 1795043186237
+      },
+      "loginsLast31Days": 2,
+      "loginsLast7Days": 2
+    }
+  },
+  "activityDetails": {
+    "4oPLGoRLsyQGUa0NgzoJl1Bt91F3": {
+      "calendarDaysViewed": {
+        "2026-11-17": 1796052181850,
+        "2026-11-18": 1796052137408,
+        "2026-11-19": 1795291438769,
+        "2026-11-20": 1795543428582,
+        "2026-11-21": 1796051909754,
+        "2026-11-24": 1796052263506,
+        "2026-11-25": 1796052258986,
+        "2026-11-26": 1796052254873,
+        "2026-11-27": 1796052240721,
+        "2026-11-28": 1796052209627
+      }
+    },
+    "ksZwFqi0mCWa7NqX4T5sxwb3VGu2": {
+      "calendarDaysViewed": {
+        "2026-11-10": 1795045501479,
+        "2026-11-11": 1795045747194,
+        "2026-11-14": 1794819944684,
+        "2026-11-16": 1794819024835,
+        "2026-11-17": 1795212821884,
+        "2026-11-18": 1795107467065,
+        "2026-11-19": 1795183759591,
+        "2026-11-20": 1795281167865,
+        "2026-11-21": 1795531310503,
+        "2026-11-22": 1795045365450,
+        "2026-11-24": 1795682308560,
+        "2026-11-25": 1795682880574,
+        "2026-11-27": 1795793280585,
+        "2027-05-09": 1795045766066,
+        "2027-05-20": 1795045763899,
+        "2027-05-24": 1795045767624,
+        "2027-05-25": 1795045303961
+      },
+      "inspectedJobBags": {
+        "2026-11-20": {
+          "-P6upHXFTrLtu1o_olAa": {
+            "lastInspectedAt": 1795730551357,
+            "reference": "107596-1"
+          }
+        }
+      }
+    },
+    "pH6BQIbKTnXIbgXuZS23eN7CqE82": {
+      "calendarDaysViewed": {
+        "2026-11-11": 1795044300117,
+        "2026-11-17": 1795044385520,
+        "2026-11-18": 1795044385939,
+        "2026-11-19": 1795044343458,
+        "2026-11-24": 1795043194035
+      },
+      "inspectedJobBags": {
+        "2026-11-17": {
+          "-P6faGJos4XiYeBTSLYl": {
+            "lastInspectedAt": 1795044019151,
+            "reference": "104100-1"
+          }
+        },
+        "2026-11-18": {
+          "-P6kjRsGvTvYPvMGnHzB": {
+            "lastInspectedAt": 1795044317776,
+            "reference": "108800-1"
+          }
+        }
+      }
+    }
+  },
+  "days": {
+    "2026-11-17": {
+      "bags": {
+        "-P6eKBLHlN3sIAxnEhkP": {
+          "createdAt": 1794932786565,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "deleted": true,
+          "goldColourName": "Yellow gold",
+          "id": "-P6eKBLHlN3sIAxnEhkP",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "12344",
+          "repairTimeMinutes": 100,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 290,
+              "id": "full-shank",
+              "name": "Half-shank replacement",
+              "price": 290,
+              "quantity": 1,
+              "quantityLabel": "Sizes"
+            }
+          ],
+          "total": 290,
+          "type": "ring",
+          "widthName": "3 mm"
+        },
+        "-P6ejYkrLgx_OaFHgKT8": {
+          "createdAt": 1794939698216,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "deleted": true,
+          "goldColourName": "Yellow gold",
+          "id": "-P6ejYkrLgx_OaFHgKT8",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "123",
+          "repairTimeMinutes": 1,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 290,
+              "id": "full-shank",
+              "name": "Half-shank replacement",
+              "price": 290,
+              "quantity": 1,
+              "quantityLabel": "Sizes"
+            }
+          ],
+          "total": 290,
+          "type": "ring",
+          "widthName": "3 mm"
+        },
+        "-P6ejnUEsuMnDGCOKcop": {
+          "createdAt": 1794939762625,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6ejnUEsuMnDGCOKcop",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "Remove engraving and add engraving18 characters",
+          "reference": "108163",
+          "repairTimeMinutes": 100,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 90,
+              "id": "other",
+              "name": "Pewter star",
+              "price": 90,
+              "quantity": 1
+            }
+          ],
+          "total": 90,
+          "type": "ring",
+          "widthName": "3 mm"
+        },
+        "-P6et14tf2AeYYUgOtYV": {
+          "createdAt": 1794942181741,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P6et14tf2AeYYUgOtYV",
+          "materialName": "",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 25,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 125,
+              "id": "other",
+              "name": "Watch battery x5",
+              "price": 125,
+              "quantity": 1
+            }
+          ],
+          "total": 125,
+          "type": "watch",
+          "widthName": ""
+        },
+        "-P6etfalaD4ywV1b9QcI": {
+          "createdAt": 1794942351769,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P6etfalaD4ywV1b9QcI",
+          "itemNumber": 1,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107317",
+          "repairTimeMinutes": 45,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 85,
+              "id": "refinish-rhodium",
+              "name": "Refinish and rhodium plating",
+              "price": 85,
+              "quantity": 1
+            }
+          ],
+          "total": 85,
+          "type": "ring",
+          "widthName": "3 mm"
+        },
+        "-P6etnS7scu-t9xy55Yd": {
+          "createdAt": 1794942383921,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P6etnS7scu-t9xy55Yd",
+          "itemNumber": 1,
+          "materialName": "18k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "108710",
+          "repairTimeMinutes": 60,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 65,
+              "id": "rhodium-with-repair",
+              "name": "Rhodium plating with another repair",
+              "price": 65,
+              "quantity": 1
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 80,
+              "id": "solder-break-only",
+              "name": "Solder break only",
+              "price": 80,
+              "quantity": 1
+            }
+          ],
+          "total": 145,
+          "type": "ring",
+          "widthName": "3 mm"
+        },
+        "-P6ezOgJEJnjhk04fuzl": {
+          "createdAt": 1794943851260,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P6ezOgJEJnjhk04fuzl",
+          "materialName": "",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 15,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 10,
+              "id": "other",
+              "name": "Watch adjustment",
+              "price": 10,
+              "quantity": 1
+            }
+          ],
+          "total": 10,
+          "type": "watch",
+          "widthName": ""
+        },
+        "-P6ezlBYPHhpz2WlVNBk": {
+          "createdAt": 1794943947531,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P6ezlBYPHhpz2WlVNBk",
+          "itemNumber": 1,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107258",
+          "repairTimeMinutes": 22,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 85,
+              "id": "refinish-rhodium",
+              "name": "Refinish and rhodium plating",
+              "price": 85,
+              "quantity": 1
+            }
+          ],
+          "total": 85,
+          "type": "ring",
+          "widthName": "5 mm"
+        },
+        "-P6ezpETM4C6wz2GndcI": {
+          "createdAt": 1794943964101,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P6ezpETM4C6wz2GndcI",
+          "itemNumber": 2,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107258",
+          "repairTimeMinutes": 22,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 85,
+              "id": "refinish-rhodium",
+              "name": "Refinish and rhodium plating",
+              "price": 85,
+              "quantity": 1
+            }
+          ],
+          "total": 85,
+          "type": "ring",
+          "widthName": "3 mm"
+        },
+        "-P6fLqAAjjSjrsECc8S5": {
+          "createdAt": 1794949997243,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P6fLqAAjjSjrsECc8S5",
+          "materialName": "",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 15,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 35,
+              "id": "other",
+              "name": "Resize 2 watches and 1 battery",
+              "price": 35,
+              "quantity": 1
+            }
+          ],
+          "total": 35,
+          "type": "watch",
+          "widthName": ""
+        },
+        "-P6fOInE_M9hIRFcXl5A": {
+          "createdAt": 1794950642877,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P6fOInE_M9hIRFcXl5A",
+          "materialName": "",
+          "noJobBag": true,
+          "notes": "Omega seamaster. $5 too low",
+          "reference": "",
+          "repairTimeMinutes": 8,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 5,
+              "id": "other",
+              "name": "Watch resize",
+              "price": 5,
+              "quantity": 1
+            }
+          ],
+          "total": 5,
+          "type": "watch",
+          "widthName": ""
+        },
+        "-P6fSw3kkmxvyGRADMZs": {
+          "createdAt": 1794951856413,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P6fSw3kkmxvyGRADMZs",
+          "materialName": "",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 10,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "other",
+              "name": "Watch battery",
+              "price": 25,
+              "quantity": 1
+            }
+          ],
+          "total": 25,
+          "type": "watch",
+          "widthName": ""
+        },
+        "-P6fZQyQhnGOgSdXKBrA": {
+          "createdAt": 1794953559952,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6fZQyQhnGOgSdXKBrA",
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "Actually its a bracelet. Bracelet field not available",
+          "reference": "107321",
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 35,
+              "id": "solder",
+              "name": "Solder",
+              "price": 35,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 35,
+          "type": "bracelet",
+          "widthName": ""
+        },
+        "-P6fZfzS7JPhS7rAu7ZP": {
+          "createdAt": 1794953625539,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P6fZfzS7JPhS7rAu7ZP",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "106768",
+          "repairTimeMinutes": 45,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 85,
+              "id": "refinish-rhodium",
+              "name": "Refinish and rhodium plating",
+              "price": 85,
+              "quantity": 1
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 60,
+              "id": "solder-break-only",
+              "name": "Solder break only",
+              "price": 60,
+              "quantity": 1
+            }
+          ],
+          "total": 145,
+          "type": "ring",
+          "widthName": "8 mm"
+        },
+        "-P6fZm6Y768awaeNN9H4": {
+          "createdAt": 1794953650633,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P6fZm6Y768awaeNN9H4",
+          "itemNumber": 1,
+          "materialName": "Platinum",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107597",
+          "repairTimeMinutes": 20,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 50,
+              "id": "refinish",
+              "name": "Refinish",
+              "price": 50,
+              "quantity": 1
+            }
+          ],
+          "total": 50,
+          "type": "ring",
+          "widthName": "3 mm"
+        },
+        "-P6fZrTtGEmWEfwlNGAi": {
+          "createdAt": 1794953672607,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P6fZrTtGEmWEfwlNGAi",
+          "itemNumber": 2,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107597",
+          "repairTimeMinutes": 20,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 85,
+              "id": "refinish-rhodium",
+              "name": "Refinish and rhodium plating",
+              "price": 85,
+              "quantity": 1
+            }
+          ],
+          "total": 85,
+          "type": "ring",
+          "widthName": "3 mm"
+        },
+        "-P6fZvbKQ9iM7u534MQI": {
+          "createdAt": 1794953689531,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P6fZvbKQ9iM7u534MQI",
+          "itemNumber": 3,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107597",
+          "repairTimeMinutes": 20,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 85,
+              "id": "refinish-rhodium",
+              "name": "Refinish and rhodium plating",
+              "price": 85,
+              "quantity": 1
+            }
+          ],
+          "total": 85,
+          "type": "ring",
+          "widthName": "3 mm"
+        },
+        "-P6f_HrRsXh80evLwBzg": {
+          "createdAt": 1794953784770,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6f_HrRsXh80evLwBzg",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "108143",
+          "repairTimeMinutes": 25,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 35,
+              "id": "solder",
+              "name": "Solder",
+              "price": 35,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 35,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6f_P7jJWyyYAYv_yD8": {
+          "createdAt": 1794953814549,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6f_P7jJWyyYAYv_yD8",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "104484",
+          "repairTimeMinutes": 20,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 35,
+              "id": "solder",
+              "name": "Solder",
+              "price": 35,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 35,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6f_aof3JuN-sFq9apM": {
+          "createdAt": 1794953866513,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P6f_aof3JuN-sFq9apM",
+          "itemNumber": 1,
+          "materialName": "Silver",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107598",
+          "repairTimeMinutes": 30,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 30,
+              "id": "solder",
+              "name": "Solder",
+              "price": 30,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 45,
+              "id": "chain-polish",
+              "name": "Polish",
+              "price": 45,
+              "quantity": 1
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "other",
+              "name": "New clasp",
+              "price": 25,
+              "quantity": 1
+            }
+          ],
+          "total": 100,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6f_uD65b89Osx2k1yA": {
+          "createdAt": 1794953945965,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6f_uD65b89Osx2k1yA",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "105911",
+          "repairTimeMinutes": 10,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 20,
+              "id": "other",
+              "name": "Clasp",
+              "price": 20,
+              "quantity": 1
+            }
+          ],
+          "total": 20,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6fa0Fj_1Y4n5ZkCE29": {
+          "createdAt": 1794953974805,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6fa0Fj_1Y4n5ZkCE29",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "105911",
+          "repairTimeMinutes": 20,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 50,
+              "id": "refinish",
+              "name": "Refinish",
+              "price": 50,
+              "quantity": 1
+            }
+          ],
+          "total": 50,
+          "type": "ring",
+          "widthName": "5 mm"
+        },
+        "-P6faA9iUABTMXGVgl3Z": {
+          "createdAt": 1794954015381,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6faA9iUABTMXGVgl3Z",
+          "itemNumber": 1,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "106821",
+          "repairTimeMinutes": 30,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 130,
+              "id": "solder",
+              "name": "Solder",
+              "price": 40,
+              "quantity": 4,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 130,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6faGJos4XiYeBTSLYl": {
+          "createdAt": 1794954040602,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P6faGJos4XiYeBTSLYl",
+          "itemNumber": 1,
+          "materialName": "Silver",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "104100",
+          "repairTimeMinutes": 20,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 30,
+              "id": "solder",
+              "name": "Solder",
+              "price": 30,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 30,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6faPpU0QK5noAiNKG2": {
+          "createdAt": 1794954079557,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6faPpU0QK5noAiNKG2",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "105918",
+          "repairTimeMinutes": 30,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 60,
+              "id": "solder-break-only",
+              "name": "Solder break only",
+              "price": 60,
+              "quantity": 1
+            }
+          ],
+          "total": 60,
+          "type": "ring",
+          "widthName": "3 mm"
+        },
+        "-P6fab4EGAL-4ekm_RzJ": {
+          "createdAt": 1794954129718,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6fab4EGAL-4ekm_RzJ",
+          "itemNumber": 1,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "108169",
+          "repairTimeMinutes": 40,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 170,
+              "id": "resize-up",
+              "name": "Resizing up",
+              "price": 170,
+              "quantity": 1,
+              "quantityLabel": "Sizes"
+            }
+          ],
+          "total": 170,
+          "type": "ring",
+          "widthName": "3 mm"
+        },
+        "-P6fahiSBDyBz5dqQixl": {
+          "createdAt": 1794954156932,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6fahiSBDyBz5dqQixl",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107372",
+          "repairTimeMinutes": 10,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 35,
+              "id": "solder",
+              "name": "Solder",
+              "price": 35,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 35,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6falICYzpCCns7A8kg": {
+          "createdAt": 1794954171571,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6falICYzpCCns7A8kg",
+          "itemNumber": 2,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107372",
+          "repairTimeMinutes": 10,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 35,
+              "id": "solder",
+              "name": "Solder",
+              "price": 35,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 35,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6fapVHWKQKMm4to_I2": {
+          "createdAt": 1794954188792,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6fapVHWKQKMm4to_I2",
+          "itemNumber": 3,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107372",
+          "repairTimeMinutes": 10,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 35,
+              "id": "solder",
+              "name": "Solder",
+              "price": 35,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 35,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6fb28sBRfWBI2FI_o9": {
+          "createdAt": 1794954244702,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6fb28sBRfWBI2FI_o9",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107368",
+          "repairTimeMinutes": 30,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 50,
+              "id": "rebuild",
+              "name": "Rebuild",
+              "price": 50,
+              "quantity": 1,
+              "quantityLabel": "Rebuilds"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 45,
+              "id": "chain-polish",
+              "name": "Polish",
+              "price": 45,
+              "quantity": 1
+            }
+          ],
+          "total": 95,
+          "type": "necklace",
+          "widthName": ""
+        }
+      }
+    },
+    "2026-11-18": {
+      "bags": {
+        "-P6hlVkZWkJKaAuK_SvW": {
+          "createdAt": 1794990541386,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "234",
+          "deleted": true,
+          "goldColourName": "",
+          "id": "-P6hlVkZWkJKaAuK_SvW",
+          "materialName": "",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 23,
+          "total": 25,
+          "type": "custom",
+          "widthName": ""
+        },
+        "-P6hlYJJjlzAg1XjY0QM": {
+          "createdAt": 1794990551867,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "deleted": true,
+          "goldColourName": "",
+          "id": "-P6hlYJJjlzAg1XjY0QM",
+          "materialName": "",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 5,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "watch-battery",
+              "name": "Watch Battery",
+              "price": 25,
+              "quantity": 1
+            }
+          ],
+          "total": 25,
+          "type": "watch",
+          "widthName": ""
+        },
+        "-P6kcdMab3nCh4xTcMnF": {
+          "createdAt": 1795038549483,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P6kcdMab3nCh4xTcMnF",
+          "materialName": "",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 5,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 5,
+              "id": "adjust-bracelet",
+              "name": "Adjust bracelet",
+              "price": 5,
+              "quantity": 1
+            }
+          ],
+          "total": 5,
+          "type": "watch",
+          "widthName": ""
+        },
+        "-P6kdqyDEKYsS2bBnEvb": {
+          "createdAt": 1795038867347,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P6kdqyDEKYsS2bBnEvb",
+          "materialName": "",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 5,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "watch-battery",
+              "name": "Watch Battery",
+              "price": 25,
+              "quantity": 1
+            }
+          ],
+          "total": 25,
+          "type": "watch",
+          "widthName": ""
+        },
+        "-P6kdtBQRj_eRpLKN5a7": {
+          "createdAt": 1795038876447,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P6kdtBQRj_eRpLKN5a7",
+          "materialName": "",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 5,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "watch-battery",
+              "name": "Watch Battery",
+              "price": 25,
+              "quantity": 1
+            }
+          ],
+          "total": 25,
+          "type": "watch",
+          "widthName": ""
+        },
+        "-P6kgnq0Epo1nN8ibx9t": {
+          "createdAt": 1795039640965,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P6kgnq0Epo1nN8ibx9t",
+          "itemNumber": 1,
+          "materialName": "Silver",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107946",
+          "repairTimeMinutes": 15,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 30,
+              "id": "solder",
+              "name": "Solder",
+              "price": 30,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 20,
+              "id": "other",
+              "name": "New clasp",
+              "price": 20,
+              "quantity": 1
+            }
+          ],
+          "total": 50,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6kgvJL2dDTtzp6VZ2U": {
+          "createdAt": 1795039671579,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6kgvJL2dDTtzp6VZ2U",
+          "itemNumber": 2,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "Hollow, no warranty.",
+          "reference": "107946",
+          "repairTimeMinutes": 20,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 35,
+              "id": "solder",
+              "name": "Solder",
+              "price": 35,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 35,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6kh4b0Wvycpob701Se": {
+          "createdAt": 1795039713734,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "Earrings & pin",
+          "goldColourName": "",
+          "id": "-P6kh4b0Wvycpob701Se",
+          "itemNumber": 1,
+          "materialName": "",
+          "noJobBag": false,
+          "notes": "Test items",
+          "reference": "107954",
+          "repairTimeMinutes": 15,
+          "total": 25,
+          "type": "custom",
+          "widthName": ""
+        },
+        "-P6khJd4KL_fg12EYjlp": {
+          "createdAt": 1795039775305,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P6khJd4KL_fg12EYjlp",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "Had to re-rhodiun because polishing cloth removed old plating. Its yellow underneith",
+          "reference": "107951",
+          "repairTimeMinutes": 40,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 85,
+              "id": "solder",
+              "name": "Solder",
+              "price": 35,
+              "quantity": 3,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 85,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6khVbB6uHtcSTlUQtO": {
+          "createdAt": 1795039824336,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6khVbB6uHtcSTlUQtO",
+          "itemNumber": 1,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107377",
+          "repairTimeMinutes": 30,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 50,
+              "id": "refinish",
+              "name": "Refinish",
+              "price": 50,
+              "quantity": 1
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "other",
+              "name": "Tighten all prongs",
+              "price": 25,
+              "quantity": 1
+            }
+          ],
+          "total": 75,
+          "type": "ring",
+          "widthName": "3 mm"
+        },
+        "-P6khnKOnTNmf4_Oz0nz": {
+          "createdAt": 1795039901018,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6khnKOnTNmf4_Oz0nz",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "105921",
+          "repairTimeMinutes": 20,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 115,
+              "id": "resize-up",
+              "name": "Resizing up",
+              "price": 115,
+              "quantity": 1,
+              "quantityLabel": "Sizes"
+            }
+          ],
+          "total": 115,
+          "type": "ring",
+          "widthName": "2 mm"
+        },
+        "-P6khpCVZPGc1R92snrR": {
+          "createdAt": 1795039908709,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6khpCVZPGc1R92snrR",
+          "itemNumber": 1,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "Hollow, no warranty. This thing is falling apart.",
+          "reference": "106957",
+          "repairTimeMinutes": 30,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 70,
+              "id": "solder",
+              "name": "Solder",
+              "price": 40,
+              "quantity": 2,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 70,
+          "type": "bracelet",
+          "widthName": ""
+        },
+        "-P6khvTA6B-2t73xemNC": {
+          "createdAt": 1795039934349,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6khvTA6B-2t73xemNC",
+          "itemNumber": 2,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "105921",
+          "repairTimeMinutes": 25,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 115,
+              "id": "resize-up",
+              "name": "Resizing up",
+              "price": 115,
+              "quantity": 1,
+              "quantityLabel": "Sizes"
+            }
+          ],
+          "total": 115,
+          "type": "ring",
+          "widthName": "2 mm"
+        },
+        "-P6ki0fY59avrP6EmmKx": {
+          "createdAt": 1795039959784,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6ki0fY59avrP6EmmKx",
+          "itemNumber": 1,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "2 loose stones tightened free",
+          "reference": "108111",
+          "repairTimeMinutes": 45,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 100,
+              "id": "resize-down",
+              "name": "Resizing down",
+              "price": 100,
+              "quantity": 1
+            }
+          ],
+          "total": 100,
+          "type": "ring",
+          "widthName": "3 mm"
+        },
+        "-P6ki8SQUurtc7PZ9v3e": {
+          "createdAt": 1795039991644,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P6ki8SQUurtc7PZ9v3e",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "105925",
+          "repairTimeMinutes": 45,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 115,
+              "id": "resize-up",
+              "name": "Resizing up",
+              "price": 115,
+              "quantity": 1,
+              "quantityLabel": "Sizes"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 65,
+              "id": "rhodium-with-repair",
+              "name": "Rhodium plating with another repair",
+              "price": 65,
+              "quantity": 1
+            }
+          ],
+          "total": 180,
+          "type": "ring",
+          "widthName": "2 mm"
+        },
+        "-P6kiC_TObM4eKIQ8avT": {
+          "createdAt": 1795040008546,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P6kiC_TObM4eKIQ8avT",
+          "itemNumber": 1,
+          "materialName": "Silver",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107955",
+          "repairTimeMinutes": 20,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 40,
+              "id": "other",
+              "name": "Make new silver hinge",
+              "price": 40,
+              "quantity": 1
+            }
+          ],
+          "total": 40,
+          "type": "bracelet",
+          "widthName": ""
+        },
+        "-P6kiJ4HjwNB7-ApidBJ": {
+          "createdAt": 1795040035158,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P6kiJ4HjwNB7-ApidBJ",
+          "itemNumber": 2,
+          "materialName": "Silver",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107955",
+          "repairTimeMinutes": 5,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 15,
+              "id": "other",
+              "name": "Tighten clasp",
+              "price": 15,
+              "quantity": 1
+            }
+          ],
+          "total": 15,
+          "type": "bracelet",
+          "widthName": ""
+        },
+        "-P6kiNjgcXJYKG-TxVnC": {
+          "createdAt": 1795040054257,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P6kiNjgcXJYKG-TxVnC",
+          "itemNumber": 3,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107955",
+          "repairTimeMinutes": 25,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 85,
+              "id": "refinish-rhodium",
+              "name": "Refinish and rhodium plating",
+              "price": 85,
+              "quantity": 1
+            }
+          ],
+          "total": 85,
+          "type": "ring",
+          "widthName": "3 mm"
+        },
+        "-P6kiS7x1qiJGfUlWE9T": {
+          "createdAt": 1795040072254,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P6kiS7x1qiJGfUlWE9T",
+          "itemNumber": 1,
+          "materialName": "Silver",
+          "noJobBag": false,
+          "notes": "Ss ring with 10ky gold celtic inlay",
+          "reference": "108164",
+          "repairTimeMinutes": 35,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 70,
+              "id": "resize-up",
+              "name": "Resizing up",
+              "price": 70,
+              "quantity": 1,
+              "quantityLabel": "Sizes"
+            }
+          ],
+          "total": 70,
+          "type": "ring",
+          "widthName": "5 mm"
+        },
+        "-P6kiUM42PpYhmgeVwWO": {
+          "createdAt": 1795040081354,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6kiUM42PpYhmgeVwWO",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "106676",
+          "repairTimeMinutes": 45,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 60,
+              "id": "solder-break-only",
+              "name": "Solder break only",
+              "price": 60,
+              "quantity": 1
+            }
+          ],
+          "total": 60,
+          "type": "ring",
+          "widthName": "3 mm"
+        },
+        "-P6kihXKoMQiHw0auJMb": {
+          "createdAt": 1795040139418,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6kihXKoMQiHw0auJMb",
+          "itemNumber": 1,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "106767",
+          "repairTimeMinutes": 60,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 125,
+              "id": "other",
+              "name": "Put 0.5gr 14k bump",
+              "price": 125,
+              "quantity": 1
+            }
+          ],
+          "total": 125,
+          "type": "ring",
+          "widthName": "5 mm"
+        },
+        "-P6kij4C0nb2hV8CWJgS": {
+          "createdAt": 1795040145743,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P6kij4C0nb2hV8CWJgS",
+          "itemNumber": 1,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "105917",
+          "repairTimeMinutes": 30,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 65,
+              "id": "rhodium-with-repair",
+              "name": "Rhodium plating with another repair",
+              "price": 65,
+              "quantity": 1
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 70,
+              "id": "solder-rings-bottom",
+              "name": "Solder two rings together (bottom only)",
+              "price": 70,
+              "quantity": 1
+            }
+          ],
+          "total": 135,
+          "type": "ring",
+          "widthName": "2 mm"
+        },
+        "-P6kjJkdS6pARFGO4UOt": {
+          "createdAt": 1795040300075,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P6kjJkdS6pARFGO4UOt",
+          "itemNumber": 2,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "105917",
+          "repairTimeMinutes": 30,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 40,
+              "id": "retip-prongs",
+              "name": "Retip prongs",
+              "price": 40,
+              "quantity": 1,
+              "quantityLabel": "Prongs"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 80,
+              "id": "reset-stone",
+              "name": "Reset stone",
+              "price": 80,
+              "quantity": 1
+            }
+          ],
+          "total": 120,
+          "type": "ring",
+          "widthName": "2 mm"
+        },
+        "-P6kjRsGvTvYPvMGnHzB": {
+          "createdAt": 1795040333330,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P6kjRsGvTvYPvMGnHzB",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "108800",
+          "repairTimeMinutes": 15,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 35,
+              "id": "solder",
+              "name": "Solder",
+              "price": 35,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 35,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6kjqgPE5APVAyi-AyT": {
+          "createdAt": 1795040439067,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P6kjqgPE5APVAyi-AyT",
+          "itemNumber": 1,
+          "materialName": "Platinum",
+          "noJobBag": false,
+          "notes": "Its platinum, not white gold. Does not need rhodium",
+          "reference": "107956",
+          "repairTimeMinutes": 40,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 50,
+              "id": "refinish",
+              "name": "Refinish",
+              "price": 50,
+              "quantity": 1
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 95,
+              "id": "retip-prongs",
+              "name": "Retip prongs",
+              "price": 60,
+              "quantity": 2,
+              "quantityLabel": "Prongs"
+            }
+          ],
+          "total": 145,
+          "type": "ring",
+          "widthName": "3 mm"
+        },
+        "-P6kk5yVkNwiYrAi5Ua0": {
+          "createdAt": 1795040505762,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6kk5yVkNwiYrAi5Ua0",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107618",
+          "repairTimeMinutes": 40,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 35,
+              "id": "solder",
+              "name": "Solder",
+              "price": 35,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 50,
+              "id": "rebuild",
+              "name": "Rebuild",
+              "price": 50,
+              "quantity": 1,
+              "quantityLabel": "Rebuilds"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 15,
+              "id": "other",
+              "name": "Jump ring",
+              "price": 15,
+              "quantity": 1
+            }
+          ],
+          "total": 100,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6kkEK9AFP7ExhCpeZQ": {
+          "createdAt": 1795040539979,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P6kkEK9AFP7ExhCpeZQ",
+          "itemNumber": 1,
+          "materialName": "Silver",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107248",
+          "repairTimeMinutes": 15,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 30,
+              "id": "solder",
+              "name": "Solder",
+              "price": 30,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 30,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6kk_GFtqQ5oeyBJTla": {
+          "createdAt": 1795040629842,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6kk_GFtqQ5oeyBJTla",
+          "itemNumber": 1,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "106824",
+          "repairTimeMinutes": 20,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 70,
+              "id": "solder",
+              "name": "Solder",
+              "price": 40,
+              "quantity": 2,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 70,
+          "type": "bracelet",
+          "widthName": ""
+        }
+      }
+    },
+    "2026-11-19": {
+      "bags": {
+        "-P6p9QerQSGjPdTjr5mE": {
+          "createdAt": 1795114515162,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6p9QerQSGjPdTjr5mE",
+          "materialName": "10k gold",
+          "noJobBag": true,
+          "notes": "For Maryse friend",
+          "reference": "",
+          "repairTimeMinutes": 20,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 60,
+              "id": "solder",
+              "name": "Solder",
+              "price": 35,
+              "quantity": 2,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 60,
+          "type": "bracelet",
+          "widthName": ""
+        },
+        "-P6praguw_R1pbyZ-Jug": {
+          "createdAt": 1795126356716,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6praguw_R1pbyZ-Jug",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "Unregistered bag. Hollow chain, no guarantee",
+          "reference": "108154",
+          "repairTimeMinutes": 45,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 60,
+              "id": "solder",
+              "name": "Solder",
+              "price": 35,
+              "quantity": 2,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 60,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6prxRmNNwuRHK2BSfA": {
+          "createdAt": 1795126449993,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P6prxRmNNwuRHK2BSfA",
+          "itemNumber": 1,
+          "materialName": "Silver",
+          "noJobBag": false,
+          "notes": "Its steel italgem, not silver",
+          "reference": "107326",
+          "repairTimeMinutes": 20,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 45,
+              "id": "solder",
+              "name": "Solder",
+              "price": 30,
+              "quantity": 2,
+              "quantityLabel": "Solders"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 40,
+              "id": "other",
+              "name": "New clasp and 2 jump rings gold filled",
+              "price": 40,
+              "quantity": 1
+            }
+          ],
+          "total": 85,
+          "type": "bracelet",
+          "widthName": ""
+        },
+        "-P6ps5HyP1nFL8Nx4nb1": {
+          "createdAt": 1795126486229,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6ps5HyP1nFL8Nx4nb1",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "105920",
+          "repairTimeMinutes": 20,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 60,
+              "id": "solder",
+              "name": "Solder",
+              "price": 35,
+              "quantity": 2,
+              "quantityLabel": "Solders"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 60,
+              "id": "other",
+              "name": "New clasp",
+              "price": 60,
+              "quantity": 1
+            }
+          ],
+          "total": 120,
+          "type": "bracelet",
+          "widthName": ""
+        },
+        "-P6ps7HmTjtVqQwN0Elw": {
+          "createdAt": 1795126494308,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P6ps7HmTjtVqQwN0Elw",
+          "itemNumber": 1,
+          "materialName": "Silver",
+          "noJobBag": false,
+          "notes": "And shorten chain. Soldering terminal jum ring back after shortening needed significant rebuilding.",
+          "reference": "104452",
+          "repairTimeMinutes": 40,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 30,
+              "id": "solder",
+              "name": "Solder",
+              "price": 30,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 30,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6psG2LRzroydorILk1": {
+          "createdAt": 1795126530284,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P6psG2LRzroydorILk1",
+          "itemNumber": 1,
+          "materialName": "Silver",
+          "noJobBag": false,
+          "notes": "Soldered 7th link from clasp but all the others are open",
+          "reference": "108110",
+          "repairTimeMinutes": 20,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 30,
+              "id": "solder",
+              "name": "Solder",
+              "price": 30,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 30,
+          "type": "bracelet",
+          "widthName": ""
+        },
+        "-P6psIFxuaCfeZPQDfFO": {
+          "createdAt": 1795126539246,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P6psIFxuaCfeZPQDfFO",
+          "itemNumber": 2,
+          "materialName": "Silver",
+          "noJobBag": false,
+          "notes": "And shorten. Soldering terminal jump ring also needed a lot of rebuilding.",
+          "reference": "104452",
+          "repairTimeMinutes": 30,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 30,
+              "id": "solder",
+              "name": "Solder",
+              "price": 30,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 30,
+          "type": "bracelet",
+          "widthName": ""
+        },
+        "-P6psOHUYOT-sXIuu4pI": {
+          "createdAt": 1795126564021,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P6psOHUYOT-sXIuu4pI",
+          "itemNumber": 1,
+          "materialName": "Silver",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107333",
+          "repairTimeMinutes": 25,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 45,
+              "id": "solder",
+              "name": "Solder",
+              "price": 30,
+              "quantity": 2,
+              "quantityLabel": "Solders"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 45,
+              "id": "other",
+              "name": "Two jump rings and clasp",
+              "price": 45,
+              "quantity": 1
+            }
+          ],
+          "total": 90,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6psUfvFy1nb3EZ9y6h": {
+          "createdAt": 1795126590225,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P6psUfvFy1nb3EZ9y6h",
+          "itemNumber": 1,
+          "materialName": "Silver",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107947",
+          "repairTimeMinutes": 15,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 30,
+              "id": "solder",
+              "name": "Solder",
+              "price": 30,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 30,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6psgCK9Kt8sTbSQIjm": {
+          "createdAt": 1795126641516,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P6psgCK9Kt8sTbSQIjm",
+          "itemNumber": 2,
+          "materialName": "Silver",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107947",
+          "repairTimeMinutes": 25,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 30,
+              "id": "solder",
+              "name": "Solder",
+              "price": 30,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 20,
+              "id": "other",
+              "name": "New saddle",
+              "price": 20,
+              "quantity": 1
+            }
+          ],
+          "total": 50,
+          "type": "bracelet",
+          "widthName": ""
+        },
+        "-P6ptL7EfUQ-jse5ltGA": {
+          "createdAt": 1795126813120,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6ptL7EfUQ-jse5ltGA",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "Ring had break in solder seam- resoldering needed to round out and discover size in order to size down properly. Ring shank cracked near diamond- needed 2x retips plus rebuilding.",
+          "reference": "108166",
+          "repairTimeMinutes": 90,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 95,
+              "id": "resize-down",
+              "name": "Resizing down",
+              "price": 95,
+              "quantity": 1
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 60,
+              "id": "retip-prongs",
+              "name": "Retip prongs",
+              "price": 40,
+              "quantity": 2,
+              "quantityLabel": "Prongs"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 45,
+              "id": "other",
+              "name": "Rebuild crack in shank near last diamond on shoulder. Ring was cracked all the t",
+              "price": 45,
+              "quantity": 1
+            }
+          ],
+          "total": 200,
+          "type": "ring",
+          "widthName": "3 mm"
+        },
+        "-P6pti6hZXSU4IwKB1k4": {
+          "createdAt": 1795126911390,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "Bull pendant",
+          "goldColourName": "",
+          "id": "-P6pti6hZXSU4IwKB1k4",
+          "itemNumber": 1,
+          "materialName": "",
+          "noJobBag": false,
+          "notes": "Build up jump ring and build up bail + refinishing.",
+          "reference": "107318",
+          "repairTimeMinutes": 30,
+          "total": 45,
+          "type": "custom",
+          "widthName": ""
+        },
+        "-P6pu0VVV0ya7BW5GogP": {
+          "createdAt": 1795126990800,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "New bail",
+          "goldColourName": "",
+          "id": "-P6pu0VVV0ya7BW5GogP",
+          "itemNumber": 2,
+          "materialName": "",
+          "noJobBag": false,
+          "notes": "Bail cost $80. Ring on pendant also needed more metal added.",
+          "reference": "107318",
+          "repairTimeMinutes": 30,
+          "total": 120,
+          "type": "custom",
+          "widthName": ""
+        },
+        "-P6puG6x5PuvouZWCYhY": {
+          "createdAt": 1795127054767,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6puG6x5PuvouZWCYhY",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107379",
+          "repairTimeMinutes": 10,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 35,
+              "id": "solder",
+              "name": "Solder",
+              "price": 35,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 60,
+              "id": "other",
+              "name": "Clasp",
+              "price": 60,
+              "quantity": 1
+            }
+          ],
+          "total": 95,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6puO_XGNyTQWqSc-he": {
+          "createdAt": 1795127089427,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6puO_XGNyTQWqSc-he",
+          "itemNumber": 2,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107379",
+          "repairTimeMinutes": 10,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 40,
+              "id": "solder",
+              "name": "Solder",
+              "price": 40,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 60,
+              "id": "other",
+              "name": "Clasp",
+              "price": 60,
+              "quantity": 1
+            }
+          ],
+          "total": 100,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6puVb1ByY-cc2cf_Yt": {
+          "createdAt": 1795127118196,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6puVb1ByY-cc2cf_Yt",
+          "itemNumber": 3,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107379",
+          "repairTimeMinutes": 10,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 35,
+              "id": "solder",
+              "name": "Solder",
+              "price": 35,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 60,
+              "id": "other",
+              "name": "Clasp",
+              "price": 60,
+              "quantity": 1
+            }
+          ],
+          "total": 95,
+          "type": "necklace",
+          "widthName": ""
+        }
+      }
+    },
+    "2026-11-20": {
+      "bags": {
+        "-P6uo_gZNLfxp5lm7rLi": {
+          "createdAt": 1795209452305,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P6uo_gZNLfxp5lm7rLi",
+          "itemNumber": 1,
+          "materialName": "Other",
+          "noJobBag": false,
+          "notes": "Base metal. All links open,just reconnected the pattern. No guarantee.",
+          "reference": "108133",
+          "repairTimeMinutes": 5,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "other",
+              "name": "Reconnect links.",
+              "price": 25,
+              "quantity": 1
+            }
+          ],
+          "total": 25,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6up3_VfFGDejMW1vlb": {
+          "createdAt": 1795209578829,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6up3_VfFGDejMW1vlb",
+          "itemNumber": 1,
+          "materialName": "18k gold",
+          "noJobBag": false,
+          "notes": "Sized down with laser- no oxygen for torch today.",
+          "reference": "107320",
+          "repairTimeMinutes": 50,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 95,
+              "id": "resize-down",
+              "name": "Resizing down",
+              "price": 95,
+              "quantity": 1
+            }
+          ],
+          "total": 95,
+          "type": "ring",
+          "widthName": "2 mm"
+        },
+        "-P6upHXFTrLtu1o_olAa": {
+          "createdAt": 1795209635965,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P6upHXFTrLtu1o_olAa",
+          "itemNumber": 1,
+          "materialName": "Silver",
+          "noJobBag": false,
+          "notes": "Sized down @ laser- no oxygen in torch.",
+          "reference": "107596",
+          "repairTimeMinutes": 50,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 65,
+              "id": "resize-down",
+              "name": "Resizing down",
+              "price": 65,
+              "quantity": 1
+            }
+          ],
+          "total": 65,
+          "type": "ring",
+          "widthName": "2 mm"
+        },
+        "-P6upW64qNuZ-8IV1CNl": {
+          "createdAt": 1795209695667,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6upW64qNuZ-8IV1CNl",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "Built up the final link @ laser",
+          "reference": "108153",
+          "repairTimeMinutes": 25,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 35,
+              "id": "solder",
+              "name": "Solder",
+              "price": 35,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 35,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6uphl9ivi-QfO73z5o": {
+          "createdAt": 1795209747511,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6uphl9ivi-QfO73z5o",
+          "itemNumber": 1,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "Soldered @ laser.",
+          "reference": "105923",
+          "repairTimeMinutes": 40,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 70,
+              "id": "solder-break-only",
+              "name": "Solder break only",
+              "price": 70,
+              "quantity": 1
+            }
+          ],
+          "total": 70,
+          "type": "ring",
+          "widthName": "3 mm"
+        },
+        "-P6uptrk9T0Y8aihSULW": {
+          "createdAt": 1795209797085,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6uptrk9T0Y8aihSULW",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "Soldered @ laser",
+          "reference": "108161",
+          "repairTimeMinutes": 50,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 95,
+              "id": "resize-down",
+              "name": "Resizing down",
+              "price": 95,
+              "quantity": 1
+            }
+          ],
+          "total": 95,
+          "type": "ring",
+          "widthName": "5 mm"
+        },
+        "-P6uqox3dpZNF4lljMNv": {
+          "createdAt": 1795210039085,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6uqox3dpZNF4lljMNv",
+          "itemNumber": 1,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "Another stone fell out during work and needed setting as well.",
+          "reference": "104067",
+          "repairTimeMinutes": 45,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 80,
+              "id": "reset-stone",
+              "name": "Reset stone",
+              "price": 80,
+              "quantity": 1
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "other",
+              "name": "Supply 1.3mm diamond",
+              "price": 25,
+              "quantity": 1
+            }
+          ],
+          "total": 105,
+          "type": "ring",
+          "widthName": "2 mm"
+        },
+        "-P6ur9_-E9KwiaqNT99v": {
+          "createdAt": 1795210127657,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6ur9_-E9KwiaqNT99v",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107948",
+          "repairTimeMinutes": 40,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 150,
+              "id": "resize-up",
+              "name": "Resizing up",
+              "price": 115,
+              "quantity": 2,
+              "quantityLabel": "Sizes"
+            }
+          ],
+          "total": 150,
+          "type": "ring",
+          "widthName": "2 mm"
+        },
+        "-P6urImDLR2WPauLlodq": {
+          "createdAt": 1795210165367,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6urImDLR2WPauLlodq",
+          "itemNumber": 2,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107948",
+          "repairTimeMinutes": 40,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 150,
+              "id": "resize-up",
+              "name": "Resizing up",
+              "price": 115,
+              "quantity": 2,
+              "quantityLabel": "Sizes"
+            }
+          ],
+          "total": 150,
+          "type": "ring",
+          "widthName": "2 mm"
+        },
+        "-P6v0PY3oG_OjCQ4K9ac": {
+          "createdAt": 1795212814497,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6v0PY3oG_OjCQ4K9ac",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "Rebuild clasp with two loops and repair the spring inside. Turns out customer didn't want that. Undid it.",
+          "reference": "108155",
+          "repairTimeMinutes": 60,
+          "tasks": [
+            null,
+            {
+              "characterFactor": false,
+              "chargedAmount": 55,
+              "id": "repair-lobster-clasp",
+              "name": "Lobster clasp repair",
+              "price": 55,
+              "quantity": 1
+            }
+          ],
+          "total": 55,
+          "type": "bracelet",
+          "widthName": ""
+        },
+        "-P6v0e1kWGOp_bpuRliY": {
+          "createdAt": 1795212877964,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "Pewter star",
+          "goldColourName": "",
+          "id": "-P6v0e1kWGOp_bpuRliY",
+          "itemNumber": 1,
+          "materialName": "",
+          "noJobBag": false,
+          "notes": "Remove engraving and re engrave 18 characters",
+          "reference": "108091",
+          "repairTimeMinutes": 60,
+          "total": 90,
+          "type": "custom",
+          "widthName": ""
+        },
+        "-P6v0l8gxL4q8j3NwBnM": {
+          "createdAt": 1795212907080,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "deleted": true,
+          "goldColourName": "Yellow gold",
+          "id": "-P6v0l8gxL4q8j3NwBnM",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "108090",
+          "repairTimeMinutes": 25,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 35,
+              "id": "solder",
+              "name": "Solder",
+              "price": 35,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 35,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6v0sF-TUPzGwHFkniv": {
+          "createdAt": 1795212936157,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6v0sF-TUPzGwHFkniv",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "Hollow, no warranty",
+          "reference": "108090",
+          "repairTimeMinutes": 25,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 35,
+              "id": "solder",
+              "name": "Solder",
+              "price": 35,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 35,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6v1-GZSuVlFO487Aik": {
+          "createdAt": 1795212969025,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6v1-GZSuVlFO487Aik",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "Hollow. No warranty",
+          "reference": "108804",
+          "repairTimeMinutes": 25,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 35,
+              "id": "solder",
+              "name": "Solder",
+              "price": 35,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 35,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6v1E1W6-tQmWcBjwb4": {
+          "createdAt": 1795213029501,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P6v1E1W6-tQmWcBjwb4",
+          "itemNumber": 1,
+          "materialName": "Silver",
+          "noJobBag": false,
+          "notes": "Pandora bracelet. Supply extra scrap of silver. Cut and attach and polish",
+          "reference": "108101",
+          "repairTimeMinutes": 60,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 75,
+              "id": "rebuild",
+              "name": "Rebuild",
+              "price": 45,
+              "quantity": 2,
+              "quantityLabel": "Rebuilds"
+            }
+          ],
+          "total": 90,
+          "type": "bracelet",
+          "widthName": ""
+        },
+        "-P6v1NZElKWtaNxOmuXs": {
+          "createdAt": 1795213068524,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6v1NZElKWtaNxOmuXs",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "108798",
+          "repairTimeMinutes": 5,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 5,
+              "id": "other",
+              "name": "Test for gold credit",
+              "price": 5,
+              "quantity": 1
+            }
+          ],
+          "total": 5,
+          "type": "ring",
+          "widthName": "3 mm"
+        },
+        "-P6v1SFq0a22c3uYVOlm": {
+          "createdAt": 1795213087763,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6v1SFq0a22c3uYVOlm",
+          "itemNumber": 2,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "108798",
+          "repairTimeMinutes": 5,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 5,
+              "id": "other",
+              "name": "Test for gold credit",
+              "price": 5,
+              "quantity": 1
+            }
+          ],
+          "total": 5,
+          "type": "ring",
+          "widthName": "3 mm"
+        },
+        "-P6v1bHJEQ2eZv_tADxC": {
+          "createdAt": 1795213128816,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P6v1bHJEQ2eZv_tADxC",
+          "itemNumber": 1,
+          "materialName": "Silver",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "108789",
+          "repairTimeMinutes": 25,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 30,
+              "id": "solder",
+              "name": "Solder",
+              "price": 30,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 10,
+              "id": "other",
+              "name": "Silver loop and oxidize",
+              "price": 10,
+              "quantity": 1
+            }
+          ],
+          "total": 40,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6v210NMEIoVWcq2LqP": {
+          "createdAt": 1795213238324,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6v210NMEIoVWcq2LqP",
+          "itemNumber": 1,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107378",
+          "repairTimeMinutes": 90,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 50,
+              "id": "refinish",
+              "name": "Refinish",
+              "price": 50,
+              "quantity": 1
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 220,
+              "id": "retip-prongs",
+              "name": "Retip prongs",
+              "price": 45,
+              "quantity": 8,
+              "quantityLabel": "Prongs"
+            }
+          ],
+          "total": 270,
+          "type": "ring",
+          "widthName": "5 mm"
+        }
+      }
+    },
+    "2026-11-21": {
+      "bags": {
+        "-P6yiZuaLpGiPAkDIGx1": {
+          "createdAt": 1795274985085,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6yiZuaLpGiPAkDIGx1",
+          "materialName": "14k gold",
+          "noJobBag": true,
+          "notes": "For Cheyenne N/C",
+          "reference": "",
+          "repairTimeMinutes": 20,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 50,
+              "id": "other",
+              "name": "Tighten stone/adjust prongs/polish/ultra",
+              "price": 50,
+              "quantity": 1
+            }
+          ],
+          "total": 50,
+          "type": "ring",
+          "widthName": "3 mm"
+        },
+        "-P6znxsSxsZe1ka332Zd": {
+          "createdAt": 1795293175257,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P6znxsSxsZe1ka332Zd",
+          "itemNumber": 1,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107439",
+          "repairTimeMinutes": 180,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 295,
+              "id": "full-shank",
+              "name": "Half-shank replacement",
+              "price": 295,
+              "quantity": 1
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 65,
+              "id": "rhodium-with-repair",
+              "name": "Rhodium plating with another repair",
+              "price": 65,
+              "quantity": 1
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 50,
+              "id": "other",
+              "name": "Unset and reset opal, another small diamond fell out and need set/2 retips",
+              "price": 50,
+              "quantity": 1
+            }
+          ],
+          "total": 410,
+          "type": "ring",
+          "widthName": "2 mm"
+        },
+        "-P6zo9RmYY9L1yTaFzsr": {
+          "createdAt": 1795293226733,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P6zo9RmYY9L1yTaFzsr",
+          "itemNumber": 2,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107439",
+          "repairTimeMinutes": 20,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 80,
+              "id": "reset-stone",
+              "name": "Reset stone",
+              "price": 80,
+              "quantity": 1
+            }
+          ],
+          "total": 80,
+          "type": "ring",
+          "widthName": "2 mm"
+        },
+        "-P6zoNuUxzxuaKD1-qOw": {
+          "createdAt": 1795293285978,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6zoNuUxzxuaKD1-qOw",
+          "itemNumber": 1,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "105924",
+          "repairTimeMinutes": 60,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 145,
+              "id": "retip-prongs",
+              "name": "Retip prongs",
+              "price": 45,
+              "quantity": 5,
+              "quantityLabel": "Prongs"
+            }
+          ],
+          "total": 145,
+          "type": "ring",
+          "widthName": "2 mm"
+        },
+        "-P6zobqjh_orx5nf4GRq": {
+          "createdAt": 1795293347178,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P6zobqjh_orx5nf4GRq",
+          "itemNumber": 1,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107944",
+          "repairTimeMinutes": 60,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 170,
+              "id": "resize-up",
+              "name": "Resizing up",
+              "price": 170,
+              "quantity": 1,
+              "quantityLabel": "Sizes"
+            }
+          ],
+          "total": 170,
+          "type": "ring",
+          "widthName": "5 mm"
+        },
+        "-P6zq6WhzMvW4JwTtIIJ": {
+          "createdAt": 1795293739064,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6zq6WhzMvW4JwTtIIJ",
+          "materialName": "10k gold",
+          "noJobBag": true,
+          "notes": "Fixing a mistake rachel made, she requested the wrong clasps earlier",
+          "reference": "",
+          "repairTimeMinutes": 15,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 60,
+              "id": "solder",
+              "name": "Solder",
+              "price": 35,
+              "quantity": 2,
+              "quantityLabel": "Solders"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 60,
+              "id": "other",
+              "name": "Swap $60 clasps for $90 clasps x2",
+              "price": 60,
+              "quantity": 1
+            }
+          ],
+          "total": 120,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6zqIZZdcWEU4liXXjy": {
+          "createdAt": 1795293788398,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P6zqIZZdcWEU4liXXjy",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "Inside wasnt polished or sanded at all because customer doesnt want engraving touched",
+          "reference": "107328",
+          "repairTimeMinutes": 45,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 95,
+              "id": "resize-down",
+              "name": "Resizing down",
+              "price": 95,
+              "quantity": 1
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 65,
+              "id": "rhodium-with-repair",
+              "name": "Rhodium plating with another repair",
+              "price": 65,
+              "quantity": 1
+            }
+          ],
+          "total": 160,
+          "type": "ring",
+          "widthName": "5 mm"
+        },
+        "-P6zqRcsGX2Q8ee7gF5F": {
+          "createdAt": 1795293825538,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6zqRcsGX2Q8ee7gF5F",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "108742",
+          "repairTimeMinutes": 60,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 145,
+              "id": "resize-up",
+              "name": "Resizing up",
+              "price": 115,
+              "quantity": 1,
+              "quantityLabel": "Sizes"
+            }
+          ],
+          "total": 145,
+          "type": "ring",
+          "widthName": "2 mm"
+        },
+        "-P6zqZlNmAOVTi-9H702": {
+          "createdAt": 1795293858850,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6zqZlNmAOVTi-9H702",
+          "itemNumber": 1,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "108083",
+          "repairTimeMinutes": 20,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 40,
+              "id": "solder",
+              "name": "Solder",
+              "price": 40,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 40,
+          "type": "bracelet",
+          "widthName": ""
+        },
+        "-P6zqoSkuxENI4UrGB-i": {
+          "createdAt": 1795293923130,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6zqoSkuxENI4UrGB-i",
+          "itemNumber": 2,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "108083",
+          "repairTimeMinutes": 35,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 55,
+              "id": "rebuild",
+              "name": "Rebuild",
+              "price": 55,
+              "quantity": 1,
+              "quantityLabel": "Rebuilds"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 80,
+              "id": "other",
+              "name": "10k bail",
+              "price": 80,
+              "quantity": 1
+            }
+          ],
+          "total": 135,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6zqvhEaUfB_HLX0jVX": {
+          "createdAt": 1795293952794,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6zqvhEaUfB_HLX0jVX",
+          "itemNumber": 3,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "108083",
+          "repairTimeMinutes": 25,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 40,
+              "id": "solder",
+              "name": "Solder",
+              "price": 40,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 80,
+              "id": "other",
+              "name": "10k bail",
+              "price": 80,
+              "quantity": 1
+            }
+          ],
+          "total": 120,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6zrRayLLVd85zhpYLP": {
+          "createdAt": 1795294087560,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "14k yg red stone earrings",
+          "goldColourName": "",
+          "id": "-P6zrRayLLVd85zhpYLP",
+          "itemNumber": 1,
+          "materialName": "",
+          "noJobBag": false,
+          "notes": "Remove the pointy tip on both of them. Add a bit of wire to reinforce",
+          "reference": "104480",
+          "repairTimeMinutes": 30,
+          "total": 60,
+          "type": "custom",
+          "widthName": ""
+        },
+        "-P6zrk5Tus6qCQLZy_WN": {
+          "createdAt": 1795294167400,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "10k yg hoop earrings",
+          "goldColourName": "",
+          "id": "-P6zrk5Tus6qCQLZy_WN",
+          "itemNumber": 2,
+          "materialName": "",
+          "noJobBag": false,
+          "notes": "Replace closure with bunny ear type. 4 solders",
+          "reference": "104480",
+          "repairTimeMinutes": 40,
+          "total": 90,
+          "type": "custom",
+          "widthName": ""
+        },
+        "-P6zs3A6hVUR4MTL--bl": {
+          "createdAt": 1795294249617,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6zs3A6hVUR4MTL--bl",
+          "itemNumber": 1,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "104479",
+          "repairTimeMinutes": 30,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 70,
+              "id": "solder",
+              "name": "Solder",
+              "price": 40,
+              "quantity": 2,
+              "quantityLabel": "Solders"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 55,
+              "id": "other",
+              "name": "Clasp and loop",
+              "price": 55,
+              "quantity": 1
+            }
+          ],
+          "total": 125,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P6zsDo3c9nCx26gHWEz": {
+          "createdAt": 1795294293198,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P6zsDo3c9nCx26gHWEz",
+          "itemNumber": 2,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "104479",
+          "repairTimeMinutes": 60,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 190,
+              "id": "resize-up",
+              "name": "Resizing up",
+              "price": 115,
+              "quantity": 2,
+              "quantityLabel": "Sizes"
+            }
+          ],
+          "total": 150,
+          "type": "ring",
+          "widthName": "2 mm"
+        }
+      }
+    },
+    "2026-11-24": {
+      "bags": {
+        "-P7CwwZHu74pNKvZ5yK8": {
+          "createdAt": 1795530410300,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "deleted": true,
+          "goldColourName": "Yellow gold",
+          "id": "-P7CwwZHu74pNKvZ5yK8",
+          "materialName": "10k gold",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 1,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 150,
+              "id": "resize-up",
+              "name": "Resizing up",
+              "price": 115,
+              "quantity": 2,
+              "quantityLabel": "Sizes"
+            }
+          ],
+          "total": 150,
+          "type": "ring",
+          "widthName": "2 mm"
+        },
+        "-P7D7A_sX0JrAgPqt8Lr": {
+          "createdAt": 1795533355371,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7D7A_sX0JrAgPqt8Lr",
+          "materialName": "",
+          "noJobBag": true,
+          "notes": "Needed new battery insulator and gasket too. Price included i guess.",
+          "reference": "",
+          "repairTimeMinutes": 7,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "watch-battery",
+              "name": "Watch Battery",
+              "price": 25,
+              "quantity": 1
+            }
+          ],
+          "total": 25,
+          "type": "watch",
+          "widthName": ""
+        },
+        "-P7D_Os0w9bopkO5tiDN": {
+          "createdAt": 1795541016081,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7D_Os0w9bopkO5tiDN",
+          "materialName": "10k gold",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 2,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "other",
+              "name": "Test",
+              "price": 25,
+              "quantity": 1
+            }
+          ],
+          "total": 25,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P7D_VjebjjNrK70GWh2": {
+          "createdAt": 1795541044217,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7D_VjebjjNrK70GWh2",
+          "materialName": "Other",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 2,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 5,
+              "id": "other",
+              "name": "Gold fill jump ring",
+              "price": 5,
+              "quantity": 1
+            }
+          ],
+          "total": 5,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P7DoIvrDYFKuej9RdEJ": {
+          "createdAt": 1795544923887,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7DoIvrDYFKuej9RdEJ",
+          "itemNumber": 1,
+          "materialName": "Other",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "108749",
+          "repairTimeMinutes": 15,
+          "tasks": [
+            {
+              "characterFactor": true,
+              "chargedAmount": 41,
+              "id": "necklace-engrave",
+              "name": "Engraving",
+              "price": 1,
+              "quantity": 21
+            }
+          ],
+          "total": 41,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P7E5cKoI8avBuS52oo2": {
+          "createdAt": 1795549726078,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7E5cKoI8avBuS52oo2",
+          "itemNumber": 1,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "For Rachel, n/c",
+          "reference": "108817",
+          "repairTimeMinutes": 10,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 40,
+              "id": "solder",
+              "name": "Solder",
+              "price": 40,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 40,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P7E7yMuHnkUctYaH34N": {
+          "createdAt": 1795550340593,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7E7yMuHnkUctYaH34N",
+          "materialName": "",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 5,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 5,
+              "id": "adjust-bracelet",
+              "name": "Adjust bracelet",
+              "price": 5,
+              "quantity": 1
+            }
+          ],
+          "total": 5,
+          "type": "watch",
+          "widthName": ""
+        },
+        "-P7E8-2gAhxRjgwNYXjA": {
+          "createdAt": 1795550347491,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7E8-2gAhxRjgwNYXjA",
+          "materialName": "",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 5,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 5,
+              "id": "adjust-bracelet",
+              "name": "Adjust bracelet",
+              "price": 5,
+              "quantity": 1
+            }
+          ],
+          "total": 5,
+          "type": "watch",
+          "widthName": ""
+        },
+        "-P7EFq4PAjltcToF0k9F": {
+          "createdAt": 1795552403835,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7EFq4PAjltcToF0k9F",
+          "materialName": "",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 5,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "watch-battery",
+              "name": "Watch Battery",
+              "price": 25,
+              "quantity": 1
+            }
+          ],
+          "total": 25,
+          "type": "watch",
+          "widthName": ""
+        },
+        "-P7EZ17oNeaDBZpvFec1": {
+          "createdAt": 1795557433944,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "Rose gold",
+          "id": "-P7EZ17oNeaDBZpvFec1",
+          "itemNumber": 1,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107943",
+          "repairTimeMinutes": 25,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 80,
+              "id": "other",
+              "name": "Rebuild prong",
+              "price": 80,
+              "quantity": 1
+            }
+          ],
+          "total": 80,
+          "type": "ring",
+          "widthName": "2 mm"
+        },
+        "-P7E_D1XwHpQ1_Xtk1Yt": {
+          "createdAt": 1795557744791,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7E_D1XwHpQ1_Xtk1Yt",
+          "materialName": "",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 8,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "watch-battery",
+              "name": "Watch Battery",
+              "price": 25,
+              "quantity": 1
+            }
+          ],
+          "total": 25,
+          "type": "watch",
+          "widthName": ""
+        },
+        "-P7E_KhmcYtbpR1udC2j": {
+          "createdAt": 1795557776249,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "Hoop Earrings, small hoops, stud dangles",
+          "goldColourName": "",
+          "id": "-P7E_KhmcYtbpR1udC2j",
+          "itemNumber": 1,
+          "materialName": "",
+          "noJobBag": false,
+          "notes": "Price...AI suggested 20-25 each jump ring. I put them at $15. Plus 6 solders and clean up time.",
+          "reference": "107808",
+          "repairTimeMinutes": 60,
+          "total": 215,
+          "type": "custom",
+          "widthName": ""
+        },
+        "-P7E_TB9Dg0GJfOcs4MC": {
+          "createdAt": 1795557810962,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7E_TB9Dg0GJfOcs4MC",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "108151",
+          "repairTimeMinutes": 10,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 35,
+              "id": "solder",
+              "name": "Solder",
+              "price": 35,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 35,
+          "type": "necklace",
+          "widthName": ""
+        },
+        "-P7E_l7HrCNcdMcrHZKE": {
+          "createdAt": 1795557888538,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P7E_l7HrCNcdMcrHZKE",
+          "itemNumber": 1,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "Fancy undergallery = more clean up time",
+          "reference": "108142",
+          "repairTimeMinutes": 40,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 100,
+              "id": "resize-down",
+              "name": "Resizing down",
+              "price": 100,
+              "quantity": 1
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 65,
+              "id": "rhodium-with-repair",
+              "name": "Rhodium plating with another repair",
+              "price": 65,
+              "quantity": 1
+            }
+          ],
+          "total": 165,
+          "type": "ring",
+          "widthName": "3 mm"
+        },
+        "-P7E_tXKmieEnpAYF9K1": {
+          "createdAt": 1795557922973,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P7E_tXKmieEnpAYF9K1",
+          "itemNumber": 2,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "108142",
+          "repairTimeMinutes": 30,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 90,
+              "id": "resize-down",
+              "name": "Resizing down",
+              "price": 90,
+              "quantity": 1
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 65,
+              "id": "rhodium-with-repair",
+              "name": "Rhodium plating with another repair",
+              "price": 65,
+              "quantity": 1
+            }
+          ],
+          "total": 155,
+          "type": "ring",
+          "widthName": "2 mm"
+        },
+        "-P7Ea8NIxjBTPmDZNsUF": {
+          "createdAt": 1795557987867,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7Ea8NIxjBTPmDZNsUF",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "Was 1.25 sizes up.",
+          "reference": "108089",
+          "repairTimeMinutes": 45,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 145,
+              "id": "resize-up",
+              "name": "Resizing up",
+              "price": 145,
+              "quantity": 1,
+              "quantityLabel": "Sizes"
+            }
+          ],
+          "total": 145,
+          "type": "ring",
+          "widthName": "3 mm"
+        },
+        "-P7EaU1rWvCSw_MrZn9n": {
+          "createdAt": 1795558076604,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7EaU1rWvCSw_MrZn9n",
+          "itemNumber": 1,
+          "materialName": "Silver",
+          "noJobBag": false,
+          "notes": "AI suggested $35-40",
+          "reference": "108140",
+          "repairTimeMinutes": 15,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 35,
+              "id": "other",
+              "name": "Set 1.2mm CZ",
+              "price": 35,
+              "quantity": 1
+            }
+          ],
+          "total": 35,
+          "type": "ring",
+          "widthName": "2 mm"
+        },
+        "-P7Eaoq5gjpCo4Xlcz8Y": {
+          "createdAt": 1795558165900,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7Eaoq5gjpCo4Xlcz8Y",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "6 mm figaro.",
+          "reference": "107953",
+          "repairTimeMinutes": 50,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 130,
+              "id": "solder",
+              "name": "Solder",
+              "price": 40,
+              "quantity": 4,
+              "quantityLabel": "Solders"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 50,
+              "id": "rebuild",
+              "name": "Rebuild",
+              "price": 50,
+              "quantity": 1,
+              "quantityLabel": "Rebuilds"
+            }
+          ],
+          "total": 180,
+          "type": "bracelet",
+          "widthName": "6 mm"
+        },
+        "-P7Eb16P1FuT-mUK-nnc": {
+          "createdAt": 1795558220256,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "Pewter Angel",
+          "goldColourName": "",
+          "id": "-P7Eb16P1FuT-mUK-nnc",
+          "itemNumber": 1,
+          "materialName": "",
+          "noJobBag": false,
+          "notes": "Three solders",
+          "reference": "107336",
+          "repairTimeMinutes": 25,
+          "total": 45,
+          "type": "custom",
+          "widthName": ""
+        },
+        "-P7EbDEtRUIvx0t6P1fC": {
+          "createdAt": 1795558269952,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "Pearl earring Base Metal",
+          "goldColourName": "",
+          "id": "-P7EbDEtRUIvx0t6P1fC",
+          "itemNumber": 1,
+          "materialName": "",
+          "noJobBag": false,
+          "notes": "Supply new long post and solder in place",
+          "reference": "108087",
+          "repairTimeMinutes": 25,
+          "total": 25,
+          "type": "custom",
+          "widthName": ""
+        },
+        "-P7EbNai8HGsuB_iLGYD": {
+          "createdAt": 1795558312474,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7EbNai8HGsuB_iLGYD",
+          "materialName": "10k gold",
+          "noJobBag": true,
+          "notes": "Estate estate estate",
+          "reference": "",
+          "repairTimeMinutes": 45,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 5,
+              "id": "other",
+              "name": "3 x estate rings buff/polish",
+              "price": 5,
+              "quantity": 1
+            }
+          ],
+          "total": 5,
+          "type": "ring",
+          "widthName": "3 mm"
+        },
+        "-P7EbSbV3vZw6xxVd27L": {
+          "createdAt": 1795558332902,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7EbSbV3vZw6xxVd27L",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "6 mm figaro.",
+          "reference": "107335",
+          "repairTimeMinutes": 25,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 40,
+              "id": "solder",
+              "name": "Solder",
+              "price": 40,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 40,
+          "type": "necklace",
+          "widthName": "6 mm"
+        },
+        "-P7Eb_Yfe3ew2BI1GOwL": {
+          "createdAt": 1795558365425,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7Eb_Yfe3ew2BI1GOwL",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "Super dainty chain.",
+          "reference": "108791",
+          "repairTimeMinutes": 15,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 30,
+              "id": "solder",
+              "name": "Solder",
+              "price": 30,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 30,
+          "type": "necklace",
+          "widthName": "2 mm"
+        },
+        "-P7EbnUVVKrX09Y9y6Ii": {
+          "createdAt": 1795558422502,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7EbnUVVKrX09Y9y6Ii",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "New gold loop and solder. Chain is actually base metal.",
+          "reference": "108085",
+          "repairTimeMinutes": 20,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 30,
+              "id": "solder",
+              "name": "Solder",
+              "price": 30,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 30,
+          "type": "necklace",
+          "widthName": "2 mm"
+        },
+        "-P7Ebw1V6pCSaRH_AqiR": {
+          "createdAt": 1795558457510,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7Ebw1V6pCSaRH_AqiR",
+          "itemNumber": 2,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "New gold loop and solder. Chain is actually base metal.",
+          "reference": "108085",
+          "repairTimeMinutes": 20,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 30,
+              "id": "solder",
+              "name": "Solder",
+              "price": 30,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 30,
+          "type": "necklace",
+          "widthName": "2 mm"
+        },
+        "-P7EcEPmJ_12vbMpvebK": {
+          "createdAt": 1795558536888,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7EcEPmJ_12vbMpvebK",
+          "itemNumber": 3,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "2.3 mm chain.",
+          "reference": "108085",
+          "repairTimeMinutes": 45,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 30,
+              "id": "solder",
+              "name": "Solder",
+              "price": 30,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 50,
+              "id": "rebuild",
+              "name": "Rebuild",
+              "price": 50,
+              "quantity": 1,
+              "quantityLabel": "Rebuilds"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "other",
+              "name": "New loop bail",
+              "price": 25,
+              "quantity": 1
+            }
+          ],
+          "total": 105,
+          "type": "necklace",
+          "widthName": "2 mm"
+        },
+        "-P7EcdHTRGc7aPzC9tDE": {
+          "createdAt": 1795558642911,
+          "createdByName": "Laura",
+          "createdByUid": "MJ82Lugy2jZWQtTEHKsMBQCVo9W2",
+          "customItem": "Earrings",
+          "goldColourName": "",
+          "id": "-P7EcdHTRGc7aPzC9tDE",
+          "itemNumber": 1,
+          "materialName": "",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "108131",
+          "repairTimeMinutes": 35,
+          "total": 120,
+          "type": "custom",
+          "widthName": ""
+        },
+        "-P7Ecd__WkNk0KADN8DC": {
+          "createdAt": 1795558644076,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7Ecd__WkNk0KADN8DC",
+          "itemNumber": 1,
+          "materialName": "Silver",
+          "noJobBag": false,
+          "notes": "Pandora. Cut and rebuild not simple solder because it is a thick tube.",
+          "reference": "108108",
+          "repairTimeMinutes": 25,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 45,
+              "id": "rebuild",
+              "name": "Rebuild",
+              "price": 45,
+              "quantity": 1,
+              "quantityLabel": "Rebuilds"
+            }
+          ],
+          "total": 45,
+          "type": "bracelet",
+          "widthName": "2 mm"
+        }
+      }
+    },
+    "2026-11-25": {
+      "bags": {
+        "-P7IB5v9JuluGv0PReeu": {
+          "createdAt": 1795618270895,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "deleted": true,
+          "goldColourName": "",
+          "id": "-P7IB5v9JuluGv0PReeu",
+          "itemNumber": 1,
+          "materialName": "Silver",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "108876",
+          "repairTimeMinutes": 5,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 10,
+              "id": "other",
+              "name": "Clean",
+              "price": 10,
+              "quantity": 1
+            }
+          ],
+          "total": 10,
+          "type": "bracelet",
+          "widthName": ""
+        },
+        "-P7ICy0a36IzNePWYI16": {
+          "createdAt": 1795618758733,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7ICy0a36IzNePWYI16",
+          "itemNumber": 1,
+          "materialName": "Silver",
+          "noJobBag": false,
+          "notes": "Dainty chain.",
+          "reference": "108014",
+          "repairTimeMinutes": 10,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "solder",
+              "name": "Solder",
+              "price": 25,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 25,
+          "type": "necklace",
+          "widthName": "2 mm"
+        },
+        "-P7ID9zPzg6c0e8mDrlG": {
+          "createdAt": 1795618811840,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7ID9zPzg6c0e8mDrlG",
+          "itemNumber": 1,
+          "materialName": "Other",
+          "noJobBag": false,
+          "notes": "Cannot polish as requested because its plated. Nothing appears to be wrong with clasp either...",
+          "reference": "108876",
+          "repairTimeMinutes": 5,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 10,
+              "id": "other",
+              "name": "Clean",
+              "price": 10,
+              "quantity": 1
+            }
+          ],
+          "total": 10,
+          "type": "bracelet",
+          "widthName": ""
+        },
+        "-P7IaRAxA3zH33MyK0-H": {
+          "createdAt": 1795625173776,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7IaRAxA3zH33MyK0-H",
+          "materialName": "",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 10,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "watch-battery",
+              "name": "Watch Battery",
+              "price": 25,
+              "quantity": 1
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 5,
+              "id": "adjust-bracelet",
+              "name": "Adjust bracelet",
+              "price": 5,
+              "quantity": 1
+            }
+          ],
+          "total": 30,
+          "type": "watch",
+          "widthName": ""
+        },
+        "-P7IghgTB1UFio9AQ1I0": {
+          "createdAt": 1795626818298,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Rose gold",
+          "id": "-P7IghgTB1UFio9AQ1I0",
+          "itemNumber": 1,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "Dainty chain.",
+          "reference": "108124",
+          "repairTimeMinutes": 30,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 60,
+              "id": "solder",
+              "name": "Solder",
+              "price": 35,
+              "quantity": 2,
+              "quantityLabel": "Solders"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 80,
+              "id": "other",
+              "name": "4 inch chain addition (0.27gr)",
+              "price": 80,
+              "quantity": 1
+            }
+          ],
+          "total": 140,
+          "type": "necklace",
+          "widthName": "2 mm"
+        },
+        "-P7J-tsTjKRUvHT9HwNT": {
+          "createdAt": 1795632111102,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7J-tsTjKRUvHT9HwNT",
+          "materialName": "",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 5,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "watch-battery",
+              "name": "Watch Battery",
+              "price": 25,
+              "quantity": 1
+            }
+          ],
+          "total": 25,
+          "type": "watch",
+          "widthName": ""
+        },
+        "-P7J0QGEgIfxMKaSRgNZ": {
+          "createdAt": 1795632247859,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "Silver earrings",
+          "goldColourName": "",
+          "id": "-P7J0QGEgIfxMKaSRgNZ",
+          "itemNumber": 1,
+          "materialName": "",
+          "noJobBag": false,
+          "notes": "Clean up and glue existing posts. Cannot weld because of the resin on the front. Heat sensitive. Supply 2 large butterfly backs ($15)",
+          "reference": "107323",
+          "repairTimeMinutes": 20,
+          "total": 35,
+          "type": "custom",
+          "widthName": ""
+        },
+        "-P7JJfDAJQ119z0e1-zV": {
+          "createdAt": 1795637293928,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7JJfDAJQ119z0e1-zV",
+          "materialName": "",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 10,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 15,
+              "id": "other",
+              "name": "Repair pusbbutton clasp and apply oil",
+              "price": 15,
+              "quantity": 1
+            }
+          ],
+          "total": 15,
+          "type": "watch",
+          "widthName": ""
+        },
+        "-P7Jd_x7MXoSxdO5HwOF": {
+          "createdAt": 1795642777389,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P7Jd_x7MXoSxdO5HwOF",
+          "itemNumber": 1,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "One of the sapphires is chipped and it fell out of the setting. I put it back and rebuild the channel its in at no cost since that wasnt diagnosed prior to repair. Took extra time",
+          "reference": "108129",
+          "repairTimeMinutes": 180,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 100,
+              "id": "resize-down",
+              "name": "Resizing down",
+              "price": 100,
+              "quantity": 1
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 65,
+              "id": "rhodium-with-repair",
+              "name": "Rhodium plating with another repair",
+              "price": 65,
+              "quantity": 1
+            },
+            {
+              "characterFactor": true,
+              "chargedAmount": 40,
+              "id": "laser-engrave",
+              "name": "Laser engraving",
+              "price": 1,
+              "quantity": 20
+            }
+          ],
+          "total": 205,
+          "type": "ring",
+          "widthName": "5 mm"
+        },
+        "-P7JhBK-8DlZ-9ENKy7s": {
+          "createdAt": 1795643721001,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7JhBK-8DlZ-9ENKy7s",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "Hollow rope. No warranty. Welded and glued the end cap, and reinforced it.",
+          "reference": "108780",
+          "repairTimeMinutes": 40,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 30,
+              "id": "solder",
+              "name": "Solder",
+              "price": 30,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 30,
+          "type": "necklace",
+          "widthName": "2 mm"
+        },
+        "-P7JhO7pOMDFfsZi11k6": {
+          "createdAt": 1795643773470,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P7JhO7pOMDFfsZi11k6",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "More than a normal solder. Involved rebuilding end link.",
+          "reference": "108015",
+          "repairTimeMinutes": 20,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 30,
+              "id": "solder",
+              "name": "Solder",
+              "price": 30,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 30,
+          "type": "necklace",
+          "widthName": "2 mm"
+        },
+        "-P7JkJm3yH6VQJVGTLU5": {
+          "createdAt": 1795644542048,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P7JkJm3yH6VQJVGTLU5",
+          "itemNumber": 1,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "108870",
+          "repairTimeMinutes": 25,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 85,
+              "id": "refinish-rhodium",
+              "name": "Refinish and rhodium plating",
+              "price": 85,
+              "quantity": 1
+            }
+          ],
+          "total": 85,
+          "type": "ring",
+          "widthName": "3 mm"
+        },
+        "-P7JkUV9PcFvK6H-OQyK": {
+          "createdAt": 1795644585959,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7JkUV9PcFvK6H-OQyK",
+          "itemNumber": 1,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "No other labor performed no weld",
+          "reference": "107590",
+          "repairTimeMinutes": 5,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 60,
+              "id": "other",
+              "name": "New 10k 8mm clasp and jump ring",
+              "price": 60,
+              "quantity": 1
+            }
+          ],
+          "total": 60,
+          "type": "necklace",
+          "widthName": ""
+        }
+      }
+    },
+    "2026-11-26": {
+      "bags": {
+        "-P7NPmtPQ9t9xeVPOfGR": {
+          "createdAt": 1795706007094,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "17 items to appraise",
+          "goldColourName": "",
+          "id": "-P7NPmtPQ9t9xeVPOfGR",
+          "itemNumber": 1,
+          "materialName": "",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "108157",
+          "repairTimeMinutes": 34,
+          "total": 25,
+          "type": "custom",
+          "widthName": ""
+        },
+        "-P7NZmIUdz-8CkNnWjfe": {
+          "createdAt": 1795708626122,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "14 items for appraisal",
+          "goldColourName": "",
+          "id": "-P7NZmIUdz-8CkNnWjfe",
+          "itemNumber": 1,
+          "materialName": "",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "108025",
+          "repairTimeMinutes": 28,
+          "total": 25,
+          "type": "custom",
+          "widthName": ""
+        },
+        "-P7Nn9qUYzZMN_zBuAy2": {
+          "createdAt": 1795712396641,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7Nn9qUYzZMN_zBuAy2",
+          "materialName": "",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 5,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 5,
+              "id": "adjust-bracelet",
+              "name": "Adjust bracelet",
+              "price": 5,
+              "quantity": 1
+            }
+          ],
+          "total": 5,
+          "type": "watch",
+          "widthName": ""
+        },
+        "-P7NnBMGNSBWWP1wxXTp": {
+          "createdAt": 1795712402836,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7NnBMGNSBWWP1wxXTp",
+          "materialName": "",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 5,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 5,
+              "id": "adjust-bracelet",
+              "name": "Adjust bracelet",
+              "price": 5,
+              "quantity": 1
+            }
+          ],
+          "total": 5,
+          "type": "watch",
+          "widthName": ""
+        },
+        "-P7NnD9OXXyjO5rHRxjS": {
+          "createdAt": 1795712410204,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7NnD9OXXyjO5rHRxjS",
+          "materialName": "",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 5,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "watch-battery",
+              "name": "Watch Battery",
+              "price": 25,
+              "quantity": 1
+            }
+          ],
+          "total": 25,
+          "type": "watch",
+          "widthName": ""
+        },
+        "-P7NwUIJJt0pQm_Moecb": {
+          "createdAt": 1795714839748,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "deleted": true,
+          "goldColourName": "White gold",
+          "id": "-P7NwUIJJt0pQm_Moecb",
+          "itemNumber": 1,
+          "materialName": "18k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "108030",
+          "repairTimeMinutes": 30,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 50,
+              "id": "refinish",
+              "name": "Refinish",
+              "price": 50,
+              "quantity": 1
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 40,
+              "id": "other",
+              "name": "Tighten 2 stones",
+              "price": 40,
+              "quantity": 1
+            }
+          ],
+          "total": 90,
+          "type": "ring",
+          "widthName": "2-3mm"
+        },
+        "-P7NwiPadXaobuIJ_T4I": {
+          "createdAt": 1795714901654,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7NwiPadXaobuIJ_T4I",
+          "materialName": "",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 5,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "watch-battery",
+              "name": "Watch Battery",
+              "price": 25,
+              "quantity": 1
+            }
+          ],
+          "total": 25,
+          "type": "watch",
+          "widthName": ""
+        },
+        "-P7O2ZVYG_i6u06rF6JG": {
+          "createdAt": 1795716696040,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7O2ZVYG_i6u06rF6JG",
+          "materialName": "",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 5,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 5,
+              "id": "adjust-bracelet",
+              "name": "Adjust bracelet",
+              "price": 5,
+              "quantity": 1
+            }
+          ],
+          "total": 5,
+          "type": "watch",
+          "widthName": ""
+        },
+        "-P7O2xinIME0iX_Dd5a1": {
+          "createdAt": 1795716799361,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7O2xinIME0iX_Dd5a1",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "108030",
+          "repairTimeMinutes": 30,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 50,
+              "id": "refinish",
+              "name": "Refinish",
+              "price": 50,
+              "quantity": 1
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 90,
+              "id": "other",
+              "name": "Tighten 2 stones",
+              "price": 90,
+              "quantity": 1
+            }
+          ],
+          "total": 140,
+          "type": "ring",
+          "widthName": "2-3mm"
+        },
+        "-P7O3ukSBH2Ms445LZEC": {
+          "createdAt": 1795717049320,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "Remove center stones in 2 rings",
+          "goldColourName": "",
+          "id": "-P7O3ukSBH2Ms445LZEC",
+          "itemNumber": 1,
+          "materialName": "",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107990",
+          "repairTimeMinutes": 5,
+          "total": 20,
+          "type": "custom",
+          "widthName": ""
+        },
+        "-P7OSaLKu3ySMczSLDHy": {
+          "createdAt": 1795723519309,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "Appraise 34 items",
+          "goldColourName": "",
+          "id": "-P7OSaLKu3ySMczSLDHy",
+          "itemNumber": 1,
+          "materialName": "",
+          "noJobBag": false,
+          "notes": "Crazy that its only $25 because it took me 90 minutes plus tammie took some time to write everything down. Should be like $3 per item at least",
+          "reference": "107591",
+          "repairTimeMinutes": 90,
+          "total": 25,
+          "type": "custom",
+          "widthName": ""
+        },
+        "-P7OZg_-1Y6qmqbKKc0g": {
+          "createdAt": 1795725379831,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7OZg_-1Y6qmqbKKc0g",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "108791",
+          "repairTimeMinutes": 25,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 30,
+              "id": "solder",
+              "name": "Solder",
+              "price": 30,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 45,
+              "id": "other",
+              "name": "10k tint bail",
+              "price": 45,
+              "quantity": 1
+            }
+          ],
+          "total": 75,
+          "type": "necklace",
+          "widthName": "Under 2mm"
+        },
+        "-P7Oa4Y_zYcoAOR0jsmQ": {
+          "createdAt": 1795725744288,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "Silver earrings",
+          "goldColourName": "",
+          "id": "-P7Oa4Y_zYcoAOR0jsmQ",
+          "materialName": "",
+          "noJobBag": true,
+          "notes": "Supply two matching earring backs",
+          "reference": "",
+          "repairTimeMinutes": 5,
+          "total": 15,
+          "type": "custom",
+          "widthName": ""
+        },
+        "-P7OdmW5XEwZttbc5gkx": {
+          "createdAt": 1795726714883,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7OdmW5XEwZttbc5gkx",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "Hollow and 25 other broken links. Definitely no warranty here.",
+          "reference": "107380",
+          "repairTimeMinutes": 25,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 40,
+              "id": "solder",
+              "name": "Solder",
+              "price": 40,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 40,
+          "type": "necklace",
+          "widthName": "4-6mm"
+        },
+        "-P7OfXJ1o9KcpKnqbYYW": {
+          "createdAt": 1795727172799,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7OfXJ1o9KcpKnqbYYW",
+          "materialName": "",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 5,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "watch-battery",
+              "name": "Watch Battery",
+              "price": 25,
+              "quantity": 1
+            }
+          ],
+          "total": 25,
+          "type": "watch",
+          "widthName": ""
+        },
+        "-P7OhijU7Uw0ia_oSW--": {
+          "createdAt": 1795727747995,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7OhijU7Uw0ia_oSW--",
+          "itemNumber": 1,
+          "materialName": "Other",
+          "noJobBag": false,
+          "notes": "Steel bracelet new purchase",
+          "reference": "108335",
+          "repairTimeMinutes": 15,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 20,
+              "id": "other",
+              "name": "Remove 3 links. All links open",
+              "price": 20,
+              "quantity": 1
+            }
+          ],
+          "total": 20,
+          "type": "bracelet",
+          "widthName": "4-6mm"
+        },
+        "-P7OoDBuIxmH9oYgKRQ-": {
+          "createdAt": 1795729449722,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7OoDBuIxmH9oYgKRQ-",
+          "materialName": "",
+          "noJobBag": true,
+          "notes": "Gucci, had moisture under crystal that i removed.",
+          "reference": "",
+          "repairTimeMinutes": 8,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "watch-battery",
+              "name": "Watch Battery",
+              "price": 25,
+              "quantity": 1
+            }
+          ],
+          "total": 25,
+          "type": "watch",
+          "widthName": ""
+        }
+      }
+    },
+    "2026-11-27": {
+      "bags": {
+        "-P7SbgZABf7YnxYGCg1t": {
+          "createdAt": 1795793275137,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7SbgZABf7YnxYGCg1t",
+          "materialName": "10k gold",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 10,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 60,
+              "id": "solder",
+              "name": "Solder",
+              "price": 35,
+              "quantity": 2,
+              "quantityLabel": "Solders"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "other",
+              "name": "Spring ring and jump ring",
+              "price": 25,
+              "quantity": 1
+            }
+          ],
+          "total": 85,
+          "type": "bracelet",
+          "widthName": "2-4mm"
+        },
+        "-P7SywIokt9YKGZVCXLE": {
+          "createdAt": 1795799368940,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7SywIokt9YKGZVCXLE",
+          "itemNumber": 1,
+          "materialName": "Silver",
+          "noJobBag": false,
+          "notes": "Ring popped open when customer came to pick it up, had to take out stones and solder. The baguettes needed to be tightened after, very weak settings. Also the ring is basically hollow. Undercut all the way around.",
+          "reference": "107596",
+          "repairTimeMinutes": 80,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 5,
+              "id": "other",
+              "name": "Warranty",
+              "price": 5,
+              "quantity": 1
+            }
+          ],
+          "total": 5,
+          "type": "ring",
+          "widthName": "2-3mm"
+        },
+        "-P7T-4cvOJvXbDPper96": {
+          "createdAt": 1795799669289,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7T-4cvOJvXbDPper96",
+          "itemNumber": 1,
+          "materialName": "18k gold",
+          "noJobBag": false,
+          "notes": "Ring is likely 20kt or higher. The 18k blank i put in is not polishing at the same rate as the surrounding material.",
+          "reference": "108808",
+          "repairTimeMinutes": 60,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 185,
+              "id": "resize-up",
+              "name": "Resizing up",
+              "price": 185,
+              "quantity": 1,
+              "quantityLabel": "Sizes"
+            }
+          ],
+          "total": 185,
+          "type": "ring",
+          "widthName": "2-3mm"
+        },
+        "-P7T9jqCU5aeRD6-yGqJ": {
+          "createdAt": 1795802463630,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7T9jqCU5aeRD6-yGqJ",
+          "itemNumber": 1,
+          "materialName": "Silver",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107348",
+          "repairTimeMinutes": 10,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "quick-polish",
+              "name": "Quick polish",
+              "price": 25,
+              "quantity": 1
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 20,
+              "id": "other",
+              "name": "10mm silver lobster clasp",
+              "price": 20,
+              "quantity": 1
+            }
+          ],
+          "total": 45,
+          "type": "necklace",
+          "widthName": "2-4mm"
+        },
+        "-P7T9nwM9aOGGdAE19cK": {
+          "createdAt": 1795802480409,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7T9nwM9aOGGdAE19cK",
+          "itemNumber": 2,
+          "materialName": "Silver",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "107348",
+          "repairTimeMinutes": 10,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "quick-polish",
+              "name": "Quick polish",
+              "price": 25,
+              "quantity": 1
+            }
+          ],
+          "total": 25,
+          "type": "bracelet",
+          "widthName": "2-4mm"
+        },
+        "-P7TCEi1POubse72M75v": {
+          "createdAt": 1795803118447,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7TCEi1POubse72M75v",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "Polish chain and pendant",
+          "reference": "108029",
+          "repairTimeMinutes": 30,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 50,
+              "id": "solder",
+              "name": "Solder",
+              "price": 30,
+              "quantity": 2,
+              "quantityLabel": "Solders"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "quick-polish",
+              "name": "Quick polish",
+              "price": 25,
+              "quantity": 1
+            }
+          ],
+          "total": 75,
+          "type": "necklace",
+          "widthName": "Under 2mm"
+        },
+        "-P7Tdpnx_Nz4DhVun0gg": {
+          "createdAt": 1795810614506,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7Tdpnx_Nz4DhVun0gg",
+          "materialName": "Silver",
+          "noJobBag": true,
+          "notes": "Rush new jump ring and solder",
+          "reference": "",
+          "repairTimeMinutes": 5,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 30,
+              "id": "solder",
+              "name": "Solder",
+              "price": 30,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 30,
+          "type": "necklace",
+          "widthName": "2-4mm"
+        },
+        "-P7Tdz5pYjNnrKFs83rh": {
+          "createdAt": 1795810652579,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P7Tdz5pYjNnrKFs83rh",
+          "materialName": "10k gold",
+          "noJobBag": true,
+          "notes": "Manon brought two rings rush polish",
+          "reference": "",
+          "repairTimeMinutes": 4,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "quick-polish",
+              "name": "Quick polish",
+              "price": 25,
+              "quantity": 1
+            }
+          ],
+          "total": 25,
+          "type": "ring",
+          "widthName": "2-3mm"
+        },
+        "-P7Te4-hdLduUf0k_OQJ": {
+          "createdAt": 1795810676763,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P7Te4-hdLduUf0k_OQJ",
+          "materialName": "10k gold",
+          "noJobBag": true,
+          "notes": "Manon brought two rings to rush polish",
+          "reference": "",
+          "repairTimeMinutes": 5,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "quick-polish",
+              "name": "Quick polish",
+              "price": 25,
+              "quantity": 1
+            }
+          ],
+          "total": 25,
+          "type": "ring",
+          "widthName": "2-3mm"
+        },
+        "-P7TeB6EaFC67Z6LW1Y3": {
+          "createdAt": 1795810705852,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P7TeB6EaFC67Z6LW1Y3",
+          "materialName": "10k gold",
+          "noJobBag": true,
+          "notes": "Angie brought two rings to quick polish",
+          "reference": "",
+          "repairTimeMinutes": 3,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "quick-polish",
+              "name": "Quick polish",
+              "price": 25,
+              "quantity": 1
+            }
+          ],
+          "total": 25,
+          "type": "ring",
+          "widthName": "2-3mm"
+        },
+        "-P7TeEuebjnltosuLqCp": {
+          "createdAt": 1795810721431,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P7TeEuebjnltosuLqCp",
+          "materialName": "10k gold",
+          "noJobBag": true,
+          "notes": "Angie brought two rings to quick polish",
+          "reference": "",
+          "repairTimeMinutes": 3,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "quick-polish",
+              "name": "Quick polish",
+              "price": 25,
+              "quantity": 1
+            }
+          ],
+          "total": 25,
+          "type": "ring",
+          "widthName": "3-5mm"
+        },
+        "-P7TgLewkCIcbUSMO9oK": {
+          "createdAt": 1795811273382,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7TgLewkCIcbUSMO9oK",
+          "itemNumber": 1,
+          "materialName": "Silver",
+          "noJobBag": false,
+          "notes": "Three place engraving for reg gamble",
+          "reference": "66718",
+          "repairTimeMinutes": 30,
+          "tasks": [
+            {
+              "characterFactor": true,
+              "chargedAmount": 42,
+              "id": "laser-engrave",
+              "name": "Laser engraving",
+              "price": 1,
+              "quantity": 22
+            }
+          ],
+          "total": 42,
+          "type": "ring",
+          "widthName": "3-5mm"
+        },
+        "-P7TtVUVMZKAK5qHIJ8-": {
+          "createdAt": 1795814721480,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7TtVUVMZKAK5qHIJ8-",
+          "materialName": "10k gold",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 60,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 300,
+              "id": "other",
+              "name": "Refinish 6 gold rings",
+              "price": 300,
+              "quantity": 1
+            }
+          ],
+          "total": 300,
+          "type": "ring",
+          "widthName": "2-3mm"
+        },
+        "-P7TtZiUslfKpW4_t24R": {
+          "createdAt": 1795814738823,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P7TtZiUslfKpW4_t24R",
+          "materialName": "10k gold",
+          "noJobBag": true,
+          "notes": "Estate",
+          "reference": "",
+          "repairTimeMinutes": 15,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 85,
+              "id": "refinish-rhodium",
+              "name": "Refinish and rhodium plating",
+              "price": 85,
+              "quantity": 1
+            }
+          ],
+          "total": 85,
+          "type": "ring",
+          "widthName": "2-3mm"
+        },
+        "-P7Ttbi5vUVasQFOFuSS": {
+          "createdAt": 1795814751087,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P7Ttbi5vUVasQFOFuSS",
+          "materialName": "10k gold",
+          "noJobBag": true,
+          "notes": "Estate",
+          "reference": "",
+          "repairTimeMinutes": 20,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 85,
+              "id": "refinish-rhodium",
+              "name": "Refinish and rhodium plating",
+              "price": 85,
+              "quantity": 1
+            }
+          ],
+          "total": 85,
+          "type": "ring",
+          "widthName": "2-3mm"
+        },
+        "-P7U5W1lk20LRKIYP7uV": {
+          "createdAt": 1795818131608,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7U5W1lk20LRKIYP7uV",
+          "itemNumber": 1,
+          "materialName": "Silver",
+          "noJobBag": false,
+          "notes": "Two big cracks and broken section. Hollow and silver is doubly hard to repair.",
+          "reference": "108794",
+          "repairTimeMinutes": 60,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 75,
+              "id": "rebuild",
+              "name": "Rebuild",
+              "price": 45,
+              "quantity": 2,
+              "quantityLabel": "Rebuilds"
+            }
+          ],
+          "total": 75,
+          "type": "bracelet",
+          "widthName": "2-4mm"
+        }
+      }
+    },
+    "2026-11-28": {
+      "bags": {
+        "-P7XiO7VOvUMtetyvh7Z": {
+          "createdAt": 1795878916578,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7XiO7VOvUMtetyvh7Z",
+          "materialName": "Silver",
+          "noJobBag": true,
+          "notes": "Two silver jump rings provided and soldered",
+          "reference": "",
+          "repairTimeMinutes": 10,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 35,
+              "id": "solder",
+              "name": "Solder",
+              "price": 25,
+              "quantity": 2,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 35,
+          "type": "bracelet",
+          "widthName": "Under 2mm"
+        },
+        "-P7YBG8jMMstEGopwr34": {
+          "createdAt": 1795886748208,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7YBG8jMMstEGopwr34",
+          "materialName": "",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 5,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "watch-battery",
+              "name": "Watch Battery",
+              "price": 25,
+              "quantity": 1
+            }
+          ],
+          "total": 25,
+          "type": "watch",
+          "widthName": ""
+        },
+        "-P7YBWDzdMLhs_m3uPX_": {
+          "createdAt": 1795886814079,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7YBWDzdMLhs_m3uPX_",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "Reinforced both saddles and soldered clasp loop and polish",
+          "reference": "108770",
+          "repairTimeMinutes": 40,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 85,
+              "id": "solder",
+              "name": "Solder",
+              "price": 35,
+              "quantity": 3,
+              "quantityLabel": "Solders"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "quick-polish",
+              "name": "Quick polish",
+              "price": 25,
+              "quantity": 1
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 225,
+              "id": "other",
+              "name": "Supply new 16mm clasp",
+              "price": 225,
+              "quantity": 1
+            }
+          ],
+          "total": 335,
+          "type": "necklace",
+          "widthName": "2-4mm"
+        },
+        "-P7YBeZsdeWC4tToRu-F": {
+          "createdAt": 1795886852344,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7YBeZsdeWC4tToRu-F",
+          "itemNumber": 1,
+          "materialName": "Silver",
+          "noJobBag": false,
+          "notes": "Remove stuck bead (it twists off because its a screw type) and polish bracelet",
+          "reference": "107349",
+          "repairTimeMinutes": 20,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "quick-polish",
+              "name": "Quick polish",
+              "price": 25,
+              "quantity": 1
+            }
+          ],
+          "total": 25,
+          "type": "bracelet",
+          "widthName": "2-4mm"
+        },
+        "-P7YBlTl6hHXK3FiZeh0": {
+          "createdAt": 1795886880625,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "Supply new loop and weld for silver charm",
+          "goldColourName": "",
+          "id": "-P7YBlTl6hHXK3FiZeh0",
+          "materialName": "",
+          "noJobBag": true,
+          "notes": "",
+          "reference": "",
+          "repairTimeMinutes": 10,
+          "total": 25,
+          "type": "custom",
+          "widthName": ""
+        },
+        "-P7YGpE74eqFf10FSgId": {
+          "createdAt": 1795888206731,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7YGpE74eqFf10FSgId",
+          "materialName": "10k gold",
+          "noJobBag": true,
+          "notes": "Estate",
+          "reference": "",
+          "repairTimeMinutes": 10,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 50,
+              "id": "refinish",
+              "name": "Refinish",
+              "price": 50,
+              "quantity": 1
+            }
+          ],
+          "total": 50,
+          "type": "ring",
+          "widthName": "2-3mm"
+        },
+        "-P7YGsZPv5vxYb8jxyP4": {
+          "createdAt": 1795888220380,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7YGsZPv5vxYb8jxyP4",
+          "materialName": "10k gold",
+          "noJobBag": true,
+          "notes": "Estate",
+          "reference": "",
+          "repairTimeMinutes": 10,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 50,
+              "id": "refinish",
+              "name": "Refinish",
+              "price": 50,
+              "quantity": 1
+            }
+          ],
+          "total": 50,
+          "type": "ring",
+          "widthName": "2-3mm"
+        }
+      }
+    },
+    "2026-12-02": {
+      "bags": {
+        "-P7rYAeuC9fsFYmhJBkb": {
+          "createdAt": 1796228299688,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7rYAeuC9fsFYmhJBkb",
+          "itemNumber": 1,
+          "materialName": "18k gold",
+          "noJobBag": false,
+          "notes": "Pedro Dec 1",
+          "reference": "108020",
+          "repairTimeMinutes": 30,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 140,
+              "id": "solder",
+              "name": "Solder",
+              "price": 50,
+              "quantity": 3,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 140,
+          "type": "necklace",
+          "widthName": "4-6mm"
+        },
+        "-P7rYwgpfdR9Lx6KsElb": {
+          "createdAt": 1796228500515,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "deleted": true,
+          "goldColourName": "Yellow gold",
+          "id": "-P7rYwgpfdR9Lx6KsElb",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "108774",
+          "repairTimeMinutes": 45,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 35,
+              "id": "solder",
+              "name": "Solder",
+              "price": 35,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 125,
+              "id": "other",
+              "name": "Large Bail",
+              "price": 125,
+              "quantity": 1
+            }
+          ],
+          "total": 160,
+          "type": "necklace",
+          "widthName": "2-4mm"
+        },
+        "-P7rZDeD1v-aPWdchlwU": {
+          "createdAt": 1796228574054,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7rZDeD1v-aPWdchlwU",
+          "itemNumber": 11,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "Pedro Dec 1",
+          "reference": "108774",
+          "repairTimeMinutes": 45,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 35,
+              "id": "solder",
+              "name": "Solder",
+              "price": 35,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 125,
+              "id": "other",
+              "name": "Large bail",
+              "price": 125,
+              "quantity": 1
+            }
+          ],
+          "total": 160,
+          "type": "necklace",
+          "widthName": "2-4mm"
+        },
+        "-P7rZSKs9OnqmpmA-Tzi": {
+          "createdAt": 1796228634191,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7rZSKs9OnqmpmA-Tzi",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "Pedro Dec 1",
+          "reference": "108331",
+          "repairTimeMinutes": 45,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 60,
+              "id": "solder-break-only",
+              "name": "Solder break only",
+              "price": 60,
+              "quantity": 1
+            }
+          ],
+          "total": 60,
+          "type": "ring",
+          "widthName": "3-5mm"
+        },
+        "-P7rZkbqx5em8MzO7WO4": {
+          "createdAt": 1796228713165,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P7rZkbqx5em8MzO7WO4",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "Pedro Dec 1",
+          "reference": "108288",
+          "repairTimeMinutes": 45,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 95,
+              "id": "resize-down",
+              "name": "Resizing down",
+              "price": 95,
+              "quantity": 1
+            }
+          ],
+          "total": 95,
+          "type": "ring",
+          "widthName": "2-3mm"
+        },
+        "-P7r_4W9uDDWwPIwocty": {
+          "createdAt": 1796228798754,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7r_4W9uDDWwPIwocty",
+          "itemNumber": 1,
+          "materialName": "Silver",
+          "noJobBag": false,
+          "notes": "Pedro Dec 1",
+          "reference": "108353",
+          "repairTimeMinutes": 15,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "solder",
+              "name": "Solder",
+              "price": 25,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 25,
+          "type": "necklace",
+          "widthName": "Under 2mm"
+        },
+        "-P7r_GgeH9WG5KEfXKQj": {
+          "createdAt": 1796228848642,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7r_GgeH9WG5KEfXKQj",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "Pedro Dec 1",
+          "reference": "108022",
+          "repairTimeMinutes": 25,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 30,
+              "id": "solder",
+              "name": "Solder",
+              "price": 30,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            },
+            {
+              "characterFactor": false,
+              "chargedAmount": 15,
+              "id": "other",
+              "name": "Gold jump ring",
+              "price": 15,
+              "quantity": 1
+            }
+          ],
+          "total": 45,
+          "type": "necklace",
+          "widthName": "Under 2mm"
+        },
+        "-P7r_Xi26JEJe9n3xuxL": {
+          "createdAt": 1796228918363,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "",
+          "id": "-P7r_Xi26JEJe9n3xuxL",
+          "itemNumber": 2,
+          "materialName": "Other",
+          "noJobBag": false,
+          "notes": "Pedro Dec 1",
+          "reference": "108022",
+          "repairTimeMinutes": 15,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 25,
+              "id": "other",
+              "name": "Solder",
+              "price": 25,
+              "quantity": 1
+            }
+          ],
+          "total": 25,
+          "type": "necklace",
+          "widthName": "Under 2mm"
+        },
+        "-P7r_udutmboNilpGlze": {
+          "createdAt": 1796229016402,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7r_udutmboNilpGlze",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "Pedro Dec 1",
+          "reference": "108338",
+          "repairTimeMinutes": 20,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 35,
+              "id": "solder",
+              "name": "Solder",
+              "price": 35,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 35,
+          "type": "necklace",
+          "widthName": "2-4mm"
+        },
+        "-P7ra0LBM6vo02P-8EL8": {
+          "createdAt": 1796229043812,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7ra0LBM6vo02P-8EL8",
+          "itemNumber": 1,
+          "materialName": "10k gold",
+          "noJobBag": false,
+          "notes": "Pedro Dec 1",
+          "reference": "108772",
+          "repairTimeMinutes": 15,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 30,
+              "id": "solder",
+              "name": "Solder",
+              "price": 30,
+              "quantity": 1,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 30,
+          "type": "necklace",
+          "widthName": "Under 2mm"
+        },
+        "-P7raCAqM-OcKpSR2s6V": {
+          "createdAt": 1796229092301,
+          "createdByName": "Viktor",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "White gold",
+          "id": "-P7raCAqM-OcKpSR2s6V",
+          "itemNumber": 1,
+          "materialName": "14k gold",
+          "noJobBag": false,
+          "notes": "Pedro Dec 1",
+          "reference": "108008",
+          "repairTimeMinutes": 10,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 90,
+              "id": "other",
+              "name": "10mm lobster clasp",
+              "price": 90,
+              "quantity": 1
+            }
+          ],
+          "total": 90,
+          "type": "necklace",
+          "widthName": "2-4mm"
+        }
+      }
+    }
+  },
+  "members": {
+    "4oPLGoRLsyQGUa0NgzoJl1Bt91F3": {
+      "active": true,
+      "role": "viewer"
+    },
+    "MJ82Lugy2jZWQtTEHKsMBQCVo9W2": {
+      "active": true,
+      "role": "editor"
+    },
+    "ksZwFqi0mCWa7NqX4T5sxwb3VGu2": {
+      "active": true,
+      "role": "editor"
+    },
+    "pH6BQIbKTnXIbgXuZS23eN7CqE82": {
+      "active": true,
+      "role": "viewer"
+    }
+  }
+}
