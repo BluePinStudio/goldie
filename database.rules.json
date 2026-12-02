@@ -60,14 +60,17 @@
       }
     },
     "days": {
-      ".read": "auth != null && root.child('members').child(auth.uid).child('active').val() === true && (root.child('members').child(auth.uid).child('role').val() === 'editor' || root.child('members').child(auth.uid).child('role').val() === 'viewer')",
+      ".read": "auth != null && root.child('members').child(auth.uid).child('active').val() === true && (root.child('members').child(auth.uid).child('role').val() === 'editor' || root.child('members').child(auth.uid).child('role').val() === 'superEditor' || root.child('members').child(auth.uid).child('role').val() === 'viewer')",
       "$date": {
         "bags": {
           "$bagId": {
-            ".write": "auth != null && root.child('members').child(auth.uid).child('active').val() === true && root.child('members').child(auth.uid).child('role').val() === 'editor'",
-            ".validate": "newData.hasChildren(['id', 'reference', 'type', 'createdAt', 'createdByUid', 'createdByName', 'total']) && newData.child('id').val() === $bagId && newData.child('reference').isString() && newData.child('createdAt').isNumber() && newData.child('createdByUid').isString() && ((!data.exists() && newData.child('createdByUid').val() === auth.uid) || (data.exists() && newData.child('createdByUid').val() === data.child('createdByUid').val())) && newData.child('createdByName').isString() && newData.child('total').isNumber() && newData.child('total').val() >= 0 && (newData.child('type').val() === 'ring' || newData.child('type').val() === 'necklace' || newData.child('type').val() === 'bracelet' || newData.child('type').val() === 'watch' || newData.child('type').val() === 'custom') && (newData.child('type').val() === 'custom' || newData.child('tasks').hasChildren()) && (!newData.child('deleted').exists() || newData.child('deleted').isBoolean())",
+            ".write": "auth != null && root.child('members').child(auth.uid).child('active').val() === true && (root.child('members').child(auth.uid).child('role').val() === 'editor' || root.child('members').child(auth.uid).child('role').val() === 'superEditor')",
+            ".validate": "newData.hasChildren(['id', 'reference', 'type', 'createdAt', 'createdByUid', 'createdByName', 'total']) && newData.child('id').val() === $bagId && newData.child('reference').isString() && newData.child('createdAt').isNumber() && newData.child('createdByUid').isString() && ((!data.exists() && newData.child('createdByUid').val() === auth.uid) || (data.exists() && newData.child('createdByUid').val() === data.child('createdByUid').val())) && newData.child('createdByName').isString() && (!data.exists() || newData.child('createdByName').val() === data.child('createdByName').val()) && (root.child('members').child(auth.uid).child('role').val() === 'superEditor' || newData.child('performedByName').val() === data.child('performedByName').val()) && newData.child('total').isNumber() && newData.child('total').val() >= 0 && (newData.child('type').val() === 'ring' || newData.child('type').val() === 'necklace' || newData.child('type').val() === 'bracelet' || newData.child('type').val() === 'watch' || newData.child('type').val() === 'custom') && (newData.child('type').val() === 'custom' || newData.child('tasks').hasChildren()) && (!newData.child('deleted').exists() || newData.child('deleted').isBoolean())",
             "repairTimeMinutes": {
               ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() % 1 === 0"
+            },
+            "performedByName": {
+              ".validate": "newData.isString() && (newData.val() === 'Laura' || newData.val() === 'Viktor' || newData.val() === 'Pedro') && ((root.child('members').child(auth.uid).child('active').val() === true && root.child('members').child(auth.uid).child('role').val() === 'superEditor') || (data.exists() && newData.val() === data.val()))"
             },
             "itemNumber": {
               ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() % 1 === 0"

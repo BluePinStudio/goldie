@@ -71,6 +71,8 @@ const elements = {
   itemNumberField: document.querySelector("#item-number-field"),
   itemNumber: document.querySelector("#item-number"),
   repairTime: document.querySelector("#repair-time"),
+  performedByField: document.querySelector("#performed-by-field"),
+  performedBy: document.querySelector("#performed-by"),
   itemType: document.querySelector("#item-type"),
   material: document.querySelector("#material"),
   materialField: document.querySelector("#material-field"),
@@ -109,6 +111,7 @@ let holidayDefinitions = [];
 let jobs = [];
 let currentUser = null;
 let canEdit = false;
+let canAssignPerformer = false;
 let summaryHasDaySelection = false;
 let summaryRequest = 0;
 let lookupRequest = 0;
@@ -124,6 +127,7 @@ let activeDay = "";
 let toastTimeout;
 let lastActivityWriteAt = 0;
 const GRAMS_PER_TROY_OUNCE = 31.1034768;
+const STAFF_NAMES = ["Laura", "Viktor", "Pedro"];
 
 function haptic(duration = 12) {
   if ("vibrate" in navigator) navigator.vibrate(duration);
@@ -969,7 +973,7 @@ function renderBagCard(job, removable) {
       </div>
       <div class="bag-details">${taskChips}${repairTimeChip}</div>
       ${job.notes ? `<p class="bag-notes">${escapeHtml(job.notes)}</p>` : ""}
-      <span class="staff-chip" style="${userColor.style}">${escapeHtml(job.createdByName || "Staff")}</span>
+      <span class="staff-chip" style="${userColor.style}">${escapeHtml(jobPerformerName(job))}</span>
     </article>
   `;
 }
@@ -1006,8 +1010,12 @@ const STAFF_FLAG_COLORS = {
   },
 };
 
+function jobPerformerName(job) {
+  return String(job.performedByName || job.createdByName || "").trim() || "Staff";
+}
+
 function getUserColor(job) {
-  const firstName = String(job.createdByName || "").trim().split(/\s+/)[0].toLowerCase();
+  const firstName = jobPerformerName(job).split(/\s+/)[0].toLowerCase();
   const flagColor = STAFF_FLAG_COLORS[firstName];
   if (flagColor) {
     return {
@@ -1092,7 +1100,7 @@ function renderSummaryBagGroup(jobsInGroup) {
         </div>
         <div class="bag-details">${taskChips}</div>
         ${job.notes ? `<p class="bag-notes">${escapeHtml(job.notes)}</p>` : ""}
-        <span class="staff-chip" style="${staffColor.style}">${escapeHtml(job.createdByName || "Staff")}</span>
+        <span class="staff-chip" style="${staffColor.style}">${escapeHtml(jobPerformerName(job))}</span>
       </div>
     `;
   }).join("");
@@ -1266,7 +1274,7 @@ function loadLookupJob(date, jobId) {
       </div>
       <dl class="lookup-metadata">
         <div><dt>Logged</dt><dd>${escapeHtml(formatLoggedAt(job.createdAt))}</dd></div>
-        <div><dt>By</dt><dd>${escapeHtml(job.createdByName || "Unknown")}</dd></div>
+        <div><dt>By</dt><dd>${escapeHtml(jobPerformerName(job))}</dd></div>
         <div><dt>Repair time</dt><dd>${escapeHtml(formatRepairTime(job.repairTimeMinutes))}</dd></div>
       </dl>
       <h3 class="lookup-section-heading">Work</h3>
@@ -1453,8 +1461,8 @@ function renderCalendar(monthDates, selectedDate, bagsByDate) {
       if (canEdit) {
         const laborByUser = new Map();
         for (const job of bags) {
-          const identity = String(job.createdByUid || job.createdByName || "Staff");
-          const name = String(job.createdByName || "Staff").trim() || "Staff";
+          const name = jobPerformerName(job);
+          const identity = name.toLowerCase();
           const current = laborByUser.get(identity) || { name, minutes: 0, total: 0 };
           current.minutes += Number(job.repairTimeMinutes) || 0;
           current.total += Number(job.total) || 0;
@@ -1559,6 +1567,7 @@ function handleAuthState(user) {
   activeDay = "";
   jobs = [];
   canEdit = false;
+  canAssignPerformer = false;
   lookupIndex = {};
   lookupLoading = false;
   lookupLoadedAt = 0;
@@ -1566,6 +1575,8 @@ function handleAuthState(user) {
   summaryRequest += 1;
   render();
   currentUser = user;
+  elements.performedByField.hidden = true;
+  elements.performedBy.required = false;
   elements.accountBar.hidden = !user;
 
   if (!user) {
@@ -1589,9 +1600,14 @@ function handleAuthState(user) {
   const memberRef = firebaseModules.ref(database, `members/${user.uid}`);
   unsubscribeMembership = firebaseModules.onValue(memberRef, (snapshot) => {
     const member = snapshot.val();
-    if (member?.active === true && ["editor", "viewer"].includes(member.role)) {
-      canEdit = member.role === "editor";
-      elements.roleBadge.textContent = canEdit ? "Editor" : "View only";
+    if (member?.active === true && ["editor", "superEditor", "viewer"].includes(member.role)) {
+      canAssignPerformer = member.role === "superEditor";
+      canEdit = member.role === "editor" || canAssignPerformer;
+      elements.performedByField.hidden = !canAssignPerformer;
+      elements.performedBy.required = canAssignPerformer;
+      const firstName = user.displayName?.trim().split(/\s+/)[0] || "";
+      elements.performedBy.value = STAFF_NAMES.includes(firstName) ? firstName : "";
+      elements.roleBadge.textContent = canAssignPerformer ? "Super editor" : canEdit ? "Editor" : "View only";
       void recordUserActivity({ loginTime: user.metadata?.lastSignInTime });
       elements.summaryDate.value = torontoDateKey();
       summaryHasDaySelection = false;
@@ -1623,6 +1639,9 @@ function handleAuthState(user) {
     activeDay = "";
     jobs = [];
     canEdit = false;
+    canAssignPerformer = false;
+    elements.performedByField.hidden = true;
+    elements.performedBy.required = false;
     elements.roleBadge.textContent = "";
     render();
     elements.appShell.hidden = true;
@@ -1630,7 +1649,7 @@ function handleAuthState(user) {
     elements.authMethods.hidden = true;
     elements.authHeading.textContent = member?.active === true ? "Role not configured" : "Access not enabled";
     elements.authCopy.textContent = member?.active === true
-      ? "Ask an administrator to assign this account the Editor or Viewer role."
+      ? "Ask an administrator to assign this account the Editor, Super editor, or Viewer role."
       : "Ask an administrator to approve this account. If you just signed up, share your Firebase user ID with them.";
     showAuthMessage(`Firebase user ID: ${user.uid}`);
   }, (error) => {
@@ -1644,6 +1663,9 @@ function handleAuthState(user) {
     activeDay = "";
     jobs = [];
     canEdit = false;
+    canAssignPerformer = false;
+    elements.performedByField.hidden = true;
+    elements.performedBy.required = false;
     elements.roleBadge.textContent = "";
     render();
     elements.appShell.hidden = true;
@@ -1754,7 +1776,11 @@ elements.todayButton.addEventListener("click", () => {
 elements.form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!currentUser || !database || !activeDay || !canEdit) {
-    showError("Only editors can add job bags.");
+    showError("Only editors and super editors can add job bags.");
+    return;
+  }
+  if (canAssignPerformer && !STAFF_NAMES.includes(elements.performedBy.value)) {
+    showError("Choose who performed the work.");
     return;
   }
   const itemNumber = elements.noJobBag.checked ? null : Number(elements.itemNumber.value);
@@ -1804,6 +1830,7 @@ elements.form.addEventListener("submit", async (event) => {
   showError("");
   const reference = elements.noJobBag.checked ? "" : elements.reference.value;
   const firstName = currentUser.displayName?.trim().split(/\s+/)[0] || "Staff";
+  const performerName = canAssignPerformer ? elements.performedBy.value : firstName;
   const job = {
     reference,
     noJobBag: elements.noJobBag.checked,
@@ -1828,6 +1855,7 @@ elements.form.addEventListener("submit", async (event) => {
     createdAt: Date.now(),
     createdByUid: currentUser.uid,
     createdByName: firstName,
+    ...(canAssignPerformer ? { performedByName: performerName } : {}),
   };
   const submitButton = elements.form.querySelector('button[type="submit"]');
   submitButton.disabled = true;
@@ -1840,6 +1868,7 @@ elements.form.addEventListener("submit", async (event) => {
     haptic(25);
     celebrateJobAdded();
     elements.form.reset();
+    elements.performedBy.value = STAFF_NAMES.includes(firstName) ? firstName : "";
     elements.reference.setCustomValidity("");
     elements.reference.required = true;
     elements.reference.disabled = false;

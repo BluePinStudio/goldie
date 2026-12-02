@@ -245,6 +245,19 @@
                 <input class="text-input" id="repair-time" name="repair-time" type="number" min="1" step="1" inputmode="numeric" placeholder="e.g. 30" required />
               </div>
 
+              <div class="field" id="performed-by-field" hidden>
+                <label class="field-label" for="performed-by">Performed by</label>
+                <div class="select-wrap">
+                  <select class="text-input" id="performed-by" name="performed-by">
+                    <option value="" selected disabled>Choose staff member</option>
+                    <option value="Laura">Laura</option>
+                    <option value="Viktor">Viktor</option>
+                    <option value="Pedro">Pedro</option>
+                  </select>
+                  <span class="select-chevron" aria-hidden="true">⌄</span>
+                </div>
+              </div>
+
               <div class="field">
                 <label class="field-label" for="job-notes">Notes <span class="optional">OPTIONAL</span></label>
                 <textarea class="text-input notes-input" id="job-notes" name="notes" rows="2" maxlength="360" placeholder="Any details worth keeping with this bag…"></textarea>
