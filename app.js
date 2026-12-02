@@ -40,6 +40,7 @@ const elements = {
   jobsTab: document.querySelector("#jobs-tab"),
   summaryTab: document.querySelector("#summary-tab"),
   lookupTab: document.querySelector("#lookup-tab"),
+  wholesaleToggle: document.querySelector("#wholesale-view"),
   jobsView: document.querySelector("#jobs-view"),
   summaryView: document.querySelector("#summary-view"),
   lookupView: document.querySelector("#lookup-view"),
@@ -112,10 +113,12 @@ let jobs = [];
 let currentUser = null;
 let canEdit = false;
 let canAssignPerformer = false;
+let wholesaleView = false;
 let summaryHasDaySelection = false;
 let summaryRequest = 0;
 let lookupRequest = 0;
 let lookupIndex = {};
+let selectedLookupJob = null;
 let lookupLoading = false;
 let lookupLoadedAt = 0;
 let database;
@@ -468,9 +471,18 @@ function money(amount) {
   });
 }
 
+function displayedPrice(amount) {
+  return Number(amount) * (wholesaleView ? 0.5 : 1);
+}
+
+function displayMoney(amount) {
+  return money(displayedPrice(amount));
+}
+
 function calendarMoney(amount) {
-  return formatCurrency(amount, {
-    minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+  const price = displayedPrice(amount);
+  return formatCurrency(price, {
+    minimumFractionDigits: Number.isInteger(price) ? 0 : 2,
     maximumFractionDigits: 2,
     useGrouping: false,
   });
@@ -588,19 +600,19 @@ function taskRates(type, task) {
 
 function taskPriceDescription(task, rates) {
   if (!rates) return "";
-  if (task.characterFactor) return `${money(rates.setup)} setup fee + ${money(rates.unit)} per character`;
-  if (task.priceTable && rates.additional === null) return money(rates.unit);
+  if (task.characterFactor) return `${displayMoney(rates.setup)} setup fee + ${displayMoney(rates.unit)} per character`;
+  if (task.priceTable && rates.additional === null) return displayMoney(rates.unit);
   if (rates.additional !== null) {
     const unit = task.quantityLabel?.toLowerCase().replace(/s$/, "");
     return unit
-      ? `${money(rates.unit)} for the first ${unit}; ${money(rates.additional)} for each additional ${unit}`
-      : `${money(rates.unit)} for the first; ${money(rates.additional)} for each additional`;
+      ? `${displayMoney(rates.unit)} for the first ${unit}; ${displayMoney(rates.additional)} for each additional ${unit}`
+      : `${displayMoney(rates.unit)} for the first; ${displayMoney(rates.additional)} for each additional`;
   }
   if (task.quantityLabel) {
     const unit = task.quantityLabel.toLowerCase().replace(/s$/, "");
-    return `${money(rates.unit)} per ${unit}`;
+    return `${displayMoney(rates.unit)} per ${unit}`;
   }
-  return money(rates.unit);
+  return displayMoney(rates.unit);
 }
 
 function escapeHtml(value) {
@@ -911,7 +923,7 @@ function getSelection() {
 function updateEstimate() {
   if (!catalog) return;
   updateTaskPriceLabels();
-  elements.estimate.textContent = money(getSelection().total);
+  elements.estimate.textContent = displayMoney(getSelection().total);
 }
 
 function showError(message) {
@@ -924,12 +936,12 @@ function render() {
   document.querySelector(".entry-panel").hidden = !canEdit;
   const total = jobs.reduce((sum, job) => sum + (Number(job.total) || 0), 0);
   const count = jobs.length;
-  const formattedTotal = money(total);
+  const formattedTotal = displayMoney(total);
   elements.totalValue.textContent = formattedTotal;
   elements.listTotal.textContent = formattedTotal;
   elements.bagCount.textContent = String(count);
   elements.headingCount.textContent = String(count);
-  elements.averageValue.textContent = money(count ? total / count : 0);
+  elements.averageValue.textContent = displayMoney(count ? total / count : 0);
   elements.emptyState.hidden = count > 0;
   elements.bagsTotal.hidden = count === 0;
   elements.bagList.innerHTML = jobs.map((job) => renderBagCard(job, canEdit)).join("");
@@ -949,7 +961,7 @@ function renderBagCard(job, removable) {
         ? ` · ${task.quantity} characters`
         : task.quantity > 1 ? ` × ${task.quantity}` : "";
     const manualPrice = task.id === "other" && Number.isFinite(Number(task.price))
-      ? ` · ${money(task.price)}`
+      ? ` · ${displayMoney(task.price)}`
       : "";
     return `<span class="detail-chip">${escapeHtml(task.name)}${quantity}${manualPrice}</span>`;
   }).join("");
@@ -967,7 +979,7 @@ function renderBagCard(job, removable) {
           <p class="bag-subtitle">${escapeHtml(descriptors.filter(Boolean).join(" · "))}</p>
         </div>
         <div class="bag-price-wrap">
-          <strong class="bag-price">${money(job.total)}</strong>
+          <strong class="bag-price">${displayMoney(job.total)}</strong>
           ${removable ? `          <button class="remove-button" type="button" data-remove="${escapeHtml(job.id)}" aria-label="Remove ${escapeHtml(jobIdentifier)}">×</button>` : ""}
         </div>
       </div>
@@ -1079,7 +1091,7 @@ function renderSummaryBagGroup(jobsInGroup) {
           ? ` · ${task.quantity} characters`
           : task.quantity > 1 ? ` × ${task.quantity}` : "";
       const manualPrice = task.id === "other" && Number.isFinite(Number(task.price))
-        ? ` · ${money(task.price)}`
+        ? ` · ${displayMoney(task.price)}`
         : "";
       return `<span class="detail-chip">${escapeHtml(task.name)}${quantity}${manualPrice}</span>`;
     }).join("");
@@ -1093,7 +1105,7 @@ function renderSummaryBagGroup(jobsInGroup) {
             <strong>${escapeHtml(itemLabel)}</strong>
             <span>${escapeHtml(descriptors.filter(Boolean).join(" · "))}</span>
           </div>
-          <strong class="bag-group-item-price">${money(job.total)}</strong>
+          <strong class="bag-group-item-price">${displayMoney(job.total)}</strong>
         </div>
         <div class="bag-details">${taskChips}</div>
         ${job.notes ? `<p class="bag-notes">${escapeHtml(job.notes)}</p>` : ""}
@@ -1110,7 +1122,7 @@ function renderSummaryBagGroup(jobsInGroup) {
           <p class="bag-subtitle">${sortedJobs.length} ${sortedJobs.length === 1 ? "item" : "items"}</p>
         </div>
         <div class="bag-summary-meta">
-          <strong class="bag-price">${money(total)}</strong>
+          <strong class="bag-price">${displayMoney(total)}</strong>
           <span class="bag-repair-time">${escapeHtml(formatRepairTime(repairTime))}</span>
         </div>
       </div>
@@ -1201,6 +1213,7 @@ async function loadLookupData() {
   const request = ++lookupRequest;
   lookupLoading = true;
   lookupIndex = {};
+  selectedLookupJob = null;
   elements.lookupResults.innerHTML = "";
   elements.lookupDetailPanel.hidden = true;
   elements.lookupMessage.hidden = false;
@@ -1244,12 +1257,14 @@ function formatLoggedAt(timestamp) {
 }
 
 function loadLookupJob(date, jobId) {
-  elements.lookupDetailPanel.hidden = false;
   const job = lookupIndex[`${date}/${jobId}`];
   if (!job) {
+    selectedLookupJob = null;
+    elements.lookupDetailPanel.hidden = false;
     elements.lookupDetail.innerHTML = '<p class="lookup-message">This job bag is no longer available. Search again to refresh.</p>';
     return;
   }
+  selectedLookupJob = { date, jobId };
   void recordUserActivity({
     inspectedBag: {
       date,
@@ -1257,6 +1272,17 @@ function loadLookupJob(date, jobId) {
       reference: formatJobIdentifier(job),
     },
   });
+  renderLookupJob(date, jobId);
+  elements.lookupDetailPanel.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+
+function renderLookupJob(date, jobId) {
+  elements.lookupDetailPanel.hidden = false;
+  const job = lookupIndex[`${date}/${jobId}`];
+  if (!job) {
+    elements.lookupDetail.innerHTML = '<p class="lookup-message">This job bag is no longer available. Search again to refresh.</p>';
+    return;
+  }
   const tasks = Array.isArray(job.tasks) ? job.tasks : Object.values(job.tasks || {});
   const piece = job.type === "custom"
     ? `Custom · ${job.customItem || ""}`
@@ -1267,7 +1293,7 @@ function loadLookupJob(date, jobId) {
           <h2>${escapeHtml(formatJobIdentifier(job))}</h2>
           <p class="lookup-piece">${escapeHtml(piece)}</p>
         </div>
-        <strong class="lookup-total">${money(Number(job.total) || 0)}</strong>
+        <strong class="lookup-total">${displayMoney(Number(job.total) || 0)}</strong>
       </div>
       <dl class="lookup-metadata">
         <div><dt>Logged</dt><dd>${escapeHtml(formatLoggedAt(job.createdAt))}</dd></div>
@@ -1278,11 +1304,10 @@ function loadLookupJob(date, jobId) {
       ${tasks.length ? `<div class="lookup-tasks">${tasks.map((task) => {
         const quantity = task.quantity > 1 || task.sizeFactor || task.quantityLabel === "Sizes" || task.characterFactor ? ` × ${task.quantity}${task.sizeFactor || task.quantityLabel === "Sizes" ? " sizes" : task.characterFactor ? " characters" : ""}` : "";
         const amount = Number.isFinite(Number(task.chargedAmount)) ? Number(task.chargedAmount) : Number(task.price) * (Number(task.quantity) || 1);
-        return `<div class="lookup-task"><span>${escapeHtml(task.name)}${escapeHtml(quantity)}</span><strong>${money(amount)}</strong></div>`;
+        return `<div class="lookup-task"><span>${escapeHtml(task.name)}${escapeHtml(quantity)}</span><strong>${displayMoney(amount)}</strong></div>`;
       }).join("")}</div>` : '<p class="lookup-message">No repair details saved.</p>'}
       ${job.notes ? `<div class="lookup-notes"><h3 class="lookup-section-heading">Notes</h3><p>${escapeHtml(job.notes)}</p></div>` : ""}
     `;
-  elements.lookupDetailPanel.scrollIntoView({ block: "nearest", behavior: "smooth" });
 }
 
 function showAuthMessage(message) {
@@ -1556,7 +1581,11 @@ async function loadSummary() {
 }
 
 function handleAuthState(user) {
-  if (currentUser?.uid !== user?.uid) lastActivityWriteAt = 0;
+  if (currentUser?.uid !== user?.uid) {
+    lastActivityWriteAt = 0;
+    wholesaleView = false;
+    elements.wholesaleToggle.checked = false;
+  }
   unsubscribeMembership?.();
   unsubscribeDay?.();
   unsubscribeMembership = null;
@@ -1566,6 +1595,7 @@ function handleAuthState(user) {
   canEdit = false;
   canAssignPerformer = false;
   lookupIndex = {};
+  selectedLookupJob = null;
   lookupLoading = false;
   lookupLoadedAt = 0;
   lookupRequest += 1;
@@ -1748,6 +1778,17 @@ document.querySelector(".other-work").addEventListener("click", (event) => {
 elements.jobsTab.addEventListener("click", () => activatePage("jobs"));
 elements.summaryTab.addEventListener("click", () => activatePage("summary"));
 elements.lookupTab.addEventListener("click", () => activatePage("lookup"));
+elements.wholesaleToggle.addEventListener("change", () => {
+  wholesaleView = elements.wholesaleToggle.checked;
+  if (!elements.jobsView.hidden) {
+    render();
+    updateEstimate();
+  }
+  if (!elements.summaryView.hidden) void loadSummary();
+  if (!elements.lookupView.hidden && selectedLookupJob) {
+    renderLookupJob(selectedLookupJob.date, selectedLookupJob.jobId);
+  }
+});
 elements.lookupReference.addEventListener("input", () => searchLookupIndex(elements.lookupReference.value));
 for (const eventType of ["click", "input", "change"]) {
   elements.appShell.addEventListener(eventType, () => {
