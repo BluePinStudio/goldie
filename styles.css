@@ -60,9 +60,6 @@ button { cursor: pointer; }
 .view-tab { min-height: 38px; padding: 8px 15px; color: #77796e; background: transparent; border: 1px solid transparent; border-radius: 7px; font-size: 12px; font-weight: 600; }
 .view-tab:hover { background: #eeede6; }
 .view-tab.is-active { color: var(--olive-dark); background: #eef0e8; border-color: #e2e5d9; }
-.wholesale-toggle { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; color: #77796e; background: #fff; border: 1px solid var(--line); border-radius: 7px; font-size: 10px; font-weight: 600; white-space: nowrap; cursor: pointer; }
-.wholesale-toggle input { width: 15px; height: 15px; margin: 0; accent-color: var(--olive); }
-.wholesale-toggle:focus-within { outline: 2px solid #9da586; outline-offset: 2px; }
 .role-badge { margin-left: auto; padding: 6px 10px; color: #77796e; background: #efeee8; border-radius: 999px; font-size: 10px; font-weight: 600; }
 .auth-screen { display: grid; min-height: calc(100dvh - 65px); place-items: center; padding: 24px 0; }
 .auth-card { width: min(100%, 390px); padding: 28px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; text-align: center; }

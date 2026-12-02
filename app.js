@@ -40,7 +40,6 @@ const elements = {
   jobsTab: document.querySelector("#jobs-tab"),
   summaryTab: document.querySelector("#summary-tab"),
   lookupTab: document.querySelector("#lookup-tab"),
-  wholesaleToggle: document.querySelector("#wholesale-view"),
   jobsView: document.querySelector("#jobs-view"),
   summaryView: document.querySelector("#summary-view"),
   lookupView: document.querySelector("#lookup-view"),
@@ -113,7 +112,6 @@ let jobs = [];
 let currentUser = null;
 let canEdit = false;
 let canAssignPerformer = false;
-let wholesaleView = false;
 let summaryHasDaySelection = false;
 let summaryRequest = 0;
 let lookupRequest = 0;
@@ -471,16 +469,12 @@ function money(amount) {
   });
 }
 
-function displayedPrice(amount) {
-  return Number(amount) * (wholesaleView ? 0.5 : 1);
-}
-
 function displayMoney(amount) {
-  return money(displayedPrice(amount));
+  return money(amount);
 }
 
 function calendarMoney(amount) {
-  const price = displayedPrice(amount);
+  const price = Number(amount) || 0;
   return formatCurrency(price, {
     minimumFractionDigits: Number.isInteger(price) ? 0 : 2,
     maximumFractionDigits: 2,
@@ -1583,8 +1577,6 @@ async function loadSummary() {
 function handleAuthState(user) {
   if (currentUser?.uid !== user?.uid) {
     lastActivityWriteAt = 0;
-    wholesaleView = false;
-    elements.wholesaleToggle.checked = false;
   }
   unsubscribeMembership?.();
   unsubscribeDay?.();
@@ -1778,17 +1770,6 @@ document.querySelector(".other-work").addEventListener("click", (event) => {
 elements.jobsTab.addEventListener("click", () => activatePage("jobs"));
 elements.summaryTab.addEventListener("click", () => activatePage("summary"));
 elements.lookupTab.addEventListener("click", () => activatePage("lookup"));
-elements.wholesaleToggle.addEventListener("change", () => {
-  wholesaleView = elements.wholesaleToggle.checked;
-  if (!elements.jobsView.hidden) {
-    render();
-    updateEstimate();
-  }
-  if (!elements.summaryView.hidden) void loadSummary();
-  if (!elements.lookupView.hidden && selectedLookupJob) {
-    renderLookupJob(selectedLookupJob.date, selectedLookupJob.jobId);
-  }
-});
 elements.lookupReference.addEventListener("input", () => searchLookupIndex(elements.lookupReference.value));
 for (const eventType of ["click", "input", "change"]) {
   elements.appShell.addEventListener(eventType, () => {

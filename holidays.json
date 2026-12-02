@@ -19,6 +19,17 @@
     { "type": "annual", "month": 12, "day": 25, "name": "Christmas Day", "emoji": "🎄", "kind": "christmas" },
     { "type": "annual", "month": 12, "day": 26, "name": "Boxing Day", "emoji": "🎁", "kind": "christmas" },
     { "type": "annual", "month": 12, "day": 31, "name": "New Year's Eve", "emoji": "🥂" },
-    { "type": "annual", "month": 5, "day": 24, "name": "Viktor's Birthday", "emoji": "🎂" }
+    { "type": "annual", "month": 1, "day": 12, "name": "Maryse's Birthday", "emoji": "🎂", "kind": "birthday" },
+    { "type": "annual", "month": 4, "day": 20, "name": "Tammie's Birthday", "emoji": "🎂", "kind": "birthday" },
+    { "type": "annual", "month": 5, "day": 21, "name": "Angie's Birthday", "emoji": "🎂", "kind": "birthday" },
+    { "type": "annual", "month": 5, "day": 24, "name": "Viktor's Birthday", "emoji": "🎂", "kind": "birthday" },
+    { "type": "annual", "month": 5, "day": 25, "name": "Andre's Birthday", "emoji": "🎂", "kind": "birthday" },
+    { "type": "annual", "month": 5, "day": 29, "name": "France's Birthday", "emoji": "🎂", "kind": "birthday" },
+    { "type": "annual", "month": 7, "day": 9, "name": "Cheyanne's Birthday", "emoji": "🎂", "kind": "birthday" },
+    { "type": "annual", "month": 7, "day": 13, "name": "Rachel's Birthday", "emoji": "🎂", "kind": "birthday" },
+    { "type": "annual", "month": 7, "day": 24, "name": "Manon's Birthday", "emoji": "🎂", "kind": "birthday" },
+    { "type": "annual", "month": 8, "day": 27, "name": "Laura's Birthday", "emoji": "🎂", "kind": "birthday" },
+    { "type": "annual", "month": 10, "day": 4, "name": "Monique's Birthday", "emoji": "🎂", "kind": "birthday" },
+    { "type": "annual", "month": 10, "day": 21, "name": "Pride's Birthday", "emoji": "🎂", "kind": "birthday" }
   ]
 }
