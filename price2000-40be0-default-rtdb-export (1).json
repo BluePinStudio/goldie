@@ -556,14 +556,14 @@
           "tasks": [
             {
               "characterFactor": false,
-              "chargedAmount": 50,
+              "chargedAmount": 40,
               "id": "refinish",
               "name": "Refinish",
-              "price": 50,
+              "price": 40,
               "quantity": 1
             }
           ],
-          "total": 50,
+          "total": 40,
           "type": "ring",
           "widthName": "3 mm"
         },
@@ -702,10 +702,10 @@
             },
             {
               "characterFactor": false,
-              "chargedAmount": 45,
+              "chargedAmount": 20,
               "id": "chain-polish",
               "name": "Polish",
-              "price": 45,
+              "price": 20,
               "quantity": 1
             },
             {
@@ -717,7 +717,7 @@
               "quantity": 1
             }
           ],
-          "total": 100,
+          "total": 75,
           "type": "necklace",
           "widthName": ""
         },
@@ -764,14 +764,14 @@
           "tasks": [
             {
               "characterFactor": false,
-              "chargedAmount": 50,
+              "chargedAmount": 40,
               "id": "refinish",
               "name": "Refinish",
-              "price": 50,
+              "price": 40,
               "quantity": 1
             }
           ],
-          "total": 50,
+          "total": 40,
           "type": "ring",
           "widthName": "5 mm"
         },
@@ -995,14 +995,14 @@
             },
             {
               "characterFactor": false,
-              "chargedAmount": 45,
+              "chargedAmount": 20,
               "id": "chain-polish",
               "name": "Polish",
-              "price": 45,
+              "price": 20,
               "quantity": 1
             }
           ],
-          "total": 95,
+          "total": 70,
           "type": "necklace",
           "widthName": ""
         }
@@ -1257,10 +1257,10 @@
           "tasks": [
             {
               "characterFactor": false,
-              "chargedAmount": 50,
+              "chargedAmount": 40,
               "id": "refinish",
               "name": "Refinish",
-              "price": 50,
+              "price": 40,
               "quantity": 1
             },
             {
@@ -1272,7 +1272,7 @@
               "quantity": 1
             }
           ],
-          "total": 75,
+          "total": 65,
           "type": "ring",
           "widthName": "3 mm"
         },
@@ -1701,10 +1701,10 @@
           "tasks": [
             {
               "characterFactor": false,
-              "chargedAmount": 50,
+              "chargedAmount": 40,
               "id": "refinish",
               "name": "Refinish",
-              "price": 50,
+              "price": 40,
               "quantity": 1
             },
             {
@@ -1717,7 +1717,7 @@
               "quantityLabel": "Prongs"
             }
           ],
-          "total": 145,
+          "total": 135,
           "type": "ring",
           "widthName": "3 mm"
         },
@@ -2845,10 +2845,10 @@
           "tasks": [
             {
               "characterFactor": false,
-              "chargedAmount": 50,
+              "chargedAmount": 40,
               "id": "refinish",
               "name": "Refinish",
-              "price": 50,
+              "price": 40,
               "quantity": 1
             },
             {
@@ -2861,7 +2861,7 @@
               "quantityLabel": "Prongs"
             }
           ],
-          "total": 270,
+          "total": 260,
           "type": "ring",
           "widthName": "5 mm"
         }
@@ -4594,10 +4594,10 @@
           "tasks": [
             {
               "characterFactor": false,
-              "chargedAmount": 50,
+              "chargedAmount": 40,
               "id": "refinish",
               "name": "Refinish",
-              "price": 50,
+              "price": 40,
               "quantity": 1
             },
             {
@@ -4609,7 +4609,7 @@
               "quantity": 1
             }
           ],
-          "total": 90,
+          "total": 80,
           "type": "ring",
           "widthName": "2-3mm"
         },
@@ -4681,10 +4681,10 @@
           "tasks": [
             {
               "characterFactor": false,
-              "chargedAmount": 50,
+              "chargedAmount": 40,
               "id": "refinish",
               "name": "Refinish",
-              "price": 50,
+              "price": 40,
               "quantity": 1
             },
             {
@@ -4696,7 +4696,7 @@
               "quantity": 1
             }
           ],
-          "total": 140,
+          "total": 130,
           "type": "ring",
           "widthName": "2-3mm"
         },
@@ -5003,10 +5003,10 @@
           "tasks": [
             {
               "characterFactor": false,
-              "chargedAmount": 25,
+              "chargedAmount": 20,
               "id": "quick-polish",
               "name": "Quick polish",
-              "price": 25,
+              "price": 20,
               "quantity": 1
             },
             {
@@ -5018,7 +5018,7 @@
               "quantity": 1
             }
           ],
-          "total": 45,
+          "total": 40,
           "type": "necklace",
           "widthName": "2-4mm"
         },
@@ -5038,14 +5038,14 @@
           "tasks": [
             {
               "characterFactor": false,
-              "chargedAmount": 25,
+              "chargedAmount": 20,
               "id": "quick-polish",
               "name": "Quick polish",
-              "price": 25,
+              "price": 20,
               "quantity": 1
             }
           ],
-          "total": 25,
+          "total": 20,
           "type": "bracelet",
           "widthName": "2-4mm"
         },
@@ -5074,14 +5074,14 @@
             },
             {
               "characterFactor": false,
-              "chargedAmount": 25,
+              "chargedAmount": 20,
               "id": "quick-polish",
               "name": "Quick polish",
-              "price": 25,
+              "price": 20,
               "quantity": 1
             }
           ],
-          "total": 75,
+          "total": 70,
           "type": "necklace",
           "widthName": "Under 2mm"
         },
@@ -5127,14 +5127,14 @@
           "tasks": [
             {
               "characterFactor": false,
-              "chargedAmount": 25,
+              "chargedAmount": 20,
               "id": "quick-polish",
               "name": "Quick polish",
-              "price": 25,
+              "price": 20,
               "quantity": 1
             }
           ],
-          "total": 25,
+          "total": 20,
           "type": "ring",
           "widthName": "2-3mm"
         },
@@ -5153,14 +5153,14 @@
           "tasks": [
             {
               "characterFactor": false,
-              "chargedAmount": 25,
+              "chargedAmount": 20,
               "id": "quick-polish",
               "name": "Quick polish",
-              "price": 25,
+              "price": 20,
               "quantity": 1
             }
           ],
-          "total": 25,
+          "total": 20,
           "type": "ring",
           "widthName": "2-3mm"
         },
@@ -5179,14 +5179,14 @@
           "tasks": [
             {
               "characterFactor": false,
-              "chargedAmount": 25,
+              "chargedAmount": 20,
               "id": "quick-polish",
               "name": "Quick polish",
-              "price": 25,
+              "price": 20,
               "quantity": 1
             }
           ],
-          "total": 25,
+          "total": 20,
           "type": "ring",
           "widthName": "2-3mm"
         },
@@ -5205,14 +5205,14 @@
           "tasks": [
             {
               "characterFactor": false,
-              "chargedAmount": 25,
+              "chargedAmount": 20,
               "id": "quick-polish",
               "name": "Quick polish",
-              "price": 25,
+              "price": 20,
               "quantity": 1
             }
           ],
-          "total": 25,
+          "total": 20,
           "type": "ring",
           "widthName": "3-5mm"
         },
@@ -5431,10 +5431,10 @@
             },
             {
               "characterFactor": false,
-              "chargedAmount": 25,
+              "chargedAmount": 20,
               "id": "quick-polish",
               "name": "Quick polish",
-              "price": 25,
+              "price": 20,
               "quantity": 1
             },
             {
@@ -5446,7 +5446,7 @@
               "quantity": 1
             }
           ],
-          "total": 335,
+          "total": 330,
           "type": "necklace",
           "widthName": "2-4mm"
         },
@@ -5466,14 +5466,14 @@
           "tasks": [
             {
               "characterFactor": false,
-              "chargedAmount": 25,
+              "chargedAmount": 20,
               "id": "quick-polish",
               "name": "Quick polish",
-              "price": 25,
+              "price": 20,
               "quantity": 1
             }
           ],
-          "total": 25,
+          "total": 20,
           "type": "bracelet",
           "widthName": "2-4mm"
         },
@@ -5508,14 +5508,14 @@
           "tasks": [
             {
               "characterFactor": false,
-              "chargedAmount": 50,
+              "chargedAmount": 40,
               "id": "refinish",
               "name": "Refinish",
-              "price": 50,
+              "price": 40,
               "quantity": 1
             }
           ],
-          "total": 50,
+          "total": 40,
           "type": "ring",
           "widthName": "2-3mm"
         },
@@ -5534,14 +5534,14 @@
           "tasks": [
             {
               "characterFactor": false,
-              "chargedAmount": 50,
+              "chargedAmount": 40,
               "id": "refinish",
               "name": "Refinish",
-              "price": 50,
+              "price": 40,
               "quantity": 1
             }
           ],
-          "total": 50,
+          "total": 40,
           "type": "ring",
           "widthName": "2-3mm"
         }
