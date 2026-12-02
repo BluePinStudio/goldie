@@ -1020,8 +1020,7 @@ function getUserColor(job) {
   if (flagColor) {
     return {
       color: flagColor,
-      flagged: true,
-      style: `--user-bg:${flagColor.background};--user-border:${flagColor.border};--user-text:${flagColor.text};--user-flair:${flagColor.flair};--user-group-bg:${flagColor.background}`,
+      style: `--user-bg:${flagColor.background};--user-border:${flagColor.border};--user-text:${flagColor.text};--user-flair:${flagColor.flair}`,
     };
   }
 
@@ -1033,7 +1032,6 @@ function getUserColor(job) {
   const color = USER_COLORS[Math.abs(hash) % USER_COLORS.length];
   return {
     color,
-    flagged: false,
     style: `--user-bg:${color.background};--user-border:${color.border};--user-text:${color.text}`,
   };
 }
@@ -1088,9 +1086,8 @@ function renderSummaryBagGroup(jobsInGroup) {
     const descriptors = job.type === "custom"
       ? ["Custom", job.customItem]
       : [job.type === "chain" ? "Necklace" : `${job.type[0].toUpperCase()}${job.type.slice(1)}`, formatJobMaterial(job), job.widthName];
-    const staffColor = getUserColor(job);
     return `
-      <div class="bag-group-item" ${staffColor.flagged ? `style="${staffColor.style}"` : ""}>
+      <div class="bag-group-item">
         <div class="bag-group-item-heading">
           <div>
             <strong>${escapeHtml(itemLabel)}</strong>
@@ -1100,7 +1097,7 @@ function renderSummaryBagGroup(jobsInGroup) {
         </div>
         <div class="bag-details">${taskChips}</div>
         ${job.notes ? `<p class="bag-notes">${escapeHtml(job.notes)}</p>` : ""}
-        <span class="staff-chip" style="${staffColor.style}">${escapeHtml(jobPerformerName(job))}</span>
+        <span class="staff-chip">${escapeHtml(jobPerformerName(job))}</span>
       </div>
     `;
   }).join("");
