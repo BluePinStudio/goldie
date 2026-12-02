@@ -5549,34 +5549,6 @@
     },
     "2026-12-02": {
       "bags": {
-        "-P7rYAeuC9fsFYmhJBkb": {
-          "createdAt": 1796228299688,
-          "createdByName": "Viktor",
-          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
-          "customItem": "",
-          "goldColourName": "Yellow gold",
-          "id": "-P7rYAeuC9fsFYmhJBkb",
-          "itemNumber": 1,
-          "materialName": "18k gold",
-          "noJobBag": false,
-          "notes": "Pedro Dec 1",
-          "reference": "108020",
-          "repairTimeMinutes": 30,
-          "tasks": [
-            {
-              "characterFactor": false,
-              "chargedAmount": 140,
-              "id": "solder",
-              "name": "Solder",
-              "price": 50,
-              "quantity": 3,
-              "quantityLabel": "Solders"
-            }
-          ],
-          "total": 140,
-          "type": "necklace",
-          "widthName": "4-6mm"
-        },
         "-P7rYwgpfdR9Lx6KsElb": {
           "createdAt": 1796228500515,
           "createdByName": "Viktor",
@@ -5613,10 +5585,42 @@
           "total": 160,
           "type": "necklace",
           "widthName": "2-4mm"
+        }
+      }
+    },
+    "2026-12-01": {
+      "bags": {
+        "-P7rYAeuC9fsFYmhJBkb": {
+          "createdAt": 1796141899688,
+          "createdByName": "Pedro",
+          "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
+          "customItem": "",
+          "goldColourName": "Yellow gold",
+          "id": "-P7rYAeuC9fsFYmhJBkb",
+          "itemNumber": 1,
+          "materialName": "18k gold",
+          "noJobBag": false,
+          "notes": "",
+          "reference": "108020",
+          "repairTimeMinutes": 30,
+          "tasks": [
+            {
+              "characterFactor": false,
+              "chargedAmount": 140,
+              "id": "solder",
+              "name": "Solder",
+              "price": 50,
+              "quantity": 3,
+              "quantityLabel": "Solders"
+            }
+          ],
+          "total": 140,
+          "type": "necklace",
+          "widthName": "4-6mm"
         },
         "-P7rZDeD1v-aPWdchlwU": {
-          "createdAt": 1796228574054,
-          "createdByName": "Viktor",
+          "createdAt": 1796142174054,
+          "createdByName": "Pedro",
           "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
           "customItem": "",
           "goldColourName": "Yellow gold",
@@ -5624,7 +5628,7 @@
           "itemNumber": 11,
           "materialName": "10k gold",
           "noJobBag": false,
-          "notes": "Pedro Dec 1",
+          "notes": "",
           "reference": "108774",
           "repairTimeMinutes": 45,
           "tasks": [
@@ -5651,8 +5655,8 @@
           "widthName": "2-4mm"
         },
         "-P7rZSKs9OnqmpmA-Tzi": {
-          "createdAt": 1796228634191,
-          "createdByName": "Viktor",
+          "createdAt": 1796142234191,
+          "createdByName": "Pedro",
           "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
           "customItem": "",
           "goldColourName": "Yellow gold",
@@ -5660,7 +5664,7 @@
           "itemNumber": 1,
           "materialName": "10k gold",
           "noJobBag": false,
-          "notes": "Pedro Dec 1",
+          "notes": "",
           "reference": "108331",
           "repairTimeMinutes": 45,
           "tasks": [
@@ -5678,8 +5682,8 @@
           "widthName": "3-5mm"
         },
         "-P7rZkbqx5em8MzO7WO4": {
-          "createdAt": 1796228713165,
-          "createdByName": "Viktor",
+          "createdAt": 1796142313165,
+          "createdByName": "Pedro",
           "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
           "customItem": "",
           "goldColourName": "White gold",
@@ -5687,7 +5691,7 @@
           "itemNumber": 1,
           "materialName": "10k gold",
           "noJobBag": false,
-          "notes": "Pedro Dec 1",
+          "notes": "",
           "reference": "108288",
           "repairTimeMinutes": 45,
           "tasks": [
@@ -5705,8 +5709,8 @@
           "widthName": "2-3mm"
         },
         "-P7r_4W9uDDWwPIwocty": {
-          "createdAt": 1796228798754,
-          "createdByName": "Viktor",
+          "createdAt": 1796142398754,
+          "createdByName": "Pedro",
           "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
           "customItem": "",
           "goldColourName": "",
@@ -5714,7 +5718,7 @@
           "itemNumber": 1,
           "materialName": "Silver",
           "noJobBag": false,
-          "notes": "Pedro Dec 1",
+          "notes": "",
           "reference": "108353",
           "repairTimeMinutes": 15,
           "tasks": [
@@ -5733,8 +5737,8 @@
           "widthName": "Under 2mm"
         },
         "-P7r_GgeH9WG5KEfXKQj": {
-          "createdAt": 1796228848642,
-          "createdByName": "Viktor",
+          "createdAt": 1796142448642,
+          "createdByName": "Pedro",
           "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
           "customItem": "",
           "goldColourName": "Yellow gold",
@@ -5742,7 +5746,7 @@
           "itemNumber": 1,
           "materialName": "10k gold",
           "noJobBag": false,
-          "notes": "Pedro Dec 1",
+          "notes": "",
           "reference": "108022",
           "repairTimeMinutes": 25,
           "tasks": [
@@ -5769,8 +5773,8 @@
           "widthName": "Under 2mm"
         },
         "-P7r_Xi26JEJe9n3xuxL": {
-          "createdAt": 1796228918363,
-          "createdByName": "Viktor",
+          "createdAt": 1796142518363,
+          "createdByName": "Pedro",
           "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
           "customItem": "",
           "goldColourName": "",
@@ -5778,7 +5782,7 @@
           "itemNumber": 2,
           "materialName": "Other",
           "noJobBag": false,
-          "notes": "Pedro Dec 1",
+          "notes": "",
           "reference": "108022",
           "repairTimeMinutes": 15,
           "tasks": [
@@ -5796,8 +5800,8 @@
           "widthName": "Under 2mm"
         },
         "-P7r_udutmboNilpGlze": {
-          "createdAt": 1796229016402,
-          "createdByName": "Viktor",
+          "createdAt": 1796142616402,
+          "createdByName": "Pedro",
           "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
           "customItem": "",
           "goldColourName": "Yellow gold",
@@ -5805,7 +5809,7 @@
           "itemNumber": 1,
           "materialName": "10k gold",
           "noJobBag": false,
-          "notes": "Pedro Dec 1",
+          "notes": "",
           "reference": "108338",
           "repairTimeMinutes": 20,
           "tasks": [
@@ -5824,8 +5828,8 @@
           "widthName": "2-4mm"
         },
         "-P7ra0LBM6vo02P-8EL8": {
-          "createdAt": 1796229043812,
-          "createdByName": "Viktor",
+          "createdAt": 1796142643812,
+          "createdByName": "Pedro",
           "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
           "customItem": "",
           "goldColourName": "Yellow gold",
@@ -5833,7 +5837,7 @@
           "itemNumber": 1,
           "materialName": "10k gold",
           "noJobBag": false,
-          "notes": "Pedro Dec 1",
+          "notes": "",
           "reference": "108772",
           "repairTimeMinutes": 15,
           "tasks": [
@@ -5852,8 +5856,8 @@
           "widthName": "Under 2mm"
         },
         "-P7raCAqM-OcKpSR2s6V": {
-          "createdAt": 1796229092301,
-          "createdByName": "Viktor",
+          "createdAt": 1796142692301,
+          "createdByName": "Pedro",
           "createdByUid": "ksZwFqi0mCWa7NqX4T5sxwb3VGu2",
           "customItem": "",
           "goldColourName": "White gold",
@@ -5861,7 +5865,7 @@
           "itemNumber": 1,
           "materialName": "14k gold",
           "noJobBag": false,
-          "notes": "Pedro Dec 1",
+          "notes": "",
           "reference": "108008",
           "repairTimeMinutes": 10,
           "tasks": [

@@ -985,7 +985,38 @@ const USER_COLORS = [
   { background: "#eee8df", border: "#b8a58c", text: "#6d604f" },
 ];
 
+const STAFF_FLAG_COLORS = {
+  laura: {
+    background: "#fff8f7",
+    border: "#e5c4c0",
+    text: "#79443f",
+    flair: "linear-gradient(90deg, #d52b1e 0 33.333%, #fff 33.333% 66.667%, #d52b1e 66.667%)",
+  },
+  viktor: {
+    background: "#f7f9fc",
+    border: "#c4d0e0",
+    text: "#435875",
+    flair: "linear-gradient(90deg, #fff 0 33.333%, #0039a6 33.333% 66.667%, #d52b1e 66.667%)",
+  },
+  pedro: {
+    background: "#fbfff4",
+    border: "#cbd8a4",
+    text: "#4e6626",
+    flair: "linear-gradient(90deg, #ffdf00 0 33.333%, #009b3a 33.333% 66.667%, #002776 66.667%)",
+  },
+};
+
 function getUserColor(job) {
+  const firstName = String(job.createdByName || "").trim().split(/\s+/)[0].toLowerCase();
+  const flagColor = STAFF_FLAG_COLORS[firstName];
+  if (flagColor) {
+    return {
+      color: flagColor,
+      flagged: true,
+      style: `--user-bg:${flagColor.background};--user-border:${flagColor.border};--user-text:${flagColor.text};--user-flair:${flagColor.flair};--user-group-bg:${flagColor.background}`,
+    };
+  }
+
   const identity = String(job.createdByUid || job.createdByName || "staff");
   let hash = 0;
   for (let index = 0; index < identity.length; index += 1) {
@@ -994,6 +1025,7 @@ function getUserColor(job) {
   const color = USER_COLORS[Math.abs(hash) % USER_COLORS.length];
   return {
     color,
+    flagged: false,
     style: `--user-bg:${color.background};--user-border:${color.border};--user-text:${color.text}`,
   };
 }
@@ -1050,7 +1082,7 @@ function renderSummaryBagGroup(jobsInGroup) {
       : [job.type === "chain" ? "Necklace" : `${job.type[0].toUpperCase()}${job.type.slice(1)}`, formatJobMaterial(job), job.widthName];
     const staffColor = getUserColor(job);
     return `
-      <div class="bag-group-item">
+      <div class="bag-group-item" ${staffColor.flagged ? `style="${staffColor.style}"` : ""}>
         <div class="bag-group-item-heading">
           <div>
             <strong>${escapeHtml(itemLabel)}</strong>
