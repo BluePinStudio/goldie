@@ -1916,7 +1916,6 @@ async function loadOverview() {
       { label: "Engraving characters", value: numberFormat.format(craftStats.engravingCharacters) },
     ]);
     renderOverviewStatRows(elements.overviewResources, [
-      { label: "Ring sizes changed", value: numberFormat.format(craftStats.ringSizesChanged) },
       ...overviewMaterialRows(craftStats, numberFormat),
     ]);
     renderOverviewRankList(
