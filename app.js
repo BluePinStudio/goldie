@@ -54,6 +54,7 @@ const elements = {
   lookupDetail: document.querySelector("#lookup-detail"),
   roleBadge: document.querySelector("#role-badge"),
   summaryDate: document.querySelector("#summary-date"),
+  calendarPriceFilter: document.querySelector("#calendar-price-filter"),
   calendarMonthLabel: document.querySelector("#calendar-month-label"),
   calendarGrid: document.querySelector("#calendar-grid"),
   previousMonth: document.querySelector("#previous-month"),
@@ -1523,23 +1524,38 @@ function renderSelectedDay(dayKey, dayBags) {
   elements.dayPageHeading.dateTime = dayKey;
   const holidays = configuredHolidaysForGrid([dayKey], holidayDefinitions).get(dayKey) || [];
   const holidayDescription = holidays.map((holiday) => `${holiday.emoji} ${holiday.name}`).join(" · ");
-  const hasBags = dayBags.length > 0;
+  const filteredBags = filterCalendarBags(dayBags);
+  const hasBags = filteredBags.length > 0;
   elements.selectedDayHolidays.textContent = holidayDescription;
-  elements.selectedDayHolidays.hidden = !hasBags || holidays.length === 0;
-  elements.selectedDayEmptyHeading.textContent = holidays.length
+  elements.selectedDayHolidays.hidden = dayBags.length === 0 || holidays.length === 0;
+  const emptyHeading = elements.calendarPriceFilter.value === "amended"
+    ? "No amended-price job bags for this day."
+    : elements.calendarPriceFilter.value === "unamended"
+      ? "No job bags without an amended price for this day."
+      : "No job bags for this day.";
+  elements.selectedDayEmptyHeading.textContent = !dayBags.length && holidays.length
     ? `No job bags for this day · ${holidayDescription}`
-    : "No job bags for this day.";
-  elements.selectedDayList.innerHTML = groupSummaryBags(dayBags).map((jobsInGroup) => renderSummaryBagGroup(jobsInGroup, dayKey)).join("");
+    : emptyHeading;
+  elements.selectedDayList.innerHTML = groupSummaryBags(filteredBags).map((jobsInGroup) => renderSummaryBagGroup(jobsInGroup, dayKey)).join("");
   elements.selectedDayList.querySelectorAll("[data-amend-price]").forEach((button) => {
-    button.addEventListener("click", () => openPriceAmendment(button.dataset.amendDate, button.dataset.amendPrice, dayBags));
+    button.addEventListener("click", () => openPriceAmendment(button.dataset.amendDate, button.dataset.amendPrice, filteredBags));
   });
   elements.selectedDayEmpty.hidden = hasBags;
   elements.selectedDayPanel.hidden = false;
 }
 
+function filterCalendarBags(bags) {
+  const filter = elements.calendarPriceFilter.value;
+  if (filter === "all") return bags;
+  return bags.filter((job) => {
+    const hasAmendedPrice = job.priceAmendment?.price !== undefined;
+    return filter === "amended" ? hasAmendedPrice : !hasAmendedPrice;
+  });
+}
+
 function totalForDates(dateKeys, bagsByDate) {
   return dateKeys.reduce((sum, date) => {
-    const bags = bagsByDate.get(date) || [];
+    const bags = filterCalendarBags(bagsByDate.get(date) || []);
     return sum + bags.reduce((bagSum, job) => bagSum + finalJobPrice(job), 0);
   }, 0);
 }
@@ -1561,7 +1577,7 @@ function renderCalendar(monthDates, selectedDate, bagsByDate) {
     const week = calendarDays.slice(index, index + 7);
     const weekDates = week;
     const dayMarkup = week.map((dateKey) => {
-      const bags = bagsByDate.get(dateKey) || [];
+      const bags = filterCalendarBags(bagsByDate.get(dateKey) || []);
       const total = bags.reduce((sum, job) => sum + finalJobPrice(job), 0);
       const date = new Date(`${dateKey}T12:00:00Z`);
       const hasFullMoon = fullMoonDates.has(dateKey);
@@ -1998,6 +2014,9 @@ elements.todayButton.addEventListener("click", () => {
   elements.dayView.hidden = true;
   elements.calendarView.hidden = false;
   elements.selectedDayPanel.hidden = true;
+  loadSummary();
+});
+elements.calendarPriceFilter.addEventListener("change", () => {
   loadSummary();
 });
 
