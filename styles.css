@@ -269,7 +269,7 @@ h2 { font: 600 21px/1.25 var(--serif); margin-bottom: 0; letter-spacing: -.2px; 
 .detail-chip { padding: 4px 7px; color: #787a70; background: #f4f3ed; border-radius: 4px; font-size: 9px; }
 .price-amendment { display: grid; gap: 4px; margin-top: 9px; color: #77796e; font-size: 10px; line-height: 1.4; }
 .price-amendment-timestamp { color: #929386; font-size: 9px; }
-.amend-price-button { align-self: flex-start; margin-top: 9px; padding: 5px 8px; color: var(--olive-dark); background: #fff; border: 1px solid #dfe2d7; border-radius: 5px; font-size: 10px; font-weight: 600; cursor: pointer; }
+.amend-price-button { flex: 0 0 auto; padding: 4px 6px; color: var(--olive-dark); background: #fff; border: 1px solid #dfe2d7; border-radius: 5px; font-size: 9px; font-weight: 600; cursor: pointer; }
 .amend-price-button:hover { background: #f0f1e9; border-color: #b7b9aa; }
 .staff-chip { display: inline-flex; margin-top: 10px; padding: 4px 8px; color: var(--user-text, #52603d); background: var(--user-bg, #eff1e9); border: 1px solid var(--user-border, #dfe3d4); border-radius: 999px; font-size: 10px; font-weight: 600; }
 .bag-card-grouped { padding-bottom: 10px; }
@@ -277,6 +277,7 @@ h2 { font: 600 21px/1.25 var(--serif); margin-bottom: 0; letter-spacing: -.2px; 
 .bag-group-item { padding: 9px 10px 10px; background: rgb(255 255 255 / 72%); border: 1px solid #eae8e0; border-radius: 7px; }
 .bag-group-item-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
 .bag-group-item-heading > div { display: grid; gap: 2px; min-width: 0; }
+.bag-group-item-heading > .bag-group-item-price-wrap { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 .bag-group-item-heading strong { color: #383b31; font-size: 11px; }
 .bag-group-item-heading span { color: #8d8f83; font-size: 9px; text-transform: capitalize; }
 .bag-group-item-heading .bag-group-item-price { flex-shrink: 0; font: 600 14px var(--serif); }

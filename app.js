@@ -1022,7 +1022,7 @@ function renderBagCard(job, removable, dayKey = "") {
     </div>
   ` : "";
   const amendmentButton = canAmendPrice && dayKey
-    ? `<button class="amend-price-button" type="button" data-amend-price="${escapeHtml(job.id)}" data-amend-date="${escapeHtml(dayKey)}">${amendedPrice ? "Edit amended price" : "Amend price"}</button>`
+    ? `<button class="amend-price-button" type="button" data-amend-price="${escapeHtml(job.id)}" data-amend-date="${escapeHtml(dayKey)}" aria-label="Edit final price for ${escapeHtml(jobIdentifier)}">Edit</button>`
     : "";
   return `
     <article class="bag-card" style="${userColor.style}">
@@ -1033,12 +1033,12 @@ function renderBagCard(job, removable, dayKey = "") {
         </div>
         <div class="bag-price-wrap">
           <strong class="bag-price">${displayMoney(finalJobPrice(job))}</strong>
+          ${amendmentButton}
           ${removable ? `          <button class="remove-button" type="button" data-remove="${escapeHtml(job.id)}" aria-label="Remove ${escapeHtml(jobIdentifier)}">×</button>` : ""}
         </div>
       </div>
       <div class="bag-details">${taskChips}${repairTimeChip}</div>
       ${amendmentMarkup}
-      ${amendmentButton}
       ${job.notes ? `<p class="bag-notes">${escapeHtml(job.notes)}</p>` : ""}
       <span class="staff-chip" style="${userColor.style}">${escapeHtml(jobPerformerName(job))}</span>
     </article>
@@ -1161,7 +1161,7 @@ function renderSummaryBagGroup(jobsInGroup, dayKey) {
       </div>
     ` : "";
     const amendmentButton = canAmendPrice && dayKey
-      ? `<button class="amend-price-button" type="button" data-amend-price="${escapeHtml(job.id)}" data-amend-date="${escapeHtml(dayKey)}">${job.priceAmendment?.price !== undefined ? "Edit amended price" : "Amend price"}</button>`
+      ? `<button class="amend-price-button" type="button" data-amend-price="${escapeHtml(job.id)}" data-amend-date="${escapeHtml(dayKey)}" aria-label="Edit final price for ${escapeHtml(formatJobIdentifier(job))}">Edit</button>`
       : "";
     return `
       <div class="bag-group-item">
@@ -1170,11 +1170,13 @@ function renderSummaryBagGroup(jobsInGroup, dayKey) {
             <strong>${escapeHtml(itemLabel)}</strong>
             <span>${escapeHtml(descriptors.filter(Boolean).join(" · "))}</span>
           </div>
-          <strong class="bag-group-item-price">${displayMoney(finalJobPrice(job))}</strong>
+          <div class="bag-group-item-price-wrap">
+            <strong class="bag-group-item-price">${displayMoney(finalJobPrice(job))}</strong>
+            ${amendmentButton}
+          </div>
         </div>
         <div class="bag-details">${taskChips}</div>
         ${amendmentMarkup}
-        ${amendmentButton}
         ${job.notes ? `<p class="bag-notes">${escapeHtml(job.notes)}</p>` : ""}
         <span class="staff-chip">${escapeHtml(jobPerformerName(job))}</span>
       </div>
