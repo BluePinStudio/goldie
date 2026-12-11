@@ -185,6 +185,7 @@ const RING_GOLD_PER_SIZE_MM = 2.4;
 const LASER_WIRE_DIAMETER_MM = 0.25;
 const LASER_WIRE_LENGTH_PER_SOLDER_MM = 2;
 const LASER_WIRE_LENGTH_PER_REBUILD_MM = 6;
+const LASER_WIRE_LENGTH_PER_PRONG_MM = 6;
 const RING_SOLDER_PIECE_LENGTH_MM = 1;
 const GOLD_ALLOY_DENSITY_G_PER_CM3 = { 10: 11.57, 14: 13.07, 18: 15.58 };
 const STAFF_NAMES = ["Laura", "Viktor", "Pedro"];
@@ -1703,6 +1704,8 @@ function overviewCraftStats(bags) {
 
       const isSolder = taskId === "solder" || (!task.id && taskName.toLowerCase() === "solder");
       const isRebuild = taskId === "rebuild" || (!task.id && taskName.toLowerCase() === "rebuild");
+      const isProngRetip = taskId === "retip-prongs"
+        || (!task.id && /retip(?:ped|ping)?\s+prongs?/i.test(taskName));
       const isResizeUp = taskId === "resize-up" || (!task.id && /resizing up/i.test(taskName));
       const isResizeDown = taskId === "resize-down" || (!task.id && /resizing down/i.test(taskName));
       if (taskId.includes("rhodium") || /rhodium/i.test(taskName)) rhodiumPlatings += quantity;
@@ -1739,11 +1742,15 @@ function overviewCraftStats(bags) {
           });
         }
       }
-      if ((type === "necklace" || type === "bracelet") && (isSolder || isRebuild)) {
+      const usesLaserWire = ((type === "necklace" || type === "bracelet") && (isSolder || isRebuild))
+        || (type === "ring" && isProngRetip);
+      if (usesLaserWire) {
         if (goldKarat) {
           const lengthPerTaskMm = isRebuild
             ? LASER_WIRE_LENGTH_PER_REBUILD_MM
-            : LASER_WIRE_LENGTH_PER_SOLDER_MM;
+            : isProngRetip
+              ? LASER_WIRE_LENGTH_PER_PRONG_MM
+              : LASER_WIRE_LENGTH_PER_SOLDER_MM;
           const lengthMm = quantity * lengthPerTaskMm;
           const wireVolumeMm3 = lengthMm
             * Math.PI * (LASER_WIRE_DIAMETER_MM / 2) ** 2;
@@ -1815,7 +1822,7 @@ function overviewMaterialRows(craftStats, numberFormat) {
         `Laser wire · ${usage.materialName}`,
         usage,
         `${measurementFormat.format(usage.amount)} mm`,
-        `${LASER_WIRE_DIAMETER_MM}mm diameter; ${LASER_WIRE_LENGTH_PER_SOLDER_MM}mm per solder, ${LASER_WIRE_LENGTH_PER_REBUILD_MM}mm per rebuild`,
+        `${LASER_WIRE_DIAMETER_MM}mm diameter; ${LASER_WIRE_LENGTH_PER_SOLDER_MM}mm per solder, ${LASER_WIRE_LENGTH_PER_REBUILD_MM}mm per rebuild, ${LASER_WIRE_LENGTH_PER_PRONG_MM}mm per retipped prong`,
       );
     });
   craftStats.ringSolderUse
