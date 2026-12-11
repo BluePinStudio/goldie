@@ -184,6 +184,7 @@ const RING_STOCK_THICKNESS_MM = 1.2;
 const RING_GOLD_PER_SIZE_MM = 2.4;
 const LASER_WIRE_DIAMETER_MM = 0.25;
 const LASER_WIRE_LENGTH_PER_SOLDER_MM = 2;
+const LASER_WIRE_LENGTH_PER_REBUILD_MM = 6;
 const RING_SOLDER_PIECE_LENGTH_MM = 1;
 const GOLD_ALLOY_DENSITY_G_PER_CM3 = { 10: 11.57, 14: 13.07, 18: 15.58 };
 const STAFF_NAMES = ["Laura", "Viktor", "Pedro"];
@@ -1647,6 +1648,7 @@ function overviewCraftStats(bags) {
   let ringsResized = 0;
   let ringSizesChanged = 0;
   let engravingCharacters = 0;
+  let rhodiumPlatings = 0;
   const recordCraft = (name, dollars) => {
     const key = name.toLowerCase();
     const countedCraft = taskCounts.get(key) || { name, count: 0 };
@@ -1699,8 +1701,11 @@ function overviewCraftStats(bags) {
       const craftName = taskId === "other" ? "Other work" : taskName;
       recordCraft(craftName, taskChargedAmount(task));
 
+      const isSolder = taskId === "solder" || (!task.id && taskName.toLowerCase() === "solder");
+      const isRebuild = taskId === "rebuild" || (!task.id && taskName.toLowerCase() === "rebuild");
       const isResizeUp = taskId === "resize-up" || (!task.id && /resizing up/i.test(taskName));
       const isResizeDown = taskId === "resize-down" || (!task.id && /resizing down/i.test(taskName));
+      if (taskId.includes("rhodium") || /rhodium/i.test(taskName)) rhodiumPlatings += quantity;
       if (type === "ring" && isResizeUp) {
         ringSizesChanged += quantity;
         if (goldKarat) {
@@ -1734,10 +1739,12 @@ function overviewCraftStats(bags) {
           });
         }
       }
-      if ((type === "necklace" || type === "bracelet")
-        && (taskId === "solder" || (!task.id && taskName.toLowerCase() === "solder"))) {
+      if ((type === "necklace" || type === "bracelet") && (isSolder || isRebuild)) {
         if (goldKarat) {
-          const lengthMm = quantity * LASER_WIRE_LENGTH_PER_SOLDER_MM;
+          const lengthPerTaskMm = isRebuild
+            ? LASER_WIRE_LENGTH_PER_REBUILD_MM
+            : LASER_WIRE_LENGTH_PER_SOLDER_MM;
+          const lengthMm = quantity * lengthPerTaskMm;
           const wireVolumeMm3 = lengthMm
             * Math.PI * (LASER_WIRE_DIAMETER_MM / 2) ** 2;
           addMaterialEstimate(laserWireUse, materialLabel.toLowerCase(), {
@@ -1761,6 +1768,7 @@ function overviewCraftStats(bags) {
     workTypes,
     ringsResized,
     ringSizesChanged,
+    rhodiumPlatings,
     ringGoldUse: Array.from(ringGoldUse.values()),
     laserWireUse: Array.from(laserWireUse.values()),
     ringSolderUse: Array.from(ringSolderUse.values()),
@@ -1807,7 +1815,7 @@ function overviewMaterialRows(craftStats, numberFormat) {
         `Laser wire · ${usage.materialName}`,
         usage,
         `${measurementFormat.format(usage.amount)} mm`,
-        `${LASER_WIRE_DIAMETER_MM}mm diameter; ${LASER_WIRE_LENGTH_PER_SOLDER_MM}mm per necklace / bracelet solder`,
+        `${LASER_WIRE_DIAMETER_MM}mm diameter; ${LASER_WIRE_LENGTH_PER_SOLDER_MM}mm per solder, ${LASER_WIRE_LENGTH_PER_REBUILD_MM}mm per rebuild`,
       );
     });
   craftStats.ringSolderUse
@@ -1820,7 +1828,6 @@ function overviewMaterialRows(craftStats, numberFormat) {
         `${RING_SOLDER_PIECE_LENGTH_MM}mm × ${LASER_WIRE_DIAMETER_MM}mm diameter per piece; one for downsizing, two for upsizing`,
       );
     });
-
   if (!rows.length) {
     rows.push({
       label: "Gold materials",
@@ -1828,6 +1835,10 @@ function overviewMaterialRows(craftStats, numberFormat) {
       note: "No gold resizing or solder use estimated this month",
     });
   }
+  rows.push({
+    label: "Rhodium platings completed",
+    value: numberFormat.format(craftStats.rhodiumPlatings),
+  });
   rows.push({
     label: "Total estimated material cost",
     value: costUnavailable ? "Unavailable" : displayMoney(totalCost),
