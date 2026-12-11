@@ -120,7 +120,7 @@
       <main id="app-shell" hidden>
         <nav class="view-nav" aria-label="App pages">
           <button class="view-tab is-active" id="jobs-tab" type="button" aria-pressed="true">Journal</button>
-          <button class="view-tab" id="summary-tab" type="button" aria-pressed="false">Summary</button>
+          <button class="view-tab" id="summary-tab" type="button" aria-pressed="false">Calendar</button>
           <button class="view-tab" id="lookup-tab" type="button" aria-pressed="false">Lookup</button>
           <span class="role-badge" id="role-badge"></span>
         </nav>
@@ -292,47 +292,59 @@
         </div>
         </div>
         <section class="summary-view" id="summary-view" aria-labelledby="summary-heading" hidden>
-          <div class="summary-page-heading">
-            <h1 id="summary-heading">Summary</h1>
-            <input id="summary-date" type="hidden">
-          </div>
-          <section class="panel calendar-panel" aria-labelledby="calendar-month-label">
-            <div class="panel-heading calendar-heading">
-              <div class="calendar-heading-content">
-                <div class="calendar-heading-row">
-                  <div class="calendar-month-nav" aria-label="Calendar month navigation">
-                    <button class="month-nav-button" id="previous-month" type="button" aria-label="Previous month">‹</button>
-                    <h2 class="calendar-month-label" id="calendar-month-label"></h2>
-                    <button class="month-nav-today" id="today-button" type="button">Today</button>
-                    <button class="month-nav-button" id="next-month" type="button" aria-label="Next month">›</button>
+          <div id="calendar-view">
+            <div class="summary-page-heading">
+              <h1 id="summary-heading">Calendar</h1>
+              <input id="summary-date" type="hidden">
+            </div>
+            <section class="panel calendar-panel" aria-labelledby="calendar-month-label">
+              <div class="panel-heading calendar-heading">
+                <div class="calendar-heading-content">
+                  <div class="calendar-heading-row">
+                    <div class="calendar-month-nav" aria-label="Calendar month navigation">
+                      <button class="month-nav-button" id="previous-month" type="button" aria-label="Previous month">‹</button>
+                      <h2 class="calendar-month-label" id="calendar-month-label"></h2>
+                      <button class="month-nav-today" id="today-button" type="button">Today</button>
+                      <button class="month-nav-button" id="next-month" type="button" aria-label="Next month">›</button>
+                    </div>
+                    <div class="calendar-month-total">
+                      <span class="calendar-month-total-label">MONTH TOTAL</span>
+                      <strong id="calendar-month-total">$0</strong>
+                    </div>
                   </div>
-                  <div class="calendar-month-total">
-                    <span class="calendar-month-total-label">MONTH TOTAL</span>
-                    <strong id="calendar-month-total">$0</strong>
-                  </div>
+                  <p class="calendar-caption">Select a day to view its job bags.</p>
                 </div>
-                <p class="calendar-caption">Select a day to view its job bags.</p>
               </div>
-            </div>
-            <div class="calendar-weekdays" aria-hidden="true">
-              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
-              <span class="week-total-heading">Week total</span>
-            </div>
-            <div class="calendar-weeks" id="calendar-grid" role="group" aria-label="Job totals by day"></div>
-          </section>
-          <section class="panel day-summary-panel" id="selected-day-panel" aria-labelledby="selected-day-heading" hidden>
-            <div class="panel-heading day-summary-heading">
+              <div class="calendar-weekdays" aria-hidden="true">
+                <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                <span class="week-total-heading">Week total</span>
+              </div>
+              <div class="calendar-weeks" id="calendar-grid" role="group" aria-label="Job totals by day"></div>
+            </section>
+          </div>
+          <div class="day-view" id="day-view" hidden>
+            <div class="day-page-heading">
+              <button class="back-to-calendar" id="back-to-calendar" type="button">
+                <span aria-hidden="true">←</span> Back to calendar
+              </button>
               <div>
-                <h2 id="selected-day-heading">Job bags</h2>
-                <time class="bags-date" id="selected-day-date"></time>
-                <p class="selected-day-holidays" id="selected-day-holidays" hidden></p>
+                <p class="eyebrow">DAY SUMMARY</p>
+                <h1><time id="day-page-heading"></time></h1>
               </div>
             </div>
-            <div class="bag-list" id="selected-day-list"></div>
-            <div class="empty-state" id="selected-day-empty" hidden>
-              <h3 id="selected-day-empty-heading">No job bags for this day.</h3>
-            </div>
-          </section>
+            <section class="panel day-summary-panel" id="selected-day-panel" aria-labelledby="selected-day-heading" hidden>
+              <div class="panel-heading day-summary-heading">
+                <div>
+                  <h2 id="selected-day-heading">Job bags</h2>
+                  <p class="selected-day-holidays" id="selected-day-holidays" hidden></p>
+                </div>
+              </div>
+              <div class="bag-list" id="selected-day-list"></div>
+              <div class="empty-state" id="selected-day-empty" hidden>
+                <h3 id="selected-day-empty-heading">No job bags for this day.</h3>
+              </div>
+            </section>
+          </div>
           <p class="summary-error" id="summary-error" role="alert" hidden></p>
         </section>
         <section class="lookup-view" id="lookup-view" aria-labelledby="lookup-heading" hidden>

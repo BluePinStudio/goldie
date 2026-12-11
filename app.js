@@ -42,6 +42,10 @@ const elements = {
   lookupTab: document.querySelector("#lookup-tab"),
   jobsView: document.querySelector("#jobs-view"),
   summaryView: document.querySelector("#summary-view"),
+  calendarView: document.querySelector("#calendar-view"),
+  dayView: document.querySelector("#day-view"),
+  backToCalendar: document.querySelector("#back-to-calendar"),
+  dayPageHeading: document.querySelector("#day-page-heading"),
   lookupView: document.querySelector("#lookup-view"),
   lookupReference: document.querySelector("#lookup-reference"),
   lookupResults: document.querySelector("#lookup-results"),
@@ -57,7 +61,6 @@ const elements = {
   todayButton: document.querySelector("#today-button"),
   calendarMonthTotal: document.querySelector("#calendar-month-total"),
   selectedDayPanel: document.querySelector("#selected-day-panel"),
-  selectedDayDate: document.querySelector("#selected-day-date"),
   selectedDayHolidays: document.querySelector("#selected-day-holidays"),
   selectedDayList: document.querySelector("#selected-day-list"),
   selectedDayEmpty: document.querySelector("#selected-day-empty"),
@@ -1414,6 +1417,8 @@ function activatePage(page) {
   elements.jobsView.hidden = !isJournal;
   elements.summaryView.hidden = !isSummary;
   elements.lookupView.hidden = !isLookup;
+  elements.calendarView.hidden = summaryHasDaySelection;
+  elements.dayView.hidden = !summaryHasDaySelection;
   elements.jobsTab.classList.toggle("is-active", isJournal);
   elements.jobsTab.setAttribute("aria-pressed", String(isJournal));
   elements.summaryTab.classList.toggle("is-active", isSummary);
@@ -1425,8 +1430,8 @@ function activatePage(page) {
 }
 
 function renderSelectedDay(dayKey, dayBags) {
-  elements.selectedDayDate.dateTime = dayKey;
-  elements.selectedDayDate.textContent = formatDay(dayKey);
+  elements.dayPageHeading.textContent = formatDay(dayKey);
+  elements.dayPageHeading.dateTime = dayKey;
   const holidays = configuredHolidaysForGrid([dayKey], holidayDefinitions).get(dayKey) || [];
   const holidayDescription = holidays.map((holiday) => `${holiday.emoji} ${holiday.name}`).join(" · ");
   const hasBags = dayBags.length > 0;
@@ -1528,6 +1533,8 @@ function renderCalendar(monthDates, selectedDate, bagsByDate) {
       void recordUserActivity({ calendarDate: dateKey });
       elements.summaryDate.value = dateKey;
       summaryHasDaySelection = true;
+      elements.calendarView.hidden = true;
+      elements.dayView.hidden = false;
       if (!monthDates.includes(dateKey)) {
         elements.selectedDayPanel.hidden = true;
         void loadSummary();
@@ -1546,8 +1553,15 @@ async function loadSummary() {
   const monthDates = calendarMonthDates(selectedDate);
   const calendarDates = calendarGridDates(monthDates);
   elements.summaryError.hidden = true;
+  elements.calendarView.hidden = summaryHasDaySelection;
+  elements.dayView.hidden = !summaryHasDaySelection;
   elements.calendarGrid.innerHTML = '<p class="loading-message">Loading calendar…</p>';
-  if (!summaryHasDaySelection) elements.selectedDayPanel.hidden = true;
+  if (!summaryHasDaySelection) {
+    elements.selectedDayPanel.hidden = true;
+  } else {
+    elements.selectedDayPanel.hidden = false;
+    elements.selectedDayList.innerHTML = '<p class="loading-message">Loading day…</p>';
+  }
 
   try {
     const dateRangeQuery = firebaseModules.query(
@@ -1770,6 +1784,12 @@ document.querySelector(".other-work").addEventListener("click", (event) => {
 elements.jobsTab.addEventListener("click", () => activatePage("jobs"));
 elements.summaryTab.addEventListener("click", () => activatePage("summary"));
 elements.lookupTab.addEventListener("click", () => activatePage("lookup"));
+elements.backToCalendar.addEventListener("click", () => {
+  summaryHasDaySelection = false;
+  elements.dayView.hidden = true;
+  elements.calendarView.hidden = false;
+  elements.calendarGrid.querySelector(`[data-calendar-date="${elements.summaryDate.value}"]`)?.focus();
+});
 elements.lookupReference.addEventListener("input", () => searchLookupIndex(elements.lookupReference.value));
 for (const eventType of ["click", "input", "change"]) {
   elements.appShell.addEventListener(eventType, () => {
@@ -1779,6 +1799,8 @@ for (const eventType of ["click", "input", "change"]) {
 function changeCalendarMonth(offset) {
   elements.summaryDate.value = shiftMonthDateKey(elements.summaryDate.value, offset);
   summaryHasDaySelection = false;
+  elements.dayView.hidden = true;
+  elements.calendarView.hidden = false;
   elements.selectedDayPanel.hidden = true;
   loadSummary();
 }
@@ -1788,6 +1810,8 @@ elements.nextMonth.addEventListener("click", () => changeCalendarMonth(1));
 elements.todayButton.addEventListener("click", () => {
   elements.summaryDate.value = torontoDateKey();
   summaryHasDaySelection = false;
+  elements.dayView.hidden = true;
+  elements.calendarView.hidden = false;
   elements.selectedDayPanel.hidden = true;
   loadSummary();
 });
