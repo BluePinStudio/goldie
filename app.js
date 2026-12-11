@@ -1015,6 +1015,7 @@ function renderBagCard(job, removable, dayKey = "") {
   const repairTimeChip = `<span class="detail-chip">Repair time · ${escapeHtml(formatRepairTime(job.repairTimeMinutes))}</span>`;
   const userColor = getUserColor(job);
   const countryRibbon = renderCountryRibbon(userColor);
+  const countryRibbonClass = userColor.ribbon ? " has-country-ribbon" : "";
   const amendedPrice = job.priceAmendment?.price !== undefined;
   const amendmentMarkup = amendedPrice ? `
     <div class="price-amendment">
@@ -1027,7 +1028,7 @@ function renderBagCard(job, removable, dayKey = "") {
     ? `<button class="amend-price-button" type="button" data-amend-price="${escapeHtml(job.id)}" data-amend-date="${escapeHtml(dayKey)}" aria-label="Edit final price for ${escapeHtml(jobIdentifier)}">Edit</button>`
     : "";
   return `
-    <article class="bag-card" style="${userColor.style}">
+    <article class="bag-card${countryRibbonClass}" style="${userColor.style}">
       ${countryRibbon}
       <div class="bag-topline">
         <div class="bag-title-wrap">
@@ -1109,7 +1110,12 @@ function getUserColor(job) {
 
 function renderCountryRibbon(userColor) {
   if (!userColor.ribbon) return "";
-  return `<span class="country-ribbon country-ribbon-${userColor.ribbon}" aria-hidden="true"><span></span><span></span><span></span></span>`;
+  const mapleLeaf = userColor.ribbon === "canada" ? `
+    <svg class="country-ribbon-maple" viewBox="0 0 30 30" focusable="false">
+      <path d="M15 1 18 7 23 4 22 11 29 12 23 16 26 21 19 20 18 27 15 24 12 27 11 20 4 21 7 16 1 12 8 11 7 4 12 7Z" />
+    </svg>
+  ` : "";
+  return `<span class="country-ribbon country-ribbon-${userColor.ribbon}" aria-hidden="true">${mapleLeaf}</span>`;
 }
 
 function groupSummaryBags(dayBags) {
@@ -1146,6 +1152,7 @@ function renderSummaryBagGroup(jobsInGroup, dayKey) {
   const total = sortedJobs.reduce((sum, job) => sum + finalJobPrice(job), 0);
   const userColor = getUserColor(sortedJobs[0]);
   const countryRibbon = renderCountryRibbon(userColor);
+  const countryRibbonClass = userColor.ribbon ? " has-country-ribbon" : "";
   const itemMarkup = sortedJobs.map((job) => {
     const itemNumber = Number(job.itemNumber);
     const itemLabel = Number.isInteger(itemNumber) && itemNumber >= 1 ? `Item ${itemNumber}` : "Job bag item";
@@ -1194,7 +1201,7 @@ function renderSummaryBagGroup(jobsInGroup, dayKey) {
   }).join("");
   const repairTime = sortedJobs.reduce((sum, job) => sum + (Number(job.repairTimeMinutes) || 0), 0);
   return `
-    <article class="bag-card bag-card-grouped" style="${userColor.style}">
+    <article class="bag-card bag-card-grouped${countryRibbonClass}" style="${userColor.style}">
       ${countryRibbon}
       <div class="bag-topline">
         <div class="bag-title-wrap">
