@@ -74,6 +74,10 @@ const elements = {
   overviewAmendedTotal: document.querySelector("#overview-amended-total"),
   overviewAmendedCount: document.querySelector("#overview-amended-count"),
   overviewReductionTotal: document.querySelector("#overview-reduction-total"),
+  overviewWorkTypes: document.querySelector("#overview-work-types"),
+  overviewResources: document.querySelector("#overview-resources"),
+  overviewTopCrafts: document.querySelector("#overview-top-crafts"),
+  overviewMaterials: document.querySelector("#overview-materials"),
   calendarMonthLabel: document.querySelector("#calendar-month-label"),
   calendarGrid: document.querySelector("#calendar-grid"),
   previousMonth: document.querySelector("#previous-month"),
@@ -1560,6 +1564,116 @@ function overviewMonthName(dateKey) {
   }).format(new Date(`${dateKey}T12:00:00Z`));
 }
 
+function overviewCraftStats(bags) {
+  const workTypes = { necklace: 0, bracelet: 0, ring: 0, watch: 0, earring: 0, other: 0 };
+  const taskCounts = new Map();
+  const materialCounts = new Map();
+  let ringsResized = 0;
+  let ringSizesChanged = 0;
+  let goldResizeLengthMm = 0;
+  let laserWireLengthMm = 0;
+  let engravingCharacters = 0;
+  let benchMinutes = 0;
+
+  for (const job of bags) {
+    const type = job.type === "chain" ? "necklace" : job.type;
+    if (Object.prototype.hasOwnProperty.call(workTypes, type)) workTypes[type] += 1;
+    else workTypes.other += 1;
+
+    const minutes = Number(job.repairTimeMinutes);
+    if (Number.isFinite(minutes) && minutes > 0) benchMinutes += minutes;
+
+    const materialName = String(job.materialName || "").trim();
+    if (materialName) {
+      const materialKey = materialName.toLowerCase();
+      const material = materialCounts.get(materialKey) || { name: materialName, count: 0 };
+      material.count += 1;
+      materialCounts.set(materialKey, material);
+    }
+
+    const tasks = Array.isArray(job.tasks)
+      ? job.tasks.filter((task) => task && typeof task === "object")
+      : [];
+    const ringResizeTasks = tasks.filter((task) =>
+      ["resize-up", "resize-down"].includes(String(task.id || "").toLowerCase())
+      || (!task.id && /resizing (up|down)/i.test(String(task.name || ""))));
+    if (type === "ring" && ringResizeTasks.length) ringsResized += 1;
+
+    for (const task of tasks) {
+      const taskId = String(task.id || "").trim().toLowerCase();
+      const taskName = String(task.name || task.id || "Other work").trim() || "Other work";
+      const taskQuantity = Number(task.quantity);
+      const quantity = Number.isFinite(taskQuantity) && taskQuantity > 0 ? taskQuantity : 1;
+      const taskNameKey = taskName.toLowerCase();
+      if (taskId !== "other") {
+        const currentTask = taskCounts.get(taskNameKey) || { name: taskName, count: 0 };
+        currentTask.count += 1;
+        taskCounts.set(taskNameKey, currentTask);
+      }
+
+      const isResizeUp = taskId === "resize-up" || (!task.id && /resizing up/i.test(taskName));
+      const isResizeDown = taskId === "resize-down" || (!task.id && /resizing down/i.test(taskName));
+      if (type === "ring" && isResizeUp) {
+        ringSizesChanged += quantity;
+        if (/\bgold\b/i.test(materialName)) goldResizeLengthMm += quantity * 2.4;
+      } else if (type === "ring" && isResizeDown) {
+        ringSizesChanged += 1;
+      }
+      if ((type === "necklace" || type === "bracelet")
+        && (taskId === "solder" || (!task.id && taskName.toLowerCase() === "solder"))) {
+        laserWireLengthMm += quantity;
+      }
+      if (task.characterFactor === true || taskId.includes("engrave") || /engraving/i.test(taskName)) {
+        engravingCharacters += quantity;
+      }
+    }
+  }
+
+  const rank = (counts, limit) => Array.from(counts.values())
+    .sort((left, right) => right.count - left.count || left.name.localeCompare(right.name))
+    .slice(0, limit);
+  return {
+    workTypes,
+    ringsResized,
+    ringSizesChanged,
+    goldResizeLengthMm,
+    laserWireLengthMm,
+    engravingCharacters,
+    benchMinutes,
+    topCrafts: rank(taskCounts, 5),
+    materials: rank(materialCounts, 5),
+  };
+}
+
+function renderOverviewStatRows(container, rows) {
+  container.innerHTML = rows.map(({ label, value, note }) => `
+    <div class="overview-stat-row">
+      <dt>${escapeHtml(label)}</dt>
+      <dd>${escapeHtml(value)}${note ? `<small>${escapeHtml(note)}</small>` : ""}</dd>
+    </div>
+  `).join("");
+}
+
+function renderOverviewRankList(container, entries, countLabel) {
+  if (!entries.length) {
+    container.innerHTML = '<li class="overview-stat-empty">No entries recorded this month.</li>';
+    return;
+  }
+  const highestCount = Math.max(...entries.map((entry) => entry.count));
+  container.innerHTML = entries.map((entry, index) => {
+    const meterLabel = `${entry.name}: ${entry.count} ${countLabel}`;
+    const width = (entry.count / highestCount) * 100;
+    return `
+      <li class="overview-rank-row">
+        <span class="overview-rank-number">${String(index + 1).padStart(2, "0")}</span>
+        <span class="overview-rank-name" title="${escapeHtml(entry.name)}">${escapeHtml(entry.name)}</span>
+        <span class="overview-rank-value">${entry.count} ${escapeHtml(countLabel)}</span>
+        <span class="overview-rank-track" role="meter" aria-valuemin="0" aria-valuemax="${highestCount}" aria-valuenow="${entry.count}" aria-label="${escapeHtml(meterLabel)}"><span style="width: ${width}%"></span></span>
+      </li>
+    `;
+  }).join("");
+}
+
 async function loadOverview() {
   if (!database || !currentUser || !overviewMonthDate) return;
   const request = ++overviewRequest;
@@ -1591,6 +1705,8 @@ async function loadOverview() {
       (sum, job) => sum + (Number(job.total) || 0) - Number(job.priceAmendment.price),
       0,
     );
+    const craftStats = overviewCraftStats(bags);
+    const numberFormat = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
 
     elements.overviewCaption.textContent = bags.length
       ? "A look back at the work completed this month."
@@ -1604,6 +1720,31 @@ async function loadOverview() {
     elements.overviewAmendedTotal.textContent = displayMoney(amendedTotal);
     elements.overviewAmendedCount.textContent = `${amendedBags.length} ${amendedBags.length === 1 ? "job bag amended" : "job bags amended"}`;
     elements.overviewReductionTotal.textContent = displayMoney(netReduction);
+    renderOverviewStatRows(elements.overviewWorkTypes, [
+      { label: "Necklaces repaired", value: numberFormat.format(craftStats.workTypes.necklace) },
+      { label: "Rings resized", value: numberFormat.format(craftStats.ringsResized) },
+      { label: "Bracelets repaired", value: numberFormat.format(craftStats.workTypes.bracelet) },
+      { label: "Watches serviced", value: numberFormat.format(craftStats.workTypes.watch) },
+      { label: "Earrings repaired", value: numberFormat.format(craftStats.workTypes.earring) },
+      { label: "Other / custom jobs", value: numberFormat.format(craftStats.workTypes.other) },
+    ]);
+    renderOverviewStatRows(elements.overviewResources, [
+      { label: "Ring sizes changed", value: numberFormat.format(craftStats.ringSizesChanged) },
+      {
+        label: "Gold for ring upsizing",
+        value: `${numberFormat.format(craftStats.goldResizeLengthMm)} mm`,
+        note: "Estimated at 2.4 mm per size",
+      },
+      {
+        label: "Laser solder wire",
+        value: `${numberFormat.format(craftStats.laserWireLengthMm)} mm`,
+        note: "Estimated at 1 mm per necklace / bracelet solder",
+      },
+      { label: "Engraving characters", value: numberFormat.format(craftStats.engravingCharacters) },
+      { label: "Time at the bench", value: formatRepairTime(craftStats.benchMinutes) },
+    ]);
+    renderOverviewRankList(elements.overviewTopCrafts, craftStats.topCrafts, "uses");
+    renderOverviewRankList(elements.overviewMaterials, craftStats.materials, "bags");
     elements.overviewLoading.hidden = true;
     elements.overviewContent.hidden = false;
   } catch (error) {
