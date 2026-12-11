@@ -60,6 +60,8 @@ const elements = {
   overviewMonthLabel: document.querySelector("#overview-month-label"),
   overviewCaption: document.querySelector(".overview-caption"),
   overviewHeroHeading: document.querySelector("#overview-hero-heading"),
+  overviewHero: document.querySelector(".overview-hero"),
+  overviewHeroMark: document.querySelector(".overview-hero-mark"),
   overviewPreviousMonth: document.querySelector("#overview-previous-month"),
   overviewNextMonth: document.querySelector("#overview-next-month"),
   overviewCurrentMonth: document.querySelector("#overview-current-month"),
@@ -1611,6 +1613,11 @@ function overviewMonthName(dateKey) {
   }).format(new Date(`${dateKey}T12:00:00Z`));
 }
 
+function overviewMonthGraphic(dateKey) {
+  const graphics = ["❄", "♡", "♧", "☂", "✿", "✦", "☼", "✺", "❧", "☾", "✧", "❆"];
+  return graphics[Number(dateKey.slice(5, 7)) - 1] || "✦";
+}
+
 function overviewCraftStats(bags) {
   const workTypes = { necklace: 0, bracelet: 0, ring: 0, watch: 0, earring: 0, other: 0 };
   const taskCounts = new Map();
@@ -1641,14 +1648,14 @@ function overviewCraftStats(bags) {
 
     const materialName = String(job.materialName || "").trim();
     const goldKarat = goldKaratFromMaterialName(materialName);
+    const goldColour = String(job.goldColourName || "").replace(/\s+gold$/i, "").trim();
+    const materialLabel = /\bgold\b/i.test(materialName) && goldColour
+      ? `${materialName.replace(/\s+gold$/i, "").trim()} ${goldColour} gold`
+      : materialName;
     if (materialName) {
-      const goldColour = String(job.goldColourName || "").replace(/\s+gold$/i, "").trim();
-      const materialLabel = /\bgold\b/i.test(materialName) && goldColour
-        ? `${materialName.replace(/\s+gold$/i, "").trim()} ${goldColour} gold`
-        : materialName;
       const materialKey = materialLabel.toLowerCase();
-      const material = materialCounts.get(materialKey) || { name: materialLabel, count: 0 };
-      material.count += 1;
+      const material = materialCounts.get(materialKey) || { name: materialLabel, items: 0 };
+      material.items += 1;
       materialCounts.set(materialKey, material);
     }
     const ringWidthName = String(job.widthName || "").trim();
@@ -1715,10 +1722,11 @@ function overviewCraftStats(bags) {
           const lengthMm = quantity * LASER_WIRE_LENGTH_PER_SOLDER_MM;
           const wireVolumeMm3 = lengthMm
             * Math.PI * (LASER_WIRE_DIAMETER_MM / 2) ** 2;
-          addMaterialEstimate(laserWireUse, String(goldKarat), {
+          addMaterialEstimate(laserWireUse, materialLabel.toLowerCase(), {
             amount: lengthMm,
             volumeMm3: wireVolumeMm3,
             karat: goldKarat,
+            materialName: materialLabel,
           });
         }
       }
@@ -1741,7 +1749,7 @@ function overviewCraftStats(bags) {
     engravingCharacters,
     topCraftsByFrequency: rank(taskCounts, "count", 5),
     topCraftsByDollars: rank(taskDollars, "dollars", 5),
-    materials: rank(materialCounts, 5),
+    materials: rank(materialCounts, "items", 5),
   };
 }
 
@@ -1775,10 +1783,10 @@ function overviewMaterialRows(craftStats, numberFormat) {
       );
     });
   craftStats.laserWireUse
-    .sort((left, right) => left.karat - right.karat)
+    .sort((left, right) => left.karat - right.karat || left.materialName.localeCompare(right.materialName))
     .forEach((usage) => {
       addCostRow(
-        `Laser wire · ${usage.karat}k`,
+        `Laser wire · ${usage.materialName}`,
         usage,
         `${measurementFormat.format(usage.amount)} mm`,
         `${LASER_WIRE_DIAMETER_MM}mm diameter; ${LASER_WIRE_LENGTH_PER_SOLDER_MM}mm per necklace / bracelet solder`,
@@ -1855,6 +1863,8 @@ async function loadOverview() {
   const request = ++overviewRequest;
   const monthDates = calendarMonthDates(overviewMonthDate);
   elements.overviewMonthLabel.textContent = overviewMonthName(overviewMonthDate);
+  elements.overviewHero.dataset.month = String(Number(overviewMonthDate.slice(5, 7)));
+  elements.overviewHeroMark.textContent = overviewMonthGraphic(overviewMonthDate);
   elements.overviewLoading.hidden = false;
   elements.overviewError.hidden = true;
   elements.overviewContent.hidden = true;
@@ -1903,11 +1913,11 @@ async function loadOverview() {
       { label: "Watches serviced", value: numberFormat.format(craftStats.workTypes.watch) },
       { label: "Earrings repaired", value: numberFormat.format(craftStats.workTypes.earring) },
       { label: "Other / custom jobs", value: numberFormat.format(craftStats.workTypes.other) },
+      { label: "Engraving characters", value: numberFormat.format(craftStats.engravingCharacters) },
     ]);
     renderOverviewStatRows(elements.overviewResources, [
       { label: "Ring sizes changed", value: numberFormat.format(craftStats.ringSizesChanged) },
       ...overviewMaterialRows(craftStats, numberFormat),
-      { label: "Engraving characters", value: numberFormat.format(craftStats.engravingCharacters) },
     ]);
     renderOverviewRankList(
       elements.overviewTopCraftsByDollars,
@@ -1926,9 +1936,9 @@ async function loadOverview() {
     renderOverviewRankList(
       elements.overviewMaterials,
       craftStats.materials,
-      (entry) => entry.count,
+      (entry) => entry.items,
       (count) => count,
-      "bags",
+      "items",
     );
     elements.overviewLoading.hidden = true;
     elements.overviewContent.hidden = false;
