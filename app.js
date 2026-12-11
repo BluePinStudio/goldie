@@ -170,7 +170,14 @@ let toastTimeout;
 let lastActivityWriteAt = 0;
 let goldSpotPricePerGram = null;
 const GRAMS_PER_TROY_OUNCE = 31.1034768;
-const RING_WIDTH_ESTIMATE_MM_BY_ID = { "2mm": 1, "3mm": 2.5, "5mm": 4, "8mm": 7 };
+const RING_WIDTH_ESTIMATE_MM_BY_NAME = {
+  "under 2mm": 1,
+  "2-3mm": 2.5,
+  "3-5mm": 4,
+  "6-8mm": 7,
+  "under 3mm": 2,
+  "5-8mm": 6.5,
+};
 const RING_STOCK_THICKNESS_MM = 1.2;
 const RING_GOLD_PER_SIZE_MM = 2.4;
 const LASER_WIRE_DIAMETER_MM = 0.25;
@@ -1615,6 +1622,17 @@ function overviewCraftStats(bags) {
   let ringsResized = 0;
   let ringSizesChanged = 0;
   let engravingCharacters = 0;
+  const recordCraft = (name, dollars) => {
+    const key = name.toLowerCase();
+    const countedCraft = taskCounts.get(key) || { name, count: 0 };
+    countedCraft.count += 1;
+    taskCounts.set(key, countedCraft);
+    if (Number.isFinite(dollars) && dollars > 0) {
+      const revenueCraft = taskDollars.get(key) || { name, dollars: 0 };
+      revenueCraft.dollars += dollars;
+      taskDollars.set(key, revenueCraft);
+    }
+  };
 
   for (const job of bags) {
     const type = job.type === "chain" ? "necklace" : job.type;
@@ -1633,12 +1651,16 @@ function overviewCraftStats(bags) {
       material.count += 1;
       materialCounts.set(materialKey, material);
     }
-    const ringWidth = (catalog?.ringWidths || []).find((width) => width.name === job.widthName);
-    const ringWidthMm = ringWidth ? RING_WIDTH_ESTIMATE_MM_BY_ID[ringWidth.id] : null;
+    const ringWidthName = String(job.widthName || "").trim();
+    const ringWidthKey = ringWidthName.toLowerCase().replace(/\s*-\s*/g, "-").replace(/\s+/g, " ");
+    const ringWidthMm = RING_WIDTH_ESTIMATE_MM_BY_NAME[ringWidthKey];
 
     const tasks = Array.isArray(job.tasks)
       ? job.tasks.filter((task) => task && typeof task === "object")
       : [];
+    if (type === "custom" && tasks.length === 0) {
+      recordCraft("Custom work", Number(job.total));
+    }
     const ringResizeTasks = tasks.filter((task) =>
       ["resize-up", "resize-down"].includes(String(task.id || "").toLowerCase())
       || (!task.id && /resizing (up|down)/i.test(String(task.name || ""))));
@@ -1649,18 +1671,8 @@ function overviewCraftStats(bags) {
       const taskName = String(task.name || task.id || "Other work").trim() || "Other work";
       const taskQuantity = Number(task.quantity);
       const quantity = Number.isFinite(taskQuantity) && taskQuantity > 0 ? taskQuantity : 1;
-      const taskNameKey = taskName.toLowerCase();
-      if (taskId !== "other") {
-        const currentTask = taskCounts.get(taskNameKey) || { name: taskName, count: 0 };
-        currentTask.count += 1;
-        taskCounts.set(taskNameKey, currentTask);
-        const chargedAmount = taskChargedAmount(task);
-        if (Number.isFinite(chargedAmount) && chargedAmount > 0) {
-          const currentRevenue = taskDollars.get(taskNameKey) || { name: taskName, dollars: 0 };
-          currentRevenue.dollars += chargedAmount;
-          taskDollars.set(taskNameKey, currentRevenue);
-        }
-      }
+      const craftName = taskId === "other" ? "Other work" : taskName;
+      recordCraft(craftName, taskChargedAmount(task));
 
       const isResizeUp = taskId === "resize-up" || (!task.id && /resizing up/i.test(taskName));
       const isResizeDown = taskId === "resize-down" || (!task.id && /resizing down/i.test(taskName));
@@ -1673,7 +1685,7 @@ function overviewCraftStats(bags) {
               amount: lengthMm,
               volumeMm3: lengthMm * ringWidthMm * RING_STOCK_THICKNESS_MM,
               karat: goldKarat,
-              widthName: ringWidth.name,
+              widthName: ringWidthName,
               widthMm: ringWidthMm,
             });
           }
@@ -1806,7 +1818,12 @@ function renderOverviewStatRows(container, rows) {
   container.innerHTML = rows.map(({ label, value, note }) => `
     <div class="overview-stat-row">
       <dt>${escapeHtml(label)}</dt>
-      <dd>${escapeHtml(value)}${note ? `<small>${escapeHtml(note)}</small>` : ""}</dd>
+      <dd>${escapeHtml(value)}${note ? `
+        <details class="overview-help">
+          <summary aria-label="Show details for ${escapeHtml(label)}">?</summary>
+          <span class="overview-help-popover">${escapeHtml(note)}</span>
+        </details>
+      ` : ""}</dd>
     </div>
   `).join("");
 }
