@@ -1,6 +1,6 @@
 {
   "currency": "CAD",
-  "rateCardNote": "All rates in ratesCAD are explicit. Shank rates are listed by width and material; for widths above 2 mm, the first size uses the first rate and each additional size uses the additional rate. Necklace and bracelet soldering is priced by width and solder count; earring soldering uses the 4 mm rate. Rebuilding, ring sizing up, and retip prongs use first/additional pricing. Engraving has one setup fee and a per-character rate. Watch battery replacement is $25 and bracelet adjustment is $5. Enter custom-work prices on each job bag.",
+  "rateCardNote": "All rates in ratesCAD are explicit. Shank rates are listed by width and material; for widths above 2 mm, the first size uses the first rate and each additional size uses the additional rate. Ring resizing up uses first/additional pricing across three width bands; resizing down is a flat price by width band and material. Necklace and bracelet soldering is priced by width and solder count; earring soldering uses the 4 mm rate. Rebuilding and retip prongs use first/additional pricing. Engraving has one setup fee and a per-character rate. Watch battery replacement is $25 and bracelet adjustment is $5. Enter custom-work prices on each job bag.",
   "materials": [
     { "id": "gold-10k", "name": "10k gold" },
     { "id": "gold-14k", "name": "14k gold" },
@@ -19,6 +19,11 @@
     { "id": "3mm", "name": "2-3mm" },
     { "id": "5mm", "name": "3-5mm" },
     { "id": "8mm", "name": "6-8mm" }
+  ],
+  "resizeWidths": [
+    { "id": "under-3mm", "name": "Under 3mm" },
+    { "id": "3-5mm", "name": "3-5mm" },
+    { "id": "5-8mm", "name": "5-8mm" }
   ],
   "necklaceWidths": [
     { "id": "2mm", "name": "Under 2mm" },
@@ -76,28 +81,21 @@
         }
       },
       "resize-up": {
-        "2mm": {
+        "under-3mm": {
           "silver": { "first": 60, "additional": 20 },
           "gold-10k": { "first": 115, "additional": 35 },
           "gold-14k": { "first": 140, "additional": 45 },
           "gold-18k": { "first": 150, "additional": 55 },
           "platinum": { "first": 140, "additional": 50 }
         },
-        "3mm": {
+        "3-5mm": {
           "silver": { "first": 70, "additional": 25 },
           "gold-10k": { "first": 145, "additional": 45 },
-          "gold-14k": { "first": 170, "additional": 55 },
+          "gold-14k": { "first": 160, "additional": 55 },
           "gold-18k": { "first": 185, "additional": 65 },
           "platinum": { "first": 170, "additional": 60 }
         },
-        "5mm": {
-          "silver": { "first": 70, "additional": 25 },
-          "gold-10k": { "first": 145, "additional": 45 },
-          "gold-14k": { "first": 170, "additional": 55 },
-          "gold-18k": { "first": 185, "additional": 65 },
-          "platinum": { "first": 170, "additional": 60 }
-        },
-        "8mm": {
+        "5-8mm": {
           "silver": { "first": 80, "additional": 35 },
           "gold-10k": { "first": 160, "additional": 55 },
           "gold-14k": { "first": 185, "additional": 65 },
@@ -106,10 +104,9 @@
         }
       },
       "resize-down": {
-        "2mm": { "silver": 65, "gold-10k": 80, "gold-14k": 90, "gold-18k": 95, "platinum": 95 },
-        "3mm": { "silver": 70, "gold-10k": 95, "gold-14k": 100, "gold-18k": 105, "platinum": 105 },
-        "5mm": { "silver": 70, "gold-10k": 95, "gold-14k": 100, "gold-18k": 105, "platinum": 105 },
-        "8mm": { "silver": 75, "gold-10k": 105, "gold-14k": 110, "gold-18k": 115, "platinum": 115 }
+        "under-3mm": { "silver": 65, "gold-10k": 80, "gold-14k": 90, "gold-18k": 95, "platinum": 95 },
+        "3-5mm": { "silver": 70, "gold-10k": 95, "gold-14k": 100, "gold-18k": 105, "platinum": 105 },
+        "5-8mm": { "silver": 75, "gold-10k": 105, "gold-14k": 110, "gold-18k": 115, "platinum": 115 }
       },
       "quick-polish": 20,
       "refinish": 40,
@@ -176,8 +173,8 @@
     "ring": [
       { "id": "full-shank", "name": "Half-shank replacement", "priceTable": "full-shank", "quantityLabel": "Sizes" },
       { "id": "quarter-shank", "name": "Quarter-shank replacement", "priceTable": "quarter-shank", "quantityLabel": "Sizes" },
-      { "id": "resize-up", "name": "Resizing up", "priceTable": "resize-up", "quantityLabel": "Sizes" },
-      { "id": "resize-down", "name": "Resizing down", "priceTable": "resize-down" },
+      { "id": "resize-up", "name": "Resizing up", "priceTable": "resize-up", "resizeWidthBased": true, "quantityLabel": "Sizes" },
+      { "id": "resize-down", "name": "Resizing down", "priceTable": "resize-down", "resizeWidthBased": true },
       { "id": "quick-polish", "name": "Quick polish", "priceKey": "quick-polish" },
       { "id": "refinish", "name": "Refinish", "priceKey": "refinish" },
       { "id": "refinish-rhodium", "name": "Refinish and rhodium plating", "priceKey": "refinish-rhodium", "eligibleMaterials": ["silver", "gold-10k", "gold-14k", "gold-18k"], "excludedGoldColors": ["yellow"] },
