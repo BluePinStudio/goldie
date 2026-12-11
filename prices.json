@@ -21,9 +21,9 @@
     { "id": "8mm", "name": "6-8mm" }
   ],
   "resizeWidths": [
-    { "id": "under-3mm", "name": "Under 3mm" },
-    { "id": "3-5mm", "name": "3-5mm" },
-    { "id": "5-8mm", "name": "5-8mm" }
+    { "id": "under-3mm", "name": "Under 3mm", "ringWidthIds": ["2mm", "3mm"] },
+    { "id": "3-5mm", "name": "3-5mm", "ringWidthIds": ["5mm"] },
+    { "id": "5-8mm", "name": "5-8mm", "ringWidthIds": ["8mm"] }
   ],
   "necklaceWidths": [
     { "id": "2mm", "name": "Under 2mm" },

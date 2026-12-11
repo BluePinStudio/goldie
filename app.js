@@ -85,12 +85,9 @@ const elements = {
   customItem: document.querySelector("#custom-item"),
   customPrice: document.querySelector("#custom-price"),
   ringSection: document.querySelector("#ring-section"),
-  ringWidthSection: document.querySelector("#ring-width-section"),
-  resizeWidthSection: document.querySelector("#resize-width-section"),
   necklaceSection: document.querySelector("#necklace-section"),
   otherWorkLabel: document.querySelector("#other-work-label"),
   widthChoices: document.querySelector("#width-choices"),
-  resizeWidthChoices: document.querySelector("#resize-width-choices"),
   necklaceWidthChoices: document.querySelector("#necklace-width-choices"),
   taskList: document.querySelector("#task-list"),
   otherWorkEnabled: document.querySelector("#other-work-enabled"),
@@ -567,9 +564,8 @@ function taskRates(type, task) {
   const width = type === "ring" && widthInput
     ? catalog.ringWidths.find((entry) => entry.id === widthInput.value)
     : null;
-  const resizeWidthInput = elements.form.querySelector('input[name="resize-width"]:checked');
-  const resizeWidth = type === "ring" && resizeWidthInput
-    ? catalog.resizeWidths.find((entry) => entry.id === resizeWidthInput.value)
+  const resizeWidth = task.resizeWidthBased && width
+    ? catalog.resizeWidths.find((entry) => entry.ringWidthIds.includes(width.id))
     : null;
   const necklaceWidthInput = elements.form.querySelector('input[name="necklace-width"]:checked');
   const necklaceWidth = (type === "necklace" || type === "bracelet") && necklaceWidthInput
@@ -635,6 +631,13 @@ function initializeCatalog(data) {
   if (!data || !Array.isArray(data.materials) || !Array.isArray(data.goldColors) || !Array.isArray(data.ringWidths) || !Array.isArray(data.resizeWidths) || !Array.isArray(data.necklaceWidths) || !data.tasks || !data.ratesCAD) {
     throw new Error("The pricing catalog is missing materials, gold colours, ring or resizing widths, rates, or tasks.");
   }
+  const mappedRingWidths = data.resizeWidths.flatMap((width) => Array.isArray(width.ringWidthIds) ? width.ringWidthIds : []);
+  if (data.resizeWidths.some((width) => !Array.isArray(width.ringWidthIds) || width.ringWidthIds.length === 0)
+    || mappedRingWidths.length !== data.ringWidths.length
+    || new Set(mappedRingWidths).size !== mappedRingWidths.length
+    || !data.ringWidths.every((width) => mappedRingWidths.includes(width.id))) {
+    throw new Error("Every ring width must map to exactly one resizing price band.");
+  }
   for (const type of ["ring", "necklace", "bracelet", "earring", "watch"]) {
     if (!Array.isArray(data.tasks[type]) || data.tasks[type].length === 0) {
       throw new Error(`The pricing catalog needs at least one ${type} task.`);
@@ -692,14 +695,6 @@ function renderOptions() {
     <div>
       <input class="choice-input" type="radio" name="ring-width" id="width-${escapeHtml(width.id)}" value="${escapeHtml(width.id)}" ${index === 1 ? "checked" : ""}>
       <label class="choice-card" for="width-${escapeHtml(width.id)}">
-        <strong>${escapeHtml(width.name)}</strong>
-      </label>
-    </div>
-  `).join("");
-  elements.resizeWidthChoices.innerHTML = catalog.resizeWidths.map((width, index) => `
-    <div>
-      <input class="choice-input" type="radio" name="resize-width" id="resize-width-${escapeHtml(width.id)}" value="${escapeHtml(width.id)}" ${index === 0 ? "checked" : ""}>
-      <label class="choice-card" for="resize-width-${escapeHtml(width.id)}">
         <strong>${escapeHtml(width.name)}</strong>
       </label>
     </div>
@@ -846,11 +841,6 @@ function updateConditionalTaskVisibility() {
       }
     }
   }
-  const resizingSelected = type === "ring"
-    && [...elements.taskList.querySelectorAll(".task-input:checked")]
-      .some((input) => input.value === "resize-up" || input.value === "resize-down");
-  elements.ringWidthSection.hidden = resizingSelected;
-  elements.resizeWidthSection.hidden = !resizingSelected;
   const hasOtherTask = [...elements.taskList.querySelectorAll(".task-input:checked")]
     .some((input) => !["rhodium-with-repair", "refinish", "refinish-rhodium"].includes(input.value));
   for (const task of catalog.tasks[type].filter((entry) => entry.requiresOtherTask)) {
@@ -901,17 +891,12 @@ function getSelection() {
     ? catalog.goldColors.find((entry) => entry.id === elements.goldColour.value)
     : null;
   const usesChainWidth = type === "necklace" || type === "bracelet";
-  const resizingSelected = type === "ring"
-    && [...elements.taskList.querySelectorAll(".task-input:checked")]
-      .some((input) => input.value === "resize-up" || input.value === "resize-down");
-  const widthInput = elements.form.querySelector(`input[name="${usesChainWidth ? "necklace-width" : resizingSelected ? "resize-width" : "ring-width"}"]:checked`);
+  const widthInput = elements.form.querySelector(`input[name="${usesChainWidth ? "necklace-width" : "ring-width"}"]:checked`);
   const width = usesChainWidth && widthInput
     ? catalog.necklaceWidths.find((entry) => entry.id === widthInput.value)
-    : type === "ring" && resizingSelected && widthInput
-      ? catalog.resizeWidths.find((entry) => entry.id === widthInput.value)
-      : type === "ring" && widthInput
-        ? catalog.ringWidths.find((entry) => entry.id === widthInput.value)
-        : null;
+    : type === "ring" && widthInput
+      ? catalog.ringWidths.find((entry) => entry.id === widthInput.value)
+      : null;
   const tasks = catalog.tasks[type].flatMap((task) => {
     const checkbox = elements.taskList.querySelector(`#task-${CSS.escape(task.id)}`);
     if (!checkbox?.checked) return [];
@@ -1789,7 +1774,6 @@ elements.goldColour.addEventListener("change", () => {
   updateEstimate();
 });
 elements.widthChoices.addEventListener("change", updateEstimate);
-elements.resizeWidthChoices.addEventListener("change", updateEstimate);
 elements.necklaceWidthChoices.addEventListener("change", updateEstimate);
 elements.customItem.addEventListener("input", updateEstimate);
 elements.customPrice.addEventListener("input", updateEstimate);
