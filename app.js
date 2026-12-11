@@ -1754,11 +1754,11 @@ function overviewCraftStats(bags) {
           const lengthMm = quantity * lengthPerTaskMm;
           const wireVolumeMm3 = lengthMm
             * Math.PI * (LASER_WIRE_DIAMETER_MM / 2) ** 2;
-          addMaterialEstimate(laserWireUse, materialLabel.toLowerCase(), {
+          addMaterialEstimate(laserWireUse, String(goldKarat), {
             amount: lengthMm,
             volumeMm3: wireVolumeMm3,
             karat: goldKarat,
-            materialName: materialLabel,
+            materialName: `${goldKarat}k gold`,
           });
         }
       }
