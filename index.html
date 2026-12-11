@@ -368,6 +368,44 @@
       </main>
       <footer class="site-footer">Made by Viktor Zimine for Pommier Jewellers Internal Use</footer>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <dialog class="price-amendment-dialog" id="price-amendment-dialog" aria-labelledby="price-amendment-heading">
+        <form id="price-amendment-form">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">JOB BAG PRICE</p>
+              <h2 id="price-amendment-heading">Amend final price</h2>
+            </div>
+            <button class="text-button" id="cancel-price-amendment" type="button" aria-label="Close">×</button>
+          </div>
+          <p class="amendment-job-reference" id="amendment-job-reference"></p>
+          <div class="field">
+            <label class="field-label" for="amendment-reason">Reason</label>
+            <div class="select-wrap">
+              <select class="text-input" id="amendment-reason" required>
+                <option value="" selected disabled>Select a reason</option>
+                <option value="Free with purchase">Free with purchase</option>
+                <option value="Andre special price">Andre special price</option>
+                <option value="Under Warranty">Under Warranty</option>
+                <option value="Other">Other</option>
+              </select>
+              <span class="select-chevron" aria-hidden="true">⌄</span>
+            </div>
+          </div>
+          <div class="field" id="amendment-other-field" hidden>
+            <label class="field-label" for="amendment-other-reason">Other reason</label>
+            <input class="text-input" id="amendment-other-reason" type="text" maxlength="200" autocomplete="off">
+          </div>
+          <div class="field">
+            <label class="field-label" for="amendment-price">New final price</label>
+            <input class="text-input" id="amendment-price" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" required>
+          </div>
+          <p class="form-error" id="amendment-error" role="alert" hidden></p>
+          <div class="amendment-actions">
+            <button class="text-button" id="dismiss-price-amendment" type="button">Cancel</button>
+            <button class="button button-primary" id="save-price-amendment" type="submit">Save amended price</button>
+          </div>
+        </form>
+      </dialog>
     </div>
   </body>
 </html>

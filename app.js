@@ -106,6 +106,15 @@ const elements = {
   headingCount: document.querySelector("#heading-count"),
   averageValue: document.querySelector("#average-value"),
   listTotal: document.querySelector("#list-total"),
+  priceAmendmentDialog: document.querySelector("#price-amendment-dialog"),
+  priceAmendmentForm: document.querySelector("#price-amendment-form"),
+  amendmentJobReference: document.querySelector("#amendment-job-reference"),
+  amendmentReason: document.querySelector("#amendment-reason"),
+  amendmentOtherField: document.querySelector("#amendment-other-field"),
+  amendmentOtherReason: document.querySelector("#amendment-other-reason"),
+  amendmentPrice: document.querySelector("#amendment-price"),
+  amendmentError: document.querySelector("#amendment-error"),
+  savePriceAmendment: document.querySelector("#save-price-amendment"),
   toast: document.querySelector("#toast"),
 };
 
@@ -115,6 +124,8 @@ let jobs = [];
 let currentUser = null;
 let canEdit = false;
 let canAssignPerformer = false;
+let canAmendPrice = false;
+let selectedPriceAmendment = null;
 let summaryHasDaySelection = false;
 let summaryRequest = 0;
 let lookupRequest = 0;
@@ -474,6 +485,28 @@ function money(amount) {
 
 function displayMoney(amount) {
   return money(amount);
+}
+
+function finalJobPrice(job) {
+  const amendedPrice = Number(job.priceAmendment?.price);
+  return job.priceAmendment?.price !== undefined && Number.isFinite(amendedPrice) && amendedPrice >= 0
+    ? amendedPrice
+    : Number(job.total) || 0;
+}
+
+function priceAmendmentReason(job) {
+  const amendment = job.priceAmendment;
+  if (!amendment?.reason) return "";
+  return amendment.reason === "Other" && amendment.otherReason
+    ? `Other: ${amendment.otherReason}`
+    : String(amendment.reason);
+}
+
+function priceAmendmentTimestamp(job) {
+  const timestamp = Number(job.priceAmendment?.amendedAt);
+  return Number.isFinite(timestamp) && timestamp > 0
+    ? `<small class="price-amendment-timestamp">Amended ${escapeHtml(formatLoggedAt(timestamp))}</small>`
+    : '<small class="price-amendment-timestamp">Amendment timestamp not recorded</small>';
 }
 
 function calendarMoney(amount) {
@@ -943,7 +976,7 @@ function showError(message) {
 function render() {
   if (!catalog) return;
   document.querySelector(".entry-panel").hidden = !canEdit;
-  const total = jobs.reduce((sum, job) => sum + (Number(job.total) || 0), 0);
+  const total = jobs.reduce((sum, job) => sum + finalJobPrice(job), 0);
   const count = jobs.length;
   const formattedTotal = displayMoney(total);
   elements.totalValue.textContent = formattedTotal;
@@ -962,7 +995,7 @@ function render() {
   });
 }
 
-function renderBagCard(job, removable) {
+function renderBagCard(job, removable, dayKey = "") {
   const taskChips = (Array.isArray(job.tasks) ? job.tasks : Object.values(job.tasks || {})).map((task) => {
     const quantity = task.sizeFactor || task.quantityLabel === "Sizes"
       ? ` · ${task.quantity} sizes`
@@ -980,6 +1013,17 @@ function renderBagCard(job, removable) {
   const jobIdentifier = formatJobIdentifier(job);
   const repairTimeChip = `<span class="detail-chip">Repair time · ${escapeHtml(formatRepairTime(job.repairTimeMinutes))}</span>`;
   const userColor = getUserColor(job);
+  const amendedPrice = job.priceAmendment?.price !== undefined;
+  const amendmentMarkup = amendedPrice ? `
+    <div class="price-amendment">
+      <span>Original price · ${displayMoney(job.total)}</span>
+      <span>Reason · ${escapeHtml(priceAmendmentReason(job))}</span>
+      ${priceAmendmentTimestamp(job)}
+    </div>
+  ` : "";
+  const amendmentButton = canAmendPrice && dayKey
+    ? `<button class="amend-price-button" type="button" data-amend-price="${escapeHtml(job.id)}" data-amend-date="${escapeHtml(dayKey)}">${amendedPrice ? "Edit amended price" : "Amend price"}</button>`
+    : "";
   return `
     <article class="bag-card" style="${userColor.style}">
       <div class="bag-topline">
@@ -988,11 +1032,13 @@ function renderBagCard(job, removable) {
           <p class="bag-subtitle">${escapeHtml(descriptors.filter(Boolean).join(" · "))}</p>
         </div>
         <div class="bag-price-wrap">
-          <strong class="bag-price">${displayMoney(job.total)}</strong>
+          <strong class="bag-price">${displayMoney(finalJobPrice(job))}</strong>
           ${removable ? `          <button class="remove-button" type="button" data-remove="${escapeHtml(job.id)}" aria-label="Remove ${escapeHtml(jobIdentifier)}">×</button>` : ""}
         </div>
       </div>
       <div class="bag-details">${taskChips}${repairTimeChip}</div>
+      ${amendmentMarkup}
+      ${amendmentButton}
       ${job.notes ? `<p class="bag-notes">${escapeHtml(job.notes)}</p>` : ""}
       <span class="staff-chip" style="${userColor.style}">${escapeHtml(jobPerformerName(job))}</span>
     </article>
@@ -1081,14 +1127,14 @@ function groupSummaryBags(dayBags) {
   });
 }
 
-function renderSummaryBagGroup(jobsInGroup) {
+function renderSummaryBagGroup(jobsInGroup, dayKey) {
   const first = jobsInGroup[0];
   const reference = String(first.reference || "").trim();
-  if (!reference) return renderBagCard(first, false);
+  if (!reference) return renderBagCard(first, false, dayKey);
   const sortedJobs = [...jobsInGroup].sort((left, right) =>
     (Number(left.itemNumber) || 0) - (Number(right.itemNumber) || 0)
     || (Number(left.createdAt) || 0) - (Number(right.createdAt) || 0));
-  const total = sortedJobs.reduce((sum, job) => sum + (Number(job.total) || 0), 0);
+  const total = sortedJobs.reduce((sum, job) => sum + finalJobPrice(job), 0);
   const userColor = getUserColor(sortedJobs[0]);
   const itemMarkup = sortedJobs.map((job) => {
     const itemNumber = Number(job.itemNumber);
@@ -1107,6 +1153,16 @@ function renderSummaryBagGroup(jobsInGroup) {
     const descriptors = job.type === "custom"
       ? ["Custom", job.customItem]
       : [job.type === "chain" ? "Necklace" : `${job.type[0].toUpperCase()}${job.type.slice(1)}`, formatJobMaterial(job), job.widthName];
+    const amendmentMarkup = job.priceAmendment?.price !== undefined ? `
+      <div class="price-amendment">
+        <span>Original price · ${displayMoney(job.total)}</span>
+        <span>Reason · ${escapeHtml(priceAmendmentReason(job))}</span>
+        ${priceAmendmentTimestamp(job)}
+      </div>
+    ` : "";
+    const amendmentButton = canAmendPrice && dayKey
+      ? `<button class="amend-price-button" type="button" data-amend-price="${escapeHtml(job.id)}" data-amend-date="${escapeHtml(dayKey)}">${job.priceAmendment?.price !== undefined ? "Edit amended price" : "Amend price"}</button>`
+      : "";
     return `
       <div class="bag-group-item">
         <div class="bag-group-item-heading">
@@ -1114,9 +1170,11 @@ function renderSummaryBagGroup(jobsInGroup) {
             <strong>${escapeHtml(itemLabel)}</strong>
             <span>${escapeHtml(descriptors.filter(Boolean).join(" · "))}</span>
           </div>
-          <strong class="bag-group-item-price">${displayMoney(job.total)}</strong>
+          <strong class="bag-group-item-price">${displayMoney(finalJobPrice(job))}</strong>
         </div>
         <div class="bag-details">${taskChips}</div>
+        ${amendmentMarkup}
+        ${amendmentButton}
         ${job.notes ? `<p class="bag-notes">${escapeHtml(job.notes)}</p>` : ""}
         <span class="staff-chip">${escapeHtml(jobPerformerName(job))}</span>
       </div>
@@ -1302,8 +1360,15 @@ function renderLookupJob(date, jobId) {
           <h2>${escapeHtml(formatJobIdentifier(job))}</h2>
           <p class="lookup-piece">${escapeHtml(piece)}</p>
         </div>
-        <strong class="lookup-total">${displayMoney(Number(job.total) || 0)}</strong>
+        <strong class="lookup-total">${displayMoney(finalJobPrice(job))}</strong>
       </div>
+      ${job.priceAmendment?.price !== undefined ? `
+        <div class="price-amendment">
+          <span>Original price · ${displayMoney(job.total)}</span>
+          <span>Reason · ${escapeHtml(priceAmendmentReason(job))}</span>
+          ${priceAmendmentTimestamp(job)}
+        </div>
+      ` : ""}
       <dl class="lookup-metadata">
         <div><dt>Logged</dt><dd>${escapeHtml(formatLoggedAt(job.createdAt))}</dd></div>
         <div><dt>By</dt><dd>${escapeHtml(jobPerformerName(job))}</dd></div>
@@ -1452,7 +1517,10 @@ function renderSelectedDay(dayKey, dayBags) {
   elements.selectedDayEmptyHeading.textContent = holidays.length
     ? `No job bags for this day · ${holidayDescription}`
     : "No job bags for this day.";
-  elements.selectedDayList.innerHTML = groupSummaryBags(dayBags).map((jobsInGroup) => renderSummaryBagGroup(jobsInGroup)).join("");
+  elements.selectedDayList.innerHTML = groupSummaryBags(dayBags).map((jobsInGroup) => renderSummaryBagGroup(jobsInGroup, dayKey)).join("");
+  elements.selectedDayList.querySelectorAll("[data-amend-price]").forEach((button) => {
+    button.addEventListener("click", () => openPriceAmendment(button.dataset.amendDate, button.dataset.amendPrice, dayBags));
+  });
   elements.selectedDayEmpty.hidden = hasBags;
   elements.selectedDayPanel.hidden = false;
 }
@@ -1460,7 +1528,7 @@ function renderSelectedDay(dayKey, dayBags) {
 function totalForDates(dateKeys, bagsByDate) {
   return dateKeys.reduce((sum, date) => {
     const bags = bagsByDate.get(date) || [];
-    return sum + bags.reduce((bagSum, job) => bagSum + (Number(job.total) || 0), 0);
+    return sum + bags.reduce((bagSum, job) => bagSum + finalJobPrice(job), 0);
   }, 0);
 }
 
@@ -1482,7 +1550,7 @@ function renderCalendar(monthDates, selectedDate, bagsByDate) {
     const weekDates = week;
     const dayMarkup = week.map((dateKey) => {
       const bags = bagsByDate.get(dateKey) || [];
-      const total = bags.reduce((sum, job) => sum + (Number(job.total) || 0), 0);
+      const total = bags.reduce((sum, job) => sum + finalJobPrice(job), 0);
       const date = new Date(`${dateKey}T12:00:00Z`);
       const hasFullMoon = fullMoonDates.has(dateKey);
       const dayHolidays = holidays.get(dateKey) || [];
@@ -1498,7 +1566,7 @@ function renderCalendar(monthDates, selectedDate, bagsByDate) {
           const identity = name.toLowerCase();
           const current = laborByUser.get(identity) || { name, minutes: 0, total: 0 };
           current.minutes += Number(job.repairTimeMinutes) || 0;
-          current.total += Number(job.total) || 0;
+          current.total += finalJobPrice(job);
           laborByUser.set(identity, current);
         }
         const users = Array.from(laborByUser.values())
@@ -1612,6 +1680,7 @@ function handleAuthState(user) {
   jobs = [];
   canEdit = false;
   canAssignPerformer = false;
+  canAmendPrice = false;
   lookupIndex = {};
   selectedLookupJob = null;
   lookupLoading = false;
@@ -1645,14 +1714,15 @@ function handleAuthState(user) {
   const memberRef = firebaseModules.ref(database, `members/${user.uid}`);
   unsubscribeMembership = firebaseModules.onValue(memberRef, (snapshot) => {
     const member = snapshot.val();
-    if (member?.active === true && ["editor", "superEditor", "viewer"].includes(member.role)) {
+    if (member?.active === true && ["editor", "superEditor", "viewer", "manager"].includes(member.role)) {
       canAssignPerformer = member.role === "superEditor";
       canEdit = member.role === "editor" || canAssignPerformer;
+      canAmendPrice = canEdit || member.role === "manager";
       elements.performedByField.hidden = !canAssignPerformer;
       elements.performedBy.required = canAssignPerformer;
       const firstName = user.displayName?.trim().split(/\s+/)[0] || "";
       elements.performedBy.value = STAFF_NAMES.includes(firstName) ? firstName : "";
-      elements.roleBadge.textContent = canAssignPerformer ? "Super editor" : canEdit ? "Editor" : "View only";
+      elements.roleBadge.textContent = canAssignPerformer ? "Super editor" : canEdit ? "Editor" : canAmendPrice ? "Manager" : "View only";
       void recordUserActivity({ loginTime: user.metadata?.lastSignInTime });
       elements.summaryDate.value = torontoDateKey();
       summaryHasDaySelection = false;
@@ -1685,6 +1755,7 @@ function handleAuthState(user) {
     jobs = [];
     canEdit = false;
     canAssignPerformer = false;
+    canAmendPrice = false;
     elements.performedByField.hidden = true;
     elements.performedBy.required = false;
     elements.roleBadge.textContent = "";
@@ -1694,7 +1765,7 @@ function handleAuthState(user) {
     elements.authMethods.hidden = true;
     elements.authHeading.textContent = member?.active === true ? "Role not configured" : "Access not enabled";
     elements.authCopy.textContent = member?.active === true
-      ? "Ask an administrator to assign this account the Editor, Super editor, or Viewer role."
+      ? "Ask an administrator to assign this account the Editor, Super editor, Viewer, or Manager role."
       : "Ask an administrator to approve this account. If you just signed up, share your Firebase user ID with them.";
     showAuthMessage(`Firebase user ID: ${user.uid}`);
   }, (error) => {
@@ -1709,6 +1780,7 @@ function handleAuthState(user) {
     jobs = [];
     canEdit = false;
     canAssignPerformer = false;
+    canAmendPrice = false;
     elements.performedByField.hidden = true;
     elements.performedBy.required = false;
     elements.roleBadge.textContent = "";
@@ -1738,6 +1810,78 @@ async function removeJob(job) {
   }
 }
 
+function openPriceAmendment(date, jobId, dayBags) {
+  if (!canAmendPrice || !currentUser || !database) return;
+  const job = dayBags.find((entry) => entry.id === jobId);
+  if (!job) {
+    showToast("This job bag is no longer available. Reload the calendar and try again.");
+    return;
+  }
+  selectedPriceAmendment = { date, jobId };
+  elements.amendmentJobReference.textContent = formatJobIdentifier(job);
+  elements.amendmentReason.value = job.priceAmendment?.reason || "";
+  elements.amendmentOtherReason.value = job.priceAmendment?.otherReason || "";
+  elements.amendmentOtherField.hidden = elements.amendmentReason.value !== "Other";
+  elements.amendmentOtherReason.required = elements.amendmentReason.value === "Other";
+  elements.amendmentPrice.value = String(
+    job.priceAmendment?.price !== undefined ? job.priceAmendment.price : Number(job.total) || 0,
+  );
+  elements.amendmentError.textContent = "";
+  elements.amendmentError.hidden = true;
+  elements.priceAmendmentDialog.showModal();
+  elements.amendmentReason.focus();
+}
+
+async function savePriceAmendment(event) {
+  event.preventDefault();
+  if (!elements.priceAmendmentForm.reportValidity()) return;
+  if (!canAmendPrice || !currentUser || !database || !selectedPriceAmendment) {
+    elements.amendmentError.textContent = "Your account cannot amend this job bag.";
+    elements.amendmentError.hidden = false;
+    return;
+  }
+
+  const reason = elements.amendmentReason.value;
+  const otherReason = elements.amendmentOtherReason.value.trim();
+  const price = elements.amendmentPrice.valueAsNumber;
+  if (!["Free with purchase", "Andre special price", "Under Warranty", "Other"].includes(reason)
+    || (reason === "Other" && !otherReason)
+    || !Number.isFinite(price)
+    || price < 0
+    || price > 1_000_000) {
+    elements.amendmentError.textContent = "Choose a reason and enter a price from $0 to $1,000,000.";
+    elements.amendmentError.hidden = false;
+    return;
+  }
+
+  elements.amendmentError.textContent = "";
+  elements.amendmentError.hidden = true;
+  elements.savePriceAmendment.disabled = true;
+  const { date, jobId } = selectedPriceAmendment;
+  const priceAmendment = {
+    price: Math.round(price * 100) / 100,
+    reason,
+    amendedAt: firebaseModules.serverTimestamp(),
+    ...(reason === "Other" ? { otherReason } : {}),
+  };
+  try {
+    await firebaseModules.set(
+      firebaseModules.ref(database, `days/${date}/bags/${jobId}/priceAmendment`),
+      priceAmendment,
+    );
+    elements.priceAmendmentDialog.close();
+    lookupLoadedAt = 0;
+    await loadSummary();
+    showToast("Amended price saved.");
+  } catch (error) {
+    console.error("Could not save the amended job price:", error);
+    elements.amendmentError.textContent = "Could not save the amended price. Check your connection and database access.";
+    elements.amendmentError.hidden = false;
+  } finally {
+    elements.savePriceAmendment.disabled = false;
+  }
+}
+
 function showToast(message) {
   elements.toast.textContent = message;
   elements.toast.classList.add("show");
@@ -1746,6 +1890,23 @@ function showToast(message) {
 }
 
 elements.itemType.addEventListener("change", updateItemType);
+elements.amendmentReason.addEventListener("change", () => {
+  const isOther = elements.amendmentReason.value === "Other";
+  elements.amendmentOtherField.hidden = !isOther;
+  elements.amendmentOtherReason.required = isOther;
+  if (!isOther) elements.amendmentOtherReason.value = "";
+});
+elements.priceAmendmentForm.addEventListener("submit", (event) => {
+  void savePriceAmendment(event);
+});
+elements.priceAmendmentDialog.addEventListener("close", () => {
+  selectedPriceAmendment = null;
+  elements.priceAmendmentForm.reset();
+  elements.amendmentOtherField.hidden = true;
+  elements.amendmentOtherReason.required = false;
+});
+document.querySelector("#cancel-price-amendment").addEventListener("click", () => elements.priceAmendmentDialog.close());
+document.querySelector("#dismiss-price-amendment").addEventListener("click", () => elements.priceAmendmentDialog.close());
 elements.reference.addEventListener("input", () => elements.reference.setCustomValidity(""));
 elements.itemNumber.addEventListener("input", () => elements.itemNumber.setCustomValidity(""));
 elements.repairTime.addEventListener("input", () => elements.repairTime.setCustomValidity(""));

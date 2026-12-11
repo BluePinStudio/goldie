@@ -60,7 +60,7 @@
       }
     },
     "days": {
-      ".read": "auth != null && root.child('members').child(auth.uid).child('active').val() === true && (root.child('members').child(auth.uid).child('role').val() === 'editor' || root.child('members').child(auth.uid).child('role').val() === 'superEditor' || root.child('members').child(auth.uid).child('role').val() === 'viewer')",
+      ".read": "auth != null && root.child('members').child(auth.uid).child('active').val() === true && (root.child('members').child(auth.uid).child('role').val() === 'editor' || root.child('members').child(auth.uid).child('role').val() === 'superEditor' || root.child('members').child(auth.uid).child('role').val() === 'viewer' || root.child('members').child(auth.uid).child('role').val() === 'manager')",
       "$date": {
         "bags": {
           "$bagId": {
@@ -77,6 +77,22 @@
             },
             "noJobBag": {
               ".validate": "newData.isBoolean()"
+            },
+            "priceAmendment": {
+              ".write": "auth != null && root.child('members').child(auth.uid).child('active').val() === true && (root.child('members').child(auth.uid).child('role').val() === 'editor' || root.child('members').child(auth.uid).child('role').val() === 'superEditor' || root.child('members').child(auth.uid).child('role').val() === 'manager') && root.child('days').child($date).child('bags').child($bagId).exists() && newData.exists()",
+              ".validate": "newData.hasChildren(['price', 'reason', 'amendedAt']) && newData.child('price').isNumber() && newData.child('price').val() >= 0 && newData.child('price').val() <= 1000000 && newData.child('amendedAt').isNumber() && newData.child('amendedAt').val() > 0 && newData.child('reason').isString() && (newData.child('reason').val() === 'Free with purchase' || newData.child('reason').val() === 'Andre special price' || newData.child('reason').val() === 'Under Warranty' || newData.child('reason').val() === 'Other') && ((newData.child('reason').val() === 'Other' && newData.child('otherReason').isString() && newData.child('otherReason').val().length > 0 && newData.child('otherReason').val().length <= 200 && newData.numChildren() === 4) || (newData.child('reason').val() !== 'Other' && !newData.child('otherReason').exists() && newData.numChildren() === 3))",
+              "price": {
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000"
+              },
+              "reason": {
+                ".validate": "newData.isString() && (newData.val() === 'Free with purchase' || newData.val() === 'Andre special price' || newData.val() === 'Under Warranty' || newData.val() === 'Other')"
+              },
+              "amendedAt": {
+                ".validate": "newData.isNumber() && newData.val() > 0"
+              },
+              "otherReason": {
+                ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
+              }
             }
           }
         }
