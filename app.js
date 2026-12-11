@@ -1013,6 +1013,7 @@ function renderBagCard(job, removable, dayKey = "") {
   const jobIdentifier = formatJobIdentifier(job);
   const repairTimeChip = `<span class="detail-chip">Repair time · ${escapeHtml(formatRepairTime(job.repairTimeMinutes))}</span>`;
   const userColor = getUserColor(job);
+  const countryRibbon = renderCountryRibbon(userColor);
   const amendedPrice = job.priceAmendment?.price !== undefined;
   const amendmentMarkup = amendedPrice ? `
     <div class="price-amendment">
@@ -1026,6 +1027,7 @@ function renderBagCard(job, removable, dayKey = "") {
     : "";
   return `
     <article class="bag-card" style="${userColor.style}">
+      ${countryRibbon}
       <div class="bag-topline">
         <div class="bag-title-wrap">
           <p class="bag-reference">${escapeHtml(jobIdentifier)}</p>
@@ -1061,19 +1063,19 @@ const STAFF_FLAG_COLORS = {
     background: "#fff8f7",
     border: "#e5c4c0",
     text: "#79443f",
-    flair: "linear-gradient(90deg, #d52b1e 0 33.333%, #fff 33.333% 66.667%, #d52b1e 66.667%)",
+    ribbon: "canada",
   },
   viktor: {
     background: "#f7f9fc",
     border: "#c4d0e0",
     text: "#435875",
-    flair: "linear-gradient(90deg, #fff 0 33.333%, #0039a6 33.333% 66.667%, #d52b1e 66.667%)",
+    ribbon: "russia",
   },
   pedro: {
     background: "#fbfff4",
     border: "#cbd8a4",
     text: "#4e6626",
-    flair: "linear-gradient(90deg, #ffdf00 0 33.333%, #009b3a 33.333% 66.667%, #002776 66.667%)",
+    ribbon: "brazil",
   },
 };
 
@@ -1087,7 +1089,8 @@ function getUserColor(job) {
   if (flagColor) {
     return {
       color: flagColor,
-      style: `--user-bg:${flagColor.background};--user-border:${flagColor.border};--user-text:${flagColor.text};--user-flair:${flagColor.flair}`,
+      ribbon: flagColor.ribbon,
+      style: `--user-bg:${flagColor.background};--user-border:${flagColor.border};--user-text:${flagColor.text}`,
     };
   }
 
@@ -1101,6 +1104,11 @@ function getUserColor(job) {
     color,
     style: `--user-bg:${color.background};--user-border:${color.border};--user-text:${color.text}`,
   };
+}
+
+function renderCountryRibbon(userColor) {
+  if (!userColor.ribbon) return "";
+  return `<span class="country-ribbon country-ribbon-${userColor.ribbon}" aria-hidden="true"><span></span><span></span><span></span></span>`;
 }
 
 function groupSummaryBags(dayBags) {
@@ -1136,6 +1144,7 @@ function renderSummaryBagGroup(jobsInGroup, dayKey) {
     || (Number(left.createdAt) || 0) - (Number(right.createdAt) || 0));
   const total = sortedJobs.reduce((sum, job) => sum + finalJobPrice(job), 0);
   const userColor = getUserColor(sortedJobs[0]);
+  const countryRibbon = renderCountryRibbon(userColor);
   const itemMarkup = sortedJobs.map((job) => {
     const itemNumber = Number(job.itemNumber);
     const itemLabel = Number.isInteger(itemNumber) && itemNumber >= 1 ? `Item ${itemNumber}` : "Job bag item";
@@ -1185,6 +1194,7 @@ function renderSummaryBagGroup(jobsInGroup, dayKey) {
   const repairTime = sortedJobs.reduce((sum, job) => sum + (Number(job.repairTimeMinutes) || 0), 0);
   return `
     <article class="bag-card bag-card-grouped" style="${userColor.style}">
+      ${countryRibbon}
       <div class="bag-topline">
         <div class="bag-title-wrap">
           <p class="bag-reference">${escapeHtml(reference)}</p>
