@@ -167,7 +167,15 @@ let unsubscribeDay;
 let activeDay = "";
 let toastTimeout;
 let lastActivityWriteAt = 0;
+let goldSpotPricePerGram = null;
 const GRAMS_PER_TROY_OUNCE = 31.1034768;
+const RING_WIDTH_ESTIMATE_MM_BY_ID = { "2mm": 1, "3mm": 2.5, "5mm": 4, "8mm": 7 };
+const RING_STOCK_THICKNESS_MM = 1.2;
+const RING_GOLD_PER_SIZE_MM = 2.4;
+const LASER_WIRE_DIAMETER_MM = 0.25;
+const LASER_WIRE_LENGTH_PER_SOLDER_MM = 1;
+const RING_SOLDER_PIECE_LENGTH_MM = 1;
+const GOLD_ALLOY_DENSITY_G_PER_CM3 = { 10: 11.57, 14: 13.07, 18: 15.58 };
 const STAFF_NAMES = ["Laura", "Viktor", "Pedro"];
 
 function haptic(duration = 12) {
@@ -559,6 +567,28 @@ function spotPerGram(pricePerOunce) {
   return money(pricePerOunce / GRAMS_PER_TROY_OUNCE);
 }
 
+function goldKaratFromMaterialName(materialName) {
+  const match = String(materialName || "").match(/\b(10|14|18)\s*k\b/i);
+  return match ? Number(match[1]) : null;
+}
+
+function estimateGoldMaterialCost(volumeMm3, karat) {
+  const density = GOLD_ALLOY_DENSITY_G_PER_CM3[karat];
+  if (!Number.isFinite(goldSpotPricePerGram) || !density) return null;
+  const alloyMassGrams = volumeMm3 / 1000 * density;
+  return alloyMassGrams * goldSpotPricePerGram * karat / 24;
+}
+
+function addMaterialEstimate(estimates, key, usage) {
+  const current = estimates.get(key);
+  if (current) {
+    current.amount += usage.amount;
+    current.volumeMm3 += usage.volumeMm3;
+  } else {
+    estimates.set(key, { ...usage });
+  }
+}
+
 function formatQuoteUpdatedAt(quote) {
   const updatedAt = new Date(quote.updatedAt);
   if (Number.isNaN(updatedAt.getTime())) return null;
@@ -579,6 +609,7 @@ async function loadMetalSpotPrices() {
   if (goldResult.status === "fulfilled") {
     const gold = goldResult.value;
     const pureGoldPerGram = gold.price / GRAMS_PER_TROY_OUNCE;
+    goldSpotPricePerGram = pureGoldPerGram;
     elements.gold10kPrice.textContent = money(Math.round(pureGoldPerGram * 10 / 24));
     elements.gold14kPrice.textContent = money(Math.round(pureGoldPerGram * 14 / 24));
     elements.gold18kPrice.textContent = money(Math.round(pureGoldPerGram * 18 / 24));
@@ -588,6 +619,7 @@ async function loadMetalSpotPrices() {
     if (updatedAt) updatedAtValues.push(`Gold ${updatedAt}`);
   } else {
     console.error("Could not load live gold spot price:", goldResult.reason);
+    goldSpotPricePerGram = null;
     elements.gold10kPrice.textContent = "Unavailable";
     elements.gold14kPrice.textContent = "Unavailable";
     elements.gold18kPrice.textContent = "Unavailable";
@@ -612,6 +644,7 @@ async function loadMetalSpotPrices() {
     "aria-label",
     `Live metal prices. Gold 24 karat ${elements.goldPriceValue.textContent} CAD per gram. Expand for silver and other gold karats.`,
   );
+  if (catalog && currentUser && !elements.overviewView.hidden) void loadOverview();
 }
 
 function taskRates(type, task) {
@@ -1568,28 +1601,28 @@ function overviewCraftStats(bags) {
   const workTypes = { necklace: 0, bracelet: 0, ring: 0, watch: 0, earring: 0, other: 0 };
   const taskCounts = new Map();
   const materialCounts = new Map();
+  const ringGoldUse = new Map();
+  const laserWireUse = new Map();
+  const ringSolderUse = new Map();
   let ringsResized = 0;
   let ringSizesChanged = 0;
-  let goldResizeLengthMm = 0;
-  let laserWireLengthMm = 0;
   let engravingCharacters = 0;
-  let benchMinutes = 0;
 
   for (const job of bags) {
     const type = job.type === "chain" ? "necklace" : job.type;
     if (Object.prototype.hasOwnProperty.call(workTypes, type)) workTypes[type] += 1;
     else workTypes.other += 1;
 
-    const minutes = Number(job.repairTimeMinutes);
-    if (Number.isFinite(minutes) && minutes > 0) benchMinutes += minutes;
-
     const materialName = String(job.materialName || "").trim();
+    const goldKarat = goldKaratFromMaterialName(materialName);
     if (materialName) {
       const materialKey = materialName.toLowerCase();
       const material = materialCounts.get(materialKey) || { name: materialName, count: 0 };
       material.count += 1;
       materialCounts.set(materialKey, material);
     }
+    const ringWidth = (catalog?.ringWidths || []).find((width) => width.name === job.widthName);
+    const ringWidthMm = ringWidth ? RING_WIDTH_ESTIMATE_MM_BY_ID[ringWidth.id] : null;
 
     const tasks = Array.isArray(job.tasks)
       ? job.tasks.filter((task) => task && typeof task === "object")
@@ -1615,13 +1648,49 @@ function overviewCraftStats(bags) {
       const isResizeDown = taskId === "resize-down" || (!task.id && /resizing down/i.test(taskName));
       if (type === "ring" && isResizeUp) {
         ringSizesChanged += quantity;
-        if (/\bgold\b/i.test(materialName)) goldResizeLengthMm += quantity * 2.4;
+        if (goldKarat) {
+          if (Number.isFinite(ringWidthMm)) {
+            const lengthMm = quantity * RING_GOLD_PER_SIZE_MM;
+            addMaterialEstimate(ringGoldUse, `${goldKarat}:${ringWidthMm}`, {
+              amount: lengthMm,
+              volumeMm3: lengthMm * ringWidthMm * RING_STOCK_THICKNESS_MM,
+              karat: goldKarat,
+              widthName: ringWidth.name,
+              widthMm: ringWidthMm,
+            });
+          }
+          const solderVolumeMm3 = RING_SOLDER_PIECE_LENGTH_MM
+            * Math.PI * (LASER_WIRE_DIAMETER_MM / 2) ** 2;
+          addMaterialEstimate(ringSolderUse, String(goldKarat), {
+            amount: 2,
+            volumeMm3: 2 * solderVolumeMm3,
+            karat: goldKarat,
+          });
+        }
       } else if (type === "ring" && isResizeDown) {
         ringSizesChanged += 1;
+        if (goldKarat) {
+          const solderVolumeMm3 = RING_SOLDER_PIECE_LENGTH_MM
+            * Math.PI * (LASER_WIRE_DIAMETER_MM / 2) ** 2;
+          addMaterialEstimate(ringSolderUse, String(goldKarat), {
+            amount: 1,
+            volumeMm3: solderVolumeMm3,
+            karat: goldKarat,
+          });
+        }
       }
       if ((type === "necklace" || type === "bracelet")
         && (taskId === "solder" || (!task.id && taskName.toLowerCase() === "solder"))) {
-        laserWireLengthMm += quantity;
+        if (goldKarat) {
+          const lengthMm = quantity * LASER_WIRE_LENGTH_PER_SOLDER_MM;
+          const wireVolumeMm3 = lengthMm
+            * Math.PI * (LASER_WIRE_DIAMETER_MM / 2) ** 2;
+          addMaterialEstimate(laserWireUse, String(goldKarat), {
+            amount: lengthMm,
+            volumeMm3: wireVolumeMm3,
+            karat: goldKarat,
+          });
+        }
       }
       if (task.characterFactor === true || taskId.includes("engrave") || /engraving/i.test(taskName)) {
         engravingCharacters += quantity;
@@ -1636,13 +1705,82 @@ function overviewCraftStats(bags) {
     workTypes,
     ringsResized,
     ringSizesChanged,
-    goldResizeLengthMm,
-    laserWireLengthMm,
+    ringGoldUse: Array.from(ringGoldUse.values()),
+    laserWireUse: Array.from(laserWireUse.values()),
+    ringSolderUse: Array.from(ringSolderUse.values()),
     engravingCharacters,
-    benchMinutes,
     topCrafts: rank(taskCounts, 5),
     materials: rank(materialCounts, 5),
   };
+}
+
+function overviewMaterialRows(craftStats, numberFormat) {
+  const measurementFormat = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 });
+  const rows = [];
+  const hasMaterialUse = craftStats.ringGoldUse.length
+    || craftStats.laserWireUse.length
+    || craftStats.ringSolderUse.length;
+  let totalCost = 0;
+  let costUnavailable = false;
+  const addCostRow = (label, usage, value, note) => {
+    const cost = estimateGoldMaterialCost(usage.volumeMm3, usage.karat);
+    if (cost === null) costUnavailable = true;
+    else totalCost += cost;
+    rows.push({
+      label,
+      value: `${value} · ${cost === null ? "Cost unavailable" : displayMoney(cost)}`,
+      note,
+    });
+  };
+
+  craftStats.ringGoldUse
+    .sort((left, right) => left.karat - right.karat || left.widthMm - right.widthMm)
+    .forEach((usage) => {
+      addCostRow(
+        `Gold added · ${usage.karat}k · ${usage.widthName}`,
+        usage,
+        `${measurementFormat.format(usage.amount)} mm`,
+        `${measurementFormat.format(usage.widthMm)}mm representative width × ${RING_STOCK_THICKNESS_MM}mm stock; ${RING_GOLD_PER_SIZE_MM}mm per size`,
+      );
+    });
+  craftStats.laserWireUse
+    .sort((left, right) => left.karat - right.karat)
+    .forEach((usage) => {
+      addCostRow(
+        `Laser wire · ${usage.karat}k`,
+        usage,
+        `${measurementFormat.format(usage.amount)} mm`,
+        `${LASER_WIRE_DIAMETER_MM}mm diameter; ${LASER_WIRE_LENGTH_PER_SOLDER_MM}mm per necklace / bracelet solder`,
+      );
+    });
+  craftStats.ringSolderUse
+    .sort((left, right) => left.karat - right.karat)
+    .forEach((usage) => {
+      addCostRow(
+        `Ring sizing solder · ${usage.karat}k`,
+        usage,
+        `${numberFormat.format(usage.amount)} ${usage.amount === 1 ? "piece" : "pieces"}`,
+        `${RING_SOLDER_PIECE_LENGTH_MM}mm × ${LASER_WIRE_DIAMETER_MM}mm diameter per piece; one for downsizing, two for upsizing`,
+      );
+    });
+
+  if (!rows.length) {
+    rows.push({
+      label: "Gold materials",
+      value: "None recorded",
+      note: "No gold resizing or solder use estimated this month",
+    });
+  }
+  rows.push({
+    label: "Total estimated material cost",
+    value: costUnavailable ? "Unavailable" : displayMoney(totalCost),
+    note: hasMaterialUse && goldSpotPricePerGram === null
+      ? "Current gold spot price unavailable"
+      : hasMaterialUse
+        ? "CAD estimate using the current live gold spot price"
+        : "No estimated gold use recorded this month",
+  });
+  return rows;
 }
 
 function renderOverviewStatRows(container, rows) {
@@ -1730,18 +1868,8 @@ async function loadOverview() {
     ]);
     renderOverviewStatRows(elements.overviewResources, [
       { label: "Ring sizes changed", value: numberFormat.format(craftStats.ringSizesChanged) },
-      {
-        label: "Gold for ring upsizing",
-        value: `${numberFormat.format(craftStats.goldResizeLengthMm)} mm`,
-        note: "Estimated at 2.4 mm per size",
-      },
-      {
-        label: "Laser solder wire",
-        value: `${numberFormat.format(craftStats.laserWireLengthMm)} mm`,
-        note: "Estimated at 1 mm per necklace / bracelet solder",
-      },
+      ...overviewMaterialRows(craftStats, numberFormat),
       { label: "Engraving characters", value: numberFormat.format(craftStats.engravingCharacters) },
-      { label: "Time at the bench", value: formatRepairTime(craftStats.benchMinutes) },
     ]);
     renderOverviewRankList(elements.overviewTopCrafts, craftStats.topCrafts, "uses");
     renderOverviewRankList(elements.overviewMaterials, craftStats.materials, "bags");
