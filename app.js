@@ -77,6 +77,7 @@ const elements = {
   overviewWorkTypes: document.querySelector("#overview-work-types"),
   overviewResources: document.querySelector("#overview-resources"),
   overviewTopCrafts: document.querySelector("#overview-top-crafts"),
+  overviewTopCraftsByDollars: document.querySelector("#overview-top-crafts-dollars"),
   overviewMaterials: document.querySelector("#overview-materials"),
   calendarMonthLabel: document.querySelector("#calendar-month-label"),
   calendarGrid: document.querySelector("#calendar-grid"),
@@ -526,6 +527,12 @@ function finalJobPrice(job) {
   return job.priceAmendment?.price !== undefined && Number.isFinite(amendedPrice) && amendedPrice >= 0
     ? amendedPrice
     : Number(job.total) || 0;
+}
+
+function taskChargedAmount(task) {
+  const chargedAmount = Number(task?.chargedAmount);
+  if (Number.isFinite(chargedAmount)) return chargedAmount;
+  return Number(task?.price) * (Number(task?.quantity) || 1);
 }
 
 function priceAmendmentReason(job) {
@@ -1455,7 +1462,7 @@ function renderLookupJob(date, jobId) {
       <h3 class="lookup-section-heading">Work</h3>
       ${tasks.length ? `<div class="lookup-tasks">${tasks.map((task) => {
         const quantity = task.quantity > 1 || task.sizeFactor || task.quantityLabel === "Sizes" || task.characterFactor ? ` × ${task.quantity}${task.sizeFactor || task.quantityLabel === "Sizes" ? " sizes" : task.characterFactor ? " characters" : ""}` : "";
-        const amount = Number.isFinite(Number(task.chargedAmount)) ? Number(task.chargedAmount) : Number(task.price) * (Number(task.quantity) || 1);
+        const amount = taskChargedAmount(task);
         return `<div class="lookup-task"><span>${escapeHtml(task.name)}${escapeHtml(quantity)}</span><strong>${displayMoney(amount)}</strong></div>`;
       }).join("")}</div>` : '<p class="lookup-message">No repair details saved.</p>'}
       ${job.notes ? `<div class="lookup-notes"><h3 class="lookup-section-heading">Notes</h3><p>${escapeHtml(job.notes)}</p></div>` : ""}
@@ -1600,6 +1607,7 @@ function overviewMonthName(dateKey) {
 function overviewCraftStats(bags) {
   const workTypes = { necklace: 0, bracelet: 0, ring: 0, watch: 0, earring: 0, other: 0 };
   const taskCounts = new Map();
+  const taskDollars = new Map();
   const materialCounts = new Map();
   const ringGoldUse = new Map();
   const laserWireUse = new Map();
@@ -1616,8 +1624,12 @@ function overviewCraftStats(bags) {
     const materialName = String(job.materialName || "").trim();
     const goldKarat = goldKaratFromMaterialName(materialName);
     if (materialName) {
-      const materialKey = materialName.toLowerCase();
-      const material = materialCounts.get(materialKey) || { name: materialName, count: 0 };
+      const goldColour = String(job.goldColourName || "").replace(/\s+gold$/i, "").trim();
+      const materialLabel = /\bgold\b/i.test(materialName) && goldColour
+        ? `${materialName.replace(/\s+gold$/i, "").trim()} ${goldColour} gold`
+        : materialName;
+      const materialKey = materialLabel.toLowerCase();
+      const material = materialCounts.get(materialKey) || { name: materialLabel, count: 0 };
       material.count += 1;
       materialCounts.set(materialKey, material);
     }
@@ -1642,6 +1654,12 @@ function overviewCraftStats(bags) {
         const currentTask = taskCounts.get(taskNameKey) || { name: taskName, count: 0 };
         currentTask.count += 1;
         taskCounts.set(taskNameKey, currentTask);
+        const chargedAmount = taskChargedAmount(task);
+        if (Number.isFinite(chargedAmount) && chargedAmount > 0) {
+          const currentRevenue = taskDollars.get(taskNameKey) || { name: taskName, dollars: 0 };
+          currentRevenue.dollars += chargedAmount;
+          taskDollars.set(taskNameKey, currentRevenue);
+        }
       }
 
       const isResizeUp = taskId === "resize-up" || (!task.id && /resizing up/i.test(taskName));
@@ -1698,8 +1716,8 @@ function overviewCraftStats(bags) {
     }
   }
 
-  const rank = (counts, limit) => Array.from(counts.values())
-    .sort((left, right) => right.count - left.count || left.name.localeCompare(right.name))
+  const rank = (counts, valueKey, limit) => Array.from(counts.values())
+    .sort((left, right) => right[valueKey] - left[valueKey] || left.name.localeCompare(right.name))
     .slice(0, limit);
   return {
     workTypes,
@@ -1709,7 +1727,8 @@ function overviewCraftStats(bags) {
     laserWireUse: Array.from(laserWireUse.values()),
     ringSolderUse: Array.from(ringSolderUse.values()),
     engravingCharacters,
-    topCrafts: rank(taskCounts, 5),
+    topCraftsByFrequency: rank(taskCounts, "count", 5),
+    topCraftsByDollars: rank(taskDollars, "dollars", 5),
     materials: rank(materialCounts, 5),
   };
 }
@@ -1792,21 +1811,23 @@ function renderOverviewStatRows(container, rows) {
   `).join("");
 }
 
-function renderOverviewRankList(container, entries, countLabel) {
+function renderOverviewRankList(container, entries, getValue, formatValue, valueDescription) {
   if (!entries.length) {
     container.innerHTML = '<li class="overview-stat-empty">No entries recorded this month.</li>';
     return;
   }
-  const highestCount = Math.max(...entries.map((entry) => entry.count));
+  const highestValue = Math.max(...entries.map(getValue));
   container.innerHTML = entries.map((entry, index) => {
-    const meterLabel = `${entry.name}: ${entry.count} ${countLabel}`;
-    const width = (entry.count / highestCount) * 100;
+    const value = getValue(entry);
+    const formattedValue = `${formatValue(value)} ${valueDescription}`;
+    const meterLabel = `${entry.name}: ${formattedValue}`;
+    const width = (value / highestValue) * 100;
     return `
       <li class="overview-rank-row">
         <span class="overview-rank-number">${String(index + 1).padStart(2, "0")}</span>
         <span class="overview-rank-name" title="${escapeHtml(entry.name)}">${escapeHtml(entry.name)}</span>
-        <span class="overview-rank-value">${entry.count} ${escapeHtml(countLabel)}</span>
-        <span class="overview-rank-track" role="meter" aria-valuemin="0" aria-valuemax="${highestCount}" aria-valuenow="${entry.count}" aria-label="${escapeHtml(meterLabel)}"><span style="width: ${width}%"></span></span>
+        <span class="overview-rank-value">${escapeHtml(formattedValue)}</span>
+        <span class="overview-rank-track" role="meter" aria-valuemin="0" aria-valuemax="${highestValue}" aria-valuenow="${value}" aria-label="${escapeHtml(meterLabel)}"><span style="width: ${width}%"></span></span>
       </li>
     `;
   }).join("");
@@ -1871,8 +1892,27 @@ async function loadOverview() {
       ...overviewMaterialRows(craftStats, numberFormat),
       { label: "Engraving characters", value: numberFormat.format(craftStats.engravingCharacters) },
     ]);
-    renderOverviewRankList(elements.overviewTopCrafts, craftStats.topCrafts, "uses");
-    renderOverviewRankList(elements.overviewMaterials, craftStats.materials, "bags");
+    renderOverviewRankList(
+      elements.overviewTopCraftsByDollars,
+      craftStats.topCraftsByDollars,
+      (entry) => entry.dollars,
+      displayMoney,
+      "CAD charged",
+    );
+    renderOverviewRankList(
+      elements.overviewTopCrafts,
+      craftStats.topCraftsByFrequency,
+      (entry) => entry.count,
+      (count) => count,
+      "uses",
+    );
+    renderOverviewRankList(
+      elements.overviewMaterials,
+      craftStats.materials,
+      (entry) => entry.count,
+      (count) => count,
+      "bags",
+    );
     elements.overviewLoading.hidden = true;
     elements.overviewContent.hidden = false;
   } catch (error) {
