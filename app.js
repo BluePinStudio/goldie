@@ -1737,10 +1737,10 @@ function overviewMaterialRows(craftStats, numberFormat) {
     .sort((left, right) => left.karat - right.karat || left.widthMm - right.widthMm)
     .forEach((usage) => {
       addCostRow(
-        `Gold added · ${usage.karat}k · ${usage.widthName}`,
+        `Gold stock inserted · ${usage.karat}k · ${usage.widthName}`,
         usage,
-        `${measurementFormat.format(usage.amount)} mm`,
-        `${measurementFormat.format(usage.widthMm)}mm representative width × ${RING_STOCK_THICKNESS_MM}mm stock; ${RING_GOLD_PER_SIZE_MM}mm per size`,
+        `${measurementFormat.format(usage.amount)} mm long`,
+        `${RING_GOLD_PER_SIZE_MM}mm inserted per size-up; estimated stock section ${measurementFormat.format(usage.widthMm)}mm wide × ${RING_STOCK_THICKNESS_MM}mm thick`,
       );
     });
   craftStats.laserWireUse
