@@ -121,6 +121,7 @@
         <nav class="view-nav" aria-label="App pages">
           <button class="view-tab is-active" id="jobs-tab" type="button" aria-pressed="true">Journal</button>
           <button class="view-tab" id="summary-tab" type="button" aria-pressed="false">Calendar</button>
+          <button class="view-tab" id="overview-tab" type="button" aria-pressed="false">Overview</button>
           <button class="view-tab" id="lookup-tab" type="button" aria-pressed="false">Lookup</button>
           <span class="role-badge" id="role-badge"></span>
         </nav>
@@ -353,6 +354,60 @@
             </section>
           </div>
           <p class="summary-error" id="summary-error" role="alert" hidden></p>
+        </section>
+        <section class="overview-view" id="overview-view" aria-labelledby="overview-month-label" hidden>
+          <div class="overview-heading">
+            <div>
+              <p class="eyebrow">MONTHLY OVERVIEW</p>
+              <h1 id="overview-month-label">December 2026</h1>
+              <p class="overview-caption">A look back at the work completed this month.</p>
+            </div>
+            <div class="overview-month-nav" aria-label="Overview month navigation">
+              <button class="month-nav-button" id="overview-previous-month" type="button" aria-label="Previous month">‹</button>
+              <button class="month-nav-today" id="overview-current-month" type="button">This month</button>
+              <button class="month-nav-button" id="overview-next-month" type="button" aria-label="Next month">›</button>
+            </div>
+          </div>
+          <p class="loading-message" id="overview-loading" hidden>Loading monthly overview…</p>
+          <p class="summary-error" id="overview-error" role="alert" hidden></p>
+          <div class="overview-content" id="overview-content" hidden>
+            <section class="overview-hero" aria-labelledby="overview-hero-heading">
+              <div>
+                <p class="overview-kicker">YOUR MONTH IN REVIEW</p>
+                <h2 id="overview-hero-heading">A month of work, finished.</h2>
+                <p class="overview-story-line">
+                  <strong id="overview-job-count">0</strong>
+                  <span id="overview-job-count-label">job bags completed</span>
+                  <span class="overview-story-divider">·</span>
+                  <strong id="overview-final-total">$0.00</strong>
+                  <span>at final prices</span>
+                </p>
+              </div>
+              <div class="overview-hero-mark" aria-hidden="true">✦</div>
+            </section>
+            <section class="overview-metrics" aria-label="Monthly job and price totals">
+              <article class="overview-metric overview-metric-original">
+                <span class="overview-metric-label">ORIGINAL VALUE</span>
+                <strong id="overview-original-total">$0.00</strong>
+                <span class="overview-metric-note">Total before price amendments</span>
+              </article>
+              <article class="overview-metric overview-metric-final">
+                <span class="overview-metric-label">FINAL TOTAL</span>
+                <strong id="overview-final-metric">$0.00</strong>
+                <span class="overview-metric-note">Amended prices where provided</span>
+              </article>
+              <article class="overview-metric overview-metric-amended">
+                <span class="overview-metric-label">AMENDED PRICES</span>
+                <strong id="overview-amended-total">$0.00</strong>
+                <span class="overview-metric-note" id="overview-amended-count">0 job bags amended</span>
+              </article>
+              <article class="overview-metric overview-metric-reduction">
+                <span class="overview-metric-label">NET PRICE REDUCTION</span>
+                <strong id="overview-reduction-total">$0.00</strong>
+                <span class="overview-metric-note">Original minus amended prices</span>
+              </article>
+            </section>
+          </div>
         </section>
         <section class="lookup-view" id="lookup-view" aria-labelledby="lookup-heading" hidden>
           <div class="summary-page-heading">

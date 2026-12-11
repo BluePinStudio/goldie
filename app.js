@@ -39,9 +39,11 @@ const elements = {
   signOut: document.querySelector("#sign-out"),
   jobsTab: document.querySelector("#jobs-tab"),
   summaryTab: document.querySelector("#summary-tab"),
+  overviewTab: document.querySelector("#overview-tab"),
   lookupTab: document.querySelector("#lookup-tab"),
   jobsView: document.querySelector("#jobs-view"),
   summaryView: document.querySelector("#summary-view"),
+  overviewView: document.querySelector("#overview-view"),
   calendarView: document.querySelector("#calendar-view"),
   dayView: document.querySelector("#day-view"),
   backToCalendar: document.querySelector("#back-to-calendar"),
@@ -55,6 +57,23 @@ const elements = {
   roleBadge: document.querySelector("#role-badge"),
   summaryDate: document.querySelector("#summary-date"),
   calendarPriceMode: document.querySelector("#calendar-price-mode"),
+  overviewMonthLabel: document.querySelector("#overview-month-label"),
+  overviewCaption: document.querySelector(".overview-caption"),
+  overviewHeroHeading: document.querySelector("#overview-hero-heading"),
+  overviewPreviousMonth: document.querySelector("#overview-previous-month"),
+  overviewNextMonth: document.querySelector("#overview-next-month"),
+  overviewCurrentMonth: document.querySelector("#overview-current-month"),
+  overviewLoading: document.querySelector("#overview-loading"),
+  overviewError: document.querySelector("#overview-error"),
+  overviewContent: document.querySelector("#overview-content"),
+  overviewJobCount: document.querySelector("#overview-job-count"),
+  overviewJobCountLabel: document.querySelector("#overview-job-count-label"),
+  overviewFinalTotal: document.querySelector("#overview-final-total"),
+  overviewOriginalTotal: document.querySelector("#overview-original-total"),
+  overviewFinalMetric: document.querySelector("#overview-final-metric"),
+  overviewAmendedTotal: document.querySelector("#overview-amended-total"),
+  overviewAmendedCount: document.querySelector("#overview-amended-count"),
+  overviewReductionTotal: document.querySelector("#overview-reduction-total"),
   calendarMonthLabel: document.querySelector("#calendar-month-label"),
   calendarGrid: document.querySelector("#calendar-grid"),
   previousMonth: document.querySelector("#previous-month"),
@@ -129,6 +148,8 @@ let canAmendPrice = false;
 let selectedPriceAmendment = null;
 let summaryHasDaySelection = false;
 let summaryRequest = 0;
+let overviewRequest = 0;
+let overviewMonthDate = "";
 let lookupRequest = 0;
 let lookupIndex = {};
 let selectedLookupJob = null;
@@ -1510,9 +1531,11 @@ function showToday() {
 function activatePage(page) {
   const isJournal = page === "jobs" && canEdit;
   const isLookup = page === "lookup";
-  const isSummary = !isJournal && !isLookup;
+  const isOverview = page === "overview";
+  const isSummary = !isJournal && !isLookup && !isOverview;
   elements.jobsView.hidden = !isJournal;
   elements.summaryView.hidden = !isSummary;
+  elements.overviewView.hidden = !isOverview;
   elements.lookupView.hidden = !isLookup;
   elements.calendarView.hidden = summaryHasDaySelection;
   elements.dayView.hidden = !summaryHasDaySelection;
@@ -1520,10 +1543,82 @@ function activatePage(page) {
   elements.jobsTab.setAttribute("aria-pressed", String(isJournal));
   elements.summaryTab.classList.toggle("is-active", isSummary);
   elements.summaryTab.setAttribute("aria-pressed", String(isSummary));
+  elements.overviewTab.classList.toggle("is-active", isOverview);
+  elements.overviewTab.setAttribute("aria-pressed", String(isOverview));
   elements.lookupTab.classList.toggle("is-active", isLookup);
   elements.lookupTab.setAttribute("aria-pressed", String(isLookup));
   if (isSummary) loadSummary();
+  if (isOverview) loadOverview();
   if (isLookup) loadLookupData();
+}
+
+function overviewMonthName(dateKey) {
+  return new Intl.DateTimeFormat(undefined, {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${dateKey}T12:00:00Z`));
+}
+
+async function loadOverview() {
+  if (!database || !currentUser || !overviewMonthDate) return;
+  const request = ++overviewRequest;
+  const monthDates = calendarMonthDates(overviewMonthDate);
+  elements.overviewMonthLabel.textContent = overviewMonthName(overviewMonthDate);
+  elements.overviewLoading.hidden = false;
+  elements.overviewError.hidden = true;
+  elements.overviewContent.hidden = true;
+
+  try {
+    const dateRangeQuery = firebaseModules.query(
+      firebaseModules.ref(database, "days"),
+      firebaseModules.orderByKey(),
+      firebaseModules.startAt(monthDates[0]),
+      firebaseModules.endAt(monthDates[monthDates.length - 1]),
+    );
+    const snapshot = await firebaseModules.get(dateRangeQuery);
+    if (request !== overviewRequest) return;
+    const days = snapshot.val() || {};
+    const bags = monthDates.flatMap((date) => dayBagsFromValue(days[date]?.bags));
+    const amendedBags = bags.filter((job) => {
+      const amendedPrice = Number(job.priceAmendment?.price);
+      return job.priceAmendment?.price !== undefined && Number.isFinite(amendedPrice) && amendedPrice >= 0;
+    });
+    const originalTotal = bags.reduce((sum, job) => sum + (Number(job.total) || 0), 0);
+    const finalTotal = bags.reduce((sum, job) => sum + finalJobPrice(job), 0);
+    const amendedTotal = amendedBags.reduce((sum, job) => sum + Number(job.priceAmendment.price), 0);
+    const netReduction = amendedBags.reduce(
+      (sum, job) => sum + (Number(job.total) || 0) - Number(job.priceAmendment.price),
+      0,
+    );
+
+    elements.overviewCaption.textContent = bags.length
+      ? "A look back at the work completed this month."
+      : "No job bags were recorded this month.";
+    elements.overviewHeroHeading.textContent = bags.length ? "A month of work, finished." : "A little room to reset.";
+    elements.overviewJobCount.textContent = new Intl.NumberFormat().format(bags.length);
+    elements.overviewJobCountLabel.textContent = bags.length === 1 ? "job bag completed" : "job bags completed";
+    elements.overviewFinalTotal.textContent = displayMoney(finalTotal);
+    elements.overviewOriginalTotal.textContent = displayMoney(originalTotal);
+    elements.overviewFinalMetric.textContent = displayMoney(finalTotal);
+    elements.overviewAmendedTotal.textContent = displayMoney(amendedTotal);
+    elements.overviewAmendedCount.textContent = `${amendedBags.length} ${amendedBags.length === 1 ? "job bag amended" : "job bags amended"}`;
+    elements.overviewReductionTotal.textContent = displayMoney(netReduction);
+    elements.overviewLoading.hidden = true;
+    elements.overviewContent.hidden = false;
+  } catch (error) {
+    if (request !== overviewRequest) return;
+    console.error("Could not load the monthly overview:", error);
+    elements.overviewLoading.hidden = true;
+    elements.overviewContent.hidden = true;
+    elements.overviewError.textContent = "Could not load overview data. Check the database read rules and your connection.";
+    elements.overviewError.hidden = false;
+  }
+}
+
+function changeOverviewMonth(offset) {
+  overviewMonthDate = shiftMonthDateKey(overviewMonthDate, offset);
+  loadOverview();
 }
 
 function renderSelectedDay(dayKey, dayBags) {
@@ -1713,6 +1808,7 @@ function handleAuthState(user) {
   lookupLoadedAt = 0;
   lookupRequest += 1;
   summaryRequest += 1;
+  overviewRequest += 1;
   render();
   currentUser = user;
   elements.performedByField.hidden = true;
@@ -1751,10 +1847,12 @@ function handleAuthState(user) {
       elements.roleBadge.textContent = canAssignPerformer ? "Super editor" : canEdit ? "Editor" : canAmendPrice ? "Manager" : "View only";
       void recordUserActivity({ loginTime: user.metadata?.lastSignInTime });
       elements.summaryDate.value = torontoDateKey();
+      overviewMonthDate = `${torontoDateKey().slice(0, 7)}-01`;
       summaryHasDaySelection = false;
       elements.selectedDayPanel.hidden = true;
       elements.jobsTab.hidden = !canEdit;
       elements.summaryTab.hidden = false;
+      elements.overviewTab.hidden = false;
       elements.lookupTab.hidden = false;
       unsubscribeDay?.();
       unsubscribeDay = null;
@@ -1774,6 +1872,7 @@ function handleAuthState(user) {
     unsubscribeDay?.();
     unsubscribeDay = null;
     lookupRequest += 1;
+    overviewRequest += 1;
     lookupIndex = {};
     lookupLoading = false;
     lookupLoadedAt = 0;
@@ -1785,6 +1884,7 @@ function handleAuthState(user) {
     elements.performedByField.hidden = true;
     elements.performedBy.required = false;
     elements.roleBadge.textContent = "";
+    elements.overviewTab.hidden = true;
     render();
     elements.appShell.hidden = true;
     elements.authScreen.hidden = false;
@@ -1982,6 +2082,7 @@ document.querySelector(".other-work").addEventListener("click", (event) => {
 });
 elements.jobsTab.addEventListener("click", () => activatePage("jobs"));
 elements.summaryTab.addEventListener("click", () => activatePage("summary"));
+elements.overviewTab.addEventListener("click", () => activatePage("overview"));
 elements.lookupTab.addEventListener("click", () => activatePage("lookup"));
 elements.backToCalendar.addEventListener("click", () => {
   summaryHasDaySelection = false;
@@ -2006,6 +2107,12 @@ function changeCalendarMonth(offset) {
 
 elements.previousMonth.addEventListener("click", () => changeCalendarMonth(-1));
 elements.nextMonth.addEventListener("click", () => changeCalendarMonth(1));
+elements.overviewPreviousMonth.addEventListener("click", () => changeOverviewMonth(-1));
+elements.overviewNextMonth.addEventListener("click", () => changeOverviewMonth(1));
+elements.overviewCurrentMonth.addEventListener("click", () => {
+  overviewMonthDate = `${torontoDateKey().slice(0, 7)}-01`;
+  loadOverview();
+});
 elements.todayButton.addEventListener("click", () => {
   elements.summaryDate.value = torontoDateKey();
   summaryHasDaySelection = false;
