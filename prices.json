@@ -56,7 +56,7 @@
           "platinum": { "first": 1180, "additional": 70 }
         }
       },
-      "quarter-shank": {
+      "half-shank": {
         "2mm": { "silver": 62.5, "gold-10k": 130, "gold-14k": 147.5, "gold-18k": 195, "platinum": 190 },
         "3mm": {
           "silver": { "first": 70, "additional": 7.5 },
@@ -171,8 +171,8 @@
   },
   "tasks": {
     "ring": [
-      { "id": "full-shank", "name": "Half-shank replacement", "priceTable": "full-shank", "quantityLabel": "Sizes" },
-      { "id": "quarter-shank", "name": "Quarter-shank replacement", "priceTable": "quarter-shank", "quantityLabel": "Sizes" },
+      { "id": "full-shank", "name": "Full-shank replacement", "priceTable": "full-shank", "quantityLabel": "Final size", "finalSizeBased": true },
+      { "id": "half-shank", "name": "Half-shank replacement", "priceTable": "half-shank", "quantityLabel": "Final size", "finalSizeBased": true },
       { "id": "resize-up", "name": "Resizing up", "priceTable": "resize-up", "resizeWidthBased": true, "quantityLabel": "Sizes" },
       { "id": "resize-down", "name": "Resizing down", "priceTable": "resize-down", "resizeWidthBased": true },
       { "id": "quick-polish", "name": "Quick polish", "priceKey": "quick-polish" },

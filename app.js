@@ -174,7 +174,10 @@ let goldSpotPricePerGram = null;
 const GRAMS_PER_TROY_OUNCE = 31.1034768;
 const RING_WIDTH_ESTIMATE_MM_BY_NAME = {
   "under 2mm": 1,
+  "under 2 mm": 1,
+  "2 mm": 1,
   "2-3mm": 2.5,
+  "3 mm": 2.5,
   "3-5mm": 4,
   "6-8mm": 7,
   "under 3mm": 2,
@@ -182,6 +185,7 @@ const RING_WIDTH_ESTIMATE_MM_BY_NAME = {
 };
 const RING_STOCK_THICKNESS_MM = 1.2;
 const RING_GOLD_PER_SIZE_MM = 2.4;
+const LEGACY_RESHANK_FINAL_SIZE = 7.5;
 const LASER_WIRE_DIAMETER_MM = 0.25;
 const LASER_WIRE_LENGTH_PER_SOLDER_MM = 2;
 const LASER_WIRE_LENGTH_PER_REBUILD_MM = 6;
@@ -590,6 +594,12 @@ function goldKaratFromMaterialName(materialName) {
   return match ? Number(match[1]) : null;
 }
 
+function ringCircumferenceEstimateMm(finalSize) {
+  if (!Number.isFinite(finalSize) || finalSize <= 0) return null;
+  const diameterMm = 12.04 + 0.8128 * (finalSize - 1);
+  return Math.PI * diameterMm;
+}
+
 function estimateGoldMaterialCost(volumeMm3, karat) {
   const density = GOLD_ALLOY_DENSITY_G_PER_CM3[karat];
   if (!Number.isFinite(goldSpotPricePerGram) || !density) return null;
@@ -714,6 +724,9 @@ function taskPriceDescription(task, rates) {
   if (!rates) return "";
   if (task.characterFactor) return `${displayMoney(rates.setup)} setup fee + ${displayMoney(rates.unit)} per character`;
   if (task.priceTable && rates.additional === null) return displayMoney(rates.unit);
+  if (task.finalSizeBased && rates.additional !== null) {
+    return `${displayMoney(rates.unit)} up to size 9; ${displayMoney(rates.additional)} for each additional size`;
+  }
   if (rates.additional !== null) {
     const unit = task.quantityLabel?.toLowerCase().replace(/s$/, "");
     return unit
@@ -844,6 +857,8 @@ function updateItemType() {
     const rates = taskRates(type, task);
     const quantity = task.characterFactor
         ? `<span class="quantity-control"><input type="number" min="1" max="200" step="1" value="1" name="quantity-${escapeHtml(task.id)}" aria-label="${escapeHtml(task.name)} character count" disabled><span>characters</span></span>`
+      : task.finalSizeBased
+        ? `<span class="quantity-control"><input type="number" min="1" max="30" step="0.5" value="9" name="quantity-${escapeHtml(task.id)}" aria-label="Final ring size" disabled><span>final size</span></span>`
       : task.quantityLabel
         ? `<span class="quantity-control"><input type="number" min="1" max="99" step="1" value="1" name="quantity-${escapeHtml(task.id)}" aria-label="${escapeHtml(task.quantityLabel)} quantity" disabled><span>${escapeHtml(task.quantityLabel.toLowerCase())}</span></span>`
       : "";
@@ -906,18 +921,18 @@ function updateConditionalTaskVisibility() {
   if (type === "ring") {
     const selected = new Set([...elements.taskList.querySelectorAll(".task-input:checked")].map((input) => input.value));
     const resizingSelected = selected.has("resize-up") || selected.has("resize-down");
-    const shankSelected = selected.has("full-shank") || selected.has("quarter-shank");
+    const shankSelected = selected.has("full-shank") || selected.has("half-shank");
     const refinishSelected = selected.has("refinish") || selected.has("refinish-rhodium");
     const hiddenTasks = new Set();
     if (resizingSelected) {
       hiddenTasks.add(selected.has("resize-up") ? "resize-down" : "resize-up");
-      for (const id of ["full-shank", "quarter-shank", "quick-polish", "refinish", "refinish-rhodium"]) hiddenTasks.add(id);
+      for (const id of ["full-shank", "half-shank", "quick-polish", "refinish", "refinish-rhodium"]) hiddenTasks.add(id);
     } else if (shankSelected) {
       for (const id of ["resize-up", "resize-down", "quick-polish", "refinish", "refinish-rhodium"]) hiddenTasks.add(id);
-      if (selected.has("full-shank")) hiddenTasks.add("quarter-shank");
-      if (selected.has("quarter-shank")) hiddenTasks.add("full-shank");
+      if (selected.has("full-shank")) hiddenTasks.add("half-shank");
+      if (selected.has("half-shank")) hiddenTasks.add("full-shank");
     }
-    if (resizingSelected || selected.has("quarter-shank")) hiddenTasks.add("solder-break-only");
+    if (resizingSelected || selected.has("half-shank")) hiddenTasks.add("solder-break-only");
     if (selected.has("refinish")) hiddenTasks.add("refinish-rhodium");
     if (selected.has("refinish-rhodium")) hiddenTasks.add("refinish");
     if (refinishSelected) hiddenTasks.add("quick-polish");
@@ -1014,9 +1029,13 @@ function getSelection() {
     const hasQuantityInput = quantityInput && !quantityInput.closest(".quantity-control").hidden;
     const quantity = hasQuantityInput ? Number(quantityInput.value) : 1;
     const rates = taskRates(type, task);
-    const taskTotal = rates.additional !== null
-      ? rates.unit + Math.max(0, quantity - 1) * rates.additional
-      : rates.setup + rates.unit * quantity;
+    const taskTotal = task.finalSizeBased
+      ? rates.additional !== null
+        ? rates.unit + Math.max(0, quantity - 9) * rates.additional
+        : rates.unit
+      : rates.additional !== null
+        ? rates.unit + Math.max(0, quantity - 1) * rates.additional
+        : rates.setup + rates.unit * quantity;
     return [{
       ...task,
       quantity,
@@ -1074,8 +1093,10 @@ function render() {
 
 function renderBagCard(job, removable, dayKey = "") {
   const taskChips = (Array.isArray(job.tasks) ? job.tasks : Object.values(job.tasks || {})).map((task) => {
-    const quantity = task.sizeFactor || task.quantityLabel === "Sizes"
-      ? ` · ${task.quantity} sizes`
+    const quantity = task.quantityLabel === "Final size"
+      ? ` · size ${task.quantity}`
+      : task.sizeFactor || task.quantityLabel === "Sizes"
+        ? ` · ${task.quantity} sizes`
       : task.characterFactor
         ? ` · ${task.quantity} characters`
         : task.quantity > 1 ? ` × ${task.quantity}` : "";
@@ -1233,8 +1254,10 @@ function renderSummaryBagGroup(jobsInGroup, dayKey) {
     const itemNumber = Number(job.itemNumber);
     const itemLabel = Number.isInteger(itemNumber) && itemNumber >= 1 ? `Item ${itemNumber}` : "Job bag item";
     const taskChips = (Array.isArray(job.tasks) ? job.tasks : Object.values(job.tasks || {})).map((task) => {
-      const quantity = task.sizeFactor || task.quantityLabel === "Sizes"
-        ? ` · ${task.quantity} sizes`
+      const quantity = task.quantityLabel === "Final size"
+        ? ` · size ${task.quantity}`
+        : task.sizeFactor || task.quantityLabel === "Sizes"
+          ? ` · ${task.quantity} sizes`
         : task.characterFactor
           ? ` · ${task.quantity} characters`
           : task.quantity > 1 ? ` × ${task.quantity}` : "";
@@ -1472,7 +1495,9 @@ function renderLookupJob(date, jobId) {
       </dl>
       <h3 class="lookup-section-heading">Work</h3>
       ${tasks.length ? `<div class="lookup-tasks">${tasks.map((task) => {
-        const quantity = task.quantity > 1 || task.sizeFactor || task.quantityLabel === "Sizes" || task.characterFactor ? ` × ${task.quantity}${task.sizeFactor || task.quantityLabel === "Sizes" ? " sizes" : task.characterFactor ? " characters" : ""}` : "";
+        const quantity = task.quantityLabel === "Final size"
+          ? ` · size ${task.quantity}`
+          : task.quantity > 1 || task.sizeFactor || task.quantityLabel === "Sizes" || task.characterFactor ? ` × ${task.quantity}${task.sizeFactor || task.quantityLabel === "Sizes" ? " sizes" : task.characterFactor ? " characters" : ""}` : "";
         const amount = taskChargedAmount(task);
         return `<div class="lookup-task"><span>${escapeHtml(task.name)}${escapeHtml(quantity)}</span><strong>${displayMoney(amount)}</strong></div>`;
       }).join("")}</div>` : '<p class="lookup-message">No repair details saved.</p>'}
@@ -1708,13 +1733,18 @@ function overviewCraftStats(bags) {
         || (!task.id && /retip(?:ped|ping)?\s+prongs?/i.test(taskName));
       const isResizeUp = taskId === "resize-up" || (!task.id && /resizing up/i.test(taskName));
       const isResizeDown = taskId === "resize-down" || (!task.id && /resizing down/i.test(taskName));
+      const isFullShank = taskId === "full-shank"
+        || (!task.id && /^(?:full[- ]shank\b|full shank)/i.test(taskName))
+        || (taskId === "other" && /\bfull[- ]shank\b/i.test(taskName));
+      const isHalfShank = taskId === "half-shank"
+        || (!task.id && /\bhalf[- ]shank\b/i.test(taskName));
       if (taskId.includes("rhodium") || /rhodium/i.test(taskName)) rhodiumPlatings += quantity;
       if (type === "ring" && isResizeUp) {
         ringSizesChanged += quantity;
         if (goldKarat) {
           if (Number.isFinite(ringWidthMm)) {
             const lengthMm = quantity * RING_GOLD_PER_SIZE_MM;
-            addMaterialEstimate(ringGoldUse, `${goldKarat}:${ringWidthMm}`, {
+            addMaterialEstimate(ringGoldUse, `${goldKarat}:${ringWidthMm}:resize`, {
               amount: lengthMm,
               volumeMm3: lengthMm * ringWidthMm * RING_STOCK_THICKNESS_MM,
               karat: goldKarat,
@@ -1740,6 +1770,25 @@ function overviewCraftStats(bags) {
             volumeMm3: solderVolumeMm3,
             karat: goldKarat,
           });
+        }
+      }
+      if (type === "ring" && (isFullShank || isHalfShank) && goldKarat) {
+        if (Number.isFinite(ringWidthMm)) {
+          const legacyEstimate = task.quantityLabel !== "Final size";
+          const finalSize = legacyEstimate ? LEGACY_RESHANK_FINAL_SIZE : quantity;
+          const circumferenceMm = ringCircumferenceEstimateMm(finalSize);
+          if (Number.isFinite(circumferenceMm)) {
+            const lengthMm = circumferenceMm * (isFullShank ? 1 : 0.5);
+            addMaterialEstimate(ringGoldUse, `${goldKarat}:${ringWidthMm}:reshank:${isFullShank ? "full" : "half"}:${legacyEstimate ? "legacy" : "final"}`, {
+              amount: lengthMm,
+              volumeMm3: lengthMm * ringWidthMm * RING_STOCK_THICKNESS_MM,
+              karat: goldKarat,
+              widthName: ringWidthName,
+              widthMm: ringWidthMm,
+              legacyEstimate,
+              reshankEstimate: true,
+            });
+          }
         }
       }
       const usesLaserWire = ((type === "necklace" || type === "bracelet") && (isSolder || isRebuild))
@@ -1808,11 +1857,16 @@ function overviewMaterialRows(craftStats, numberFormat) {
   craftStats.ringGoldUse
     .sort((left, right) => left.karat - right.karat || left.widthMm - right.widthMm)
     .forEach((usage) => {
+      const reshankNote = usage.reshankEstimate
+        ? usage.legacyEstimate
+          ? `Estimated from size ${LEGACY_RESHANK_FINAL_SIZE} for legacy reshanks; ${usage.widthMm}mm wide × ${RING_STOCK_THICKNESS_MM}mm thick`
+          : `Estimated from the entered final ring size; ${usage.widthMm}mm wide × ${RING_STOCK_THICKNESS_MM}mm thick`
+        : `${RING_GOLD_PER_SIZE_MM}mm inserted per size-up; estimated stock section ${measurementFormat.format(usage.widthMm)}mm wide × ${RING_STOCK_THICKNESS_MM}mm thick`;
       addCostRow(
-        `Gold stock inserted · ${usage.karat}k · ${usage.widthName}`,
+        `${usage.reshankEstimate ? "Ring reshank stock" : "Gold stock inserted"} · ${usage.karat}k · ${usage.widthName}`,
         usage,
         `${measurementFormat.format(usage.amount)} mm long`,
-        `${RING_GOLD_PER_SIZE_MM}mm inserted per size-up; estimated stock section ${measurementFormat.format(usage.widthMm)}mm wide × ${RING_STOCK_THICKNESS_MM}mm thick`,
+        reshankNote,
       );
     });
   craftStats.laserWireUse
@@ -2546,8 +2600,10 @@ elements.form.addEventListener("submit", async (event) => {
   }
   if (selection.tasks.some((task) => task.characterFactor
       ? !Number.isInteger(task.quantity) || task.quantity < 1 || task.quantity > 200
+    : task.finalSizeBased
+      ? !Number.isFinite(task.quantity) || task.quantity < 1 || task.quantity > 30 || task.quantity * 2 % 1 !== 0
     : task.quantityLabel && (!Number.isInteger(task.quantity) || task.quantity < 1 || task.quantity > 99))) {
-    showError("Enter engraving as a whole number from 1 to 200 characters. Enter other quantities as whole numbers from 1 to 99.");
+    showError("Enter a final ring size from 1 to 30 in half-size increments. Enter engraving as a whole number from 1 to 200 characters.");
     return;
   }
   showError("");
