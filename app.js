@@ -59,18 +59,12 @@ const elements = {
   calendarPriceMode: document.querySelector("#calendar-price-mode"),
   overviewMonthLabel: document.querySelector("#overview-month-label"),
   overviewCaption: document.querySelector(".overview-caption"),
-  overviewHeroHeading: document.querySelector("#overview-hero-heading"),
-  overviewHero: document.querySelector(".overview-hero"),
-  overviewHeroMark: document.querySelector(".overview-hero-mark"),
   overviewPreviousMonth: document.querySelector("#overview-previous-month"),
   overviewNextMonth: document.querySelector("#overview-next-month"),
   overviewCurrentMonth: document.querySelector("#overview-current-month"),
   overviewLoading: document.querySelector("#overview-loading"),
   overviewError: document.querySelector("#overview-error"),
   overviewContent: document.querySelector("#overview-content"),
-  overviewJobCount: document.querySelector("#overview-job-count"),
-  overviewJobCountLabel: document.querySelector("#overview-job-count-label"),
-  overviewFinalTotal: document.querySelector("#overview-final-total"),
   overviewOriginalTotal: document.querySelector("#overview-original-total"),
   overviewFinalMetric: document.querySelector("#overview-final-metric"),
   overviewReductionTotal: document.querySelector("#overview-reduction-total"),
@@ -193,6 +187,7 @@ const LASER_WIRE_LENGTH_PER_PRONG_MM = 6;
 const RING_SOLDER_PIECE_LENGTH_MM = 1;
 const GOLD_ALLOY_DENSITY_G_PER_CM3 = { 10: 11.57, 14: 13.07, 18: 15.58 };
 const STAFF_NAMES = ["Laura", "Viktor", "Pedro"];
+const PRICE_AMENDMENT_REASONS = ["Free with purchase", "Andre special price", "Under Warranty", "Other"];
 
 function haptic(duration = 12) {
   if ("vibrate" in navigator) navigator.vibrate(duration);
@@ -1640,29 +1635,6 @@ function overviewMonthName(dateKey) {
   }).format(new Date(`${dateKey}T12:00:00Z`));
 }
 
-function overviewMonthGraphic(dateKey) {
-  const graphics = ["❄", "♡", "♧", "☂", "✿", "✦", "☼", "✺", "❧", "☾", "✧", "❆"];
-  return graphics[Number(dateKey.slice(5, 7)) - 1] || "✦";
-}
-
-function overviewMonthMessage(dateKey) {
-  const messages = [
-    "Quiet hands shape what comes.",
-    "Even small sparks warm the dark.",
-    "The patient bud knows when.",
-    "A little rain, a little resolve.",
-    "New light finds every edge.",
-    "Make good things, slowly.",
-    "Bright days, steady hands.",
-    "Gather what the summer gives.",
-    "Change, shaped by careful hands.",
-    "Let the old gold catch light.",
-    "What we mend, we keep.",
-    "The year's work becomes its story.",
-  ];
-  return messages[Number(dateKey.slice(5, 7)) - 1] || "A month of work, finished.";
-}
-
 function overviewCraftStats(bags) {
   const workTypes = { necklace: 0, bracelet: 0, ring: 0, watch: 0, earring: 0, other: 0 };
   const taskCounts = new Map();
@@ -1932,7 +1904,8 @@ function overviewAmendmentsByReason(bags) {
     const amendment = job.priceAmendment;
     const amendedPrice = Number(amendment?.price);
     if (amendment?.price === undefined || !Number.isFinite(amendedPrice) || amendedPrice < 0) continue;
-    const reason = priceAmendmentReason(job) || "Unspecified";
+    const recordedReason = String(amendment.reason || "").trim();
+    const reason = PRICE_AMENDMENT_REASONS.includes(recordedReason) ? recordedReason : "Other";
     const entry = amendments.get(reason) || { name: reason, count: 0, netReduction: 0 };
     entry.count += 1;
     entry.netReduction += (Number(job.total) || 0) - amendedPrice;
@@ -2030,8 +2003,6 @@ async function loadOverview() {
   const previousYearMonthDates = calendarMonthDates(previousYearMonthDate);
   const rangeStart = [monthDates[0], previousMonthDates[0], previousYearMonthDates[0]].sort()[0];
   elements.overviewMonthLabel.textContent = overviewMonthName(overviewMonthDate);
-  elements.overviewHero.dataset.month = String(Number(overviewMonthDate.slice(5, 7)));
-  elements.overviewHeroMark.textContent = overviewMonthGraphic(overviewMonthDate);
   elements.overviewLoading.hidden = false;
   elements.overviewError.hidden = true;
   elements.overviewContent.hidden = true;
@@ -2057,12 +2028,8 @@ async function loadOverview() {
     const numberFormat = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
 
     elements.overviewCaption.textContent = bags.length
-      ? "A look back at the work completed this month."
-      : "No job bags were recorded this month.";
-    elements.overviewHeroHeading.textContent = overviewMonthMessage(overviewMonthDate);
-    elements.overviewJobCount.textContent = new Intl.NumberFormat().format(bags.length);
-    elements.overviewJobCountLabel.textContent = bags.length === 1 ? "job bag completed" : "job bags completed";
-    elements.overviewFinalTotal.textContent = displayMoney(finalTotal);
+      ? `${new Intl.NumberFormat().format(bags.length)} ${bags.length === 1 ? "job bag" : "job bags"} recorded`
+      : "No job bags recorded";
     elements.overviewOriginalTotal.textContent = displayMoney(originalTotal);
     elements.overviewFinalMetric.textContent = displayMoney(finalTotal);
     elements.overviewReductionTotal.textContent = displayMoney(priceReduction);
@@ -2470,7 +2437,7 @@ async function savePriceAmendment(event) {
   const reason = elements.amendmentReason.value;
   const otherReason = elements.amendmentOtherReason.value.trim();
   const price = elements.amendmentPrice.valueAsNumber;
-  if (!["Free with purchase", "Andre special price", "Under Warranty", "Other"].includes(reason)
+  if (!PRICE_AMENDMENT_REASONS.includes(reason)
     || (reason === "Other" && !otherReason)
     || !Number.isFinite(price)
     || price < 0

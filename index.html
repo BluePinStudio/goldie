@@ -371,20 +371,6 @@
           <p class="loading-message" id="overview-loading" hidden>Loading monthly overview…</p>
           <p class="summary-error" id="overview-error" role="alert" hidden></p>
           <div class="overview-content" id="overview-content" hidden>
-            <section class="overview-hero" aria-labelledby="overview-hero-heading">
-              <div>
-                <p class="overview-kicker">YOUR MONTH IN REVIEW</p>
-                <h2 id="overview-hero-heading">A month of work, finished.</h2>
-                <p class="overview-story-line">
-                  <strong id="overview-job-count">0</strong>
-                  <span id="overview-job-count-label">job bags completed</span>
-                  <span class="overview-story-divider">·</span>
-                  <strong id="overview-final-total">$0.00</strong>
-                  <span>at final prices</span>
-                </p>
-              </div>
-              <div class="overview-hero-mark" aria-hidden="true">✦</div>
-            </section>
             <section class="overview-metrics" aria-label="Monthly job and price totals">
               <article class="overview-metric overview-metric-original">
                 <span class="overview-metric-label">TOTAL WORK VALUE</span>
@@ -404,41 +390,28 @@
             </section>
             <section class="overview-comparisons" aria-labelledby="overview-comparisons-heading">
               <div class="overview-comparisons-heading">
-                <div>
-                  <p class="eyebrow">MONTHLY TRENDS</p>
-                  <h2 id="overview-comparisons-heading">Compared with</h2>
-                </div>
-                <p>Changes in job count and final total.</p>
+                <h2 id="overview-comparisons-heading">Compare periods</h2>
+                <p>Job bags and final totals vs prior periods.</p>
               </div>
               <div class="overview-comparison-grid" id="overview-comparisons"></div>
             </section>
             <section class="overview-stats-section" aria-labelledby="overview-stats-heading">
               <div class="overview-stats-heading">
-                <div>
-                  <p class="eyebrow">THE CRAFT LOG</p>
-                  <h2 id="overview-stats-heading">Your bench stats</h2>
-                </div>
-                <p>A record of the work completed and estimated materials used.</p>
+                <h2 id="overview-stats-heading">Bench activity</h2>
+                <p>Work completed and material estimates.</p>
               </div>
               <div class="overview-stat-grid">
                 <article class="overview-stat-panel">
                   <div class="overview-stat-panel-heading">
                     <span class="overview-stat-icon" aria-hidden="true">⚒</span>
-                    <div><p class="overview-stat-kicker">QUEST TYPES</p><h3>Work orders</h3></div>
+                    <h3>Work by category</h3>
                   </div>
                   <dl class="overview-stat-list" id="overview-work-types"></dl>
                 </article>
                 <article class="overview-stat-panel">
                   <div class="overview-stat-panel-heading">
                     <span class="overview-stat-icon" aria-hidden="true">◈</span>
-                    <div><p class="overview-stat-kicker">FIELD ESTIMATES</p><h3>Material estimates</h3></div>
-                  </div>
-                  <dl class="overview-stat-list" id="overview-resources"></dl>
-                </article>
-                <article class="overview-stat-panel">
-                  <div class="overview-stat-panel-heading">
-                    <span class="overview-stat-icon" aria-hidden="true">✦</span>
-                    <div><p class="overview-stat-kicker">SKILLS PRACTICED</p><h3>Top crafts</h3></div>
+                    <h3>Top crafts</h3>
                   </div>
                   <div class="overview-rank-group">
                     <p class="overview-rank-group-label">By dollars</p>
@@ -452,16 +425,23 @@
                 <article class="overview-stat-panel">
                   <div class="overview-stat-panel-heading">
                     <span class="overview-stat-icon" aria-hidden="true">⬡</span>
-                    <div><p class="overview-stat-kicker">MATERIALS</p><h3>Items worked on</h3></div>
+                    <h3>Materials</h3>
                   </div>
-                  <ol class="overview-rank-list" id="overview-materials"></ol>
+                  <div class="overview-material-group">
+                    <h4>Items worked on</h4>
+                    <ol class="overview-rank-list" id="overview-materials"></ol>
+                  </div>
+                  <div class="overview-material-group">
+                    <h4>Estimated use and cost</h4>
+                    <dl class="overview-stat-list" id="overview-resources"></dl>
+                  </div>
                 </article>
                 <article class="overview-stat-panel">
                   <div class="overview-stat-panel-heading">
                     <span class="overview-stat-icon" aria-hidden="true">$</span>
-                    <div><p class="overview-stat-kicker">PRICE AMENDMENTS</p><h3>By reason</h3></div>
+                    <h3>Price amendments</h3>
                   </div>
-                  <p class="overview-amendment-note">Net reduction; negative values mean a price increase.</p>
+                  <p class="overview-amendment-note">Net reduction; negative amounts are price increases.</p>
                   <ul class="overview-amendment-list" id="overview-amendments"></ul>
                 </article>
               </div>
