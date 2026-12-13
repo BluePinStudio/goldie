@@ -1906,13 +1906,13 @@ function overviewAmendmentsByReason(bags) {
     if (amendment?.price === undefined || !Number.isFinite(amendedPrice) || amendedPrice < 0) continue;
     const recordedReason = String(amendment.reason || "").trim();
     const reason = PRICE_AMENDMENT_REASONS.includes(recordedReason) ? recordedReason : "Other";
-    const entry = amendments.get(reason) || { name: reason, count: 0, netReduction: 0 };
+    const entry = amendments.get(reason) || { name: reason, count: 0, netChange: 0 };
     entry.count += 1;
-    entry.netReduction += (Number(job.total) || 0) - amendedPrice;
+    entry.netChange += amendedPrice - (Number(job.total) || 0);
     amendments.set(reason, entry);
   }
   return Array.from(amendments.values())
-    .sort((left, right) => right.count - left.count || right.netReduction - left.netReduction || left.name.localeCompare(right.name));
+    .sort((left, right) => right.count - left.count || right.netChange - left.netChange || left.name.localeCompare(right.name));
 }
 
 function renderOverviewAmendments(container, entries) {
@@ -1924,7 +1924,7 @@ function renderOverviewAmendments(container, entries) {
     <li class="overview-amendment-row">
       <span class="overview-amendment-reason" title="${escapeHtml(entry.name)}">${escapeHtml(entry.name)}</span>
       <span class="overview-amendment-impact">
-        <strong>${displayMoney(entry.netReduction)}</strong>
+        <strong>${displayMoney(entry.netChange)}</strong>
         <small>${entry.count} ${entry.count === 1 ? "bag" : "bags"}</small>
       </span>
     </li>
