@@ -73,8 +73,6 @@ const elements = {
   overviewFinalTotal: document.querySelector("#overview-final-total"),
   overviewOriginalTotal: document.querySelector("#overview-original-total"),
   overviewFinalMetric: document.querySelector("#overview-final-metric"),
-  overviewAmendedTotal: document.querySelector("#overview-amended-total"),
-  overviewAmendedCount: document.querySelector("#overview-amended-count"),
   overviewReductionTotal: document.querySelector("#overview-reduction-total"),
   overviewWorkTypes: document.querySelector("#overview-work-types"),
   overviewResources: document.querySelector("#overview-resources"),
@@ -1970,17 +1968,9 @@ async function loadOverview() {
     if (request !== overviewRequest) return;
     const days = snapshot.val() || {};
     const bags = monthDates.flatMap((date) => dayBagsFromValue(days[date]?.bags));
-    const amendedBags = bags.filter((job) => {
-      const amendedPrice = Number(job.priceAmendment?.price);
-      return job.priceAmendment?.price !== undefined && Number.isFinite(amendedPrice) && amendedPrice >= 0;
-    });
     const originalTotal = bags.reduce((sum, job) => sum + (Number(job.total) || 0), 0);
     const finalTotal = bags.reduce((sum, job) => sum + finalJobPrice(job), 0);
-    const amendedTotal = amendedBags.reduce((sum, job) => sum + Number(job.priceAmendment.price), 0);
-    const netReduction = amendedBags.reduce(
-      (sum, job) => sum + (Number(job.total) || 0) - Number(job.priceAmendment.price),
-      0,
-    );
+    const priceReduction = originalTotal - finalTotal;
     const craftStats = overviewCraftStats(bags);
     const numberFormat = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
 
@@ -1993,9 +1983,7 @@ async function loadOverview() {
     elements.overviewFinalTotal.textContent = displayMoney(finalTotal);
     elements.overviewOriginalTotal.textContent = displayMoney(originalTotal);
     elements.overviewFinalMetric.textContent = displayMoney(finalTotal);
-    elements.overviewAmendedTotal.textContent = displayMoney(amendedTotal);
-    elements.overviewAmendedCount.textContent = `${amendedBags.length} ${amendedBags.length === 1 ? "job bag amended" : "job bags amended"}`;
-    elements.overviewReductionTotal.textContent = displayMoney(netReduction);
+    elements.overviewReductionTotal.textContent = displayMoney(priceReduction);
     renderOverviewStatRows(elements.overviewWorkTypes, [
       { label: "Necklaces repaired", value: numberFormat.format(craftStats.workTypes.necklace) },
       { label: "Rings resized", value: numberFormat.format(craftStats.ringsResized) },

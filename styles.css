@@ -124,7 +124,7 @@ h1 { margin-bottom: 0; font: 600 28px/1.2 var(--serif); letter-spacing: -.6px; }
 .overview-story-line strong { color: #fff; font-size: 17px; font-weight: 650; }
 .overview-story-divider { margin: 0 3px; color: #cbd0bd; }
 .overview-hero-mark { position: relative; z-index: 1; display: grid; width: 102px; height: 102px; flex: 0 0 102px; place-items: center; color: var(--hero-accent); background: #ffffff14; border: 1px solid #ffffff35; border-radius: 50%; font-size: 43px; box-shadow: 0 0 0 12px #ffffff0b; }
-.overview-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.overview-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .overview-metric { display: flex; min-height: 145px; flex-direction: column; align-items: flex-start; padding: 19px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 11px; }
 .overview-metric-label { margin-bottom: 15px; color: #888a7f; font-size: 9px; font-weight: 700; letter-spacing: 1px; }
 .overview-metric strong { margin-bottom: 8px; color: #383b30; font: 600 25px/1.1 var(--serif); letter-spacing: -.4px; }
