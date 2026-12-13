@@ -132,6 +132,21 @@ h1 { margin-bottom: 0; font: 600 28px/1.2 var(--serif); letter-spacing: -.6px; }
 .overview-metric-final { color: #fff; background: var(--olive); border-color: var(--olive); }
 .overview-metric-final .overview-metric-label, .overview-metric-final .overview-metric-note { color: #d3d8c8; }
 .overview-metric-final strong { color: #fff; }
+.overview-comparisons { display: grid; gap: 12px; margin: 4px 0 2px; }
+.overview-comparisons-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+.overview-comparisons-heading .eyebrow { margin-bottom: 5px; color: var(--olive); }
+.overview-comparisons-heading h2 { margin: 0; font: 600 20px/1.2 var(--serif); }
+.overview-comparisons-heading > p { margin: 0 0 2px; color: #85877c; font-size: 11px; }
+.overview-comparison-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.overview-comparison-card { min-width: 0; padding: 16px 18px; background: var(--paper); border: 1px solid var(--line); border-radius: 11px; }
+.overview-comparison-card h3 { margin: 0 0 8px; color: #383b30; font-size: 12px; font-weight: 650; }
+.overview-comparison-card dl { display: grid; gap: 0; margin: 0; }
+.overview-comparison-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid #f1efe9; }
+.overview-comparison-row dt { color: #6f7167; font-size: 10px; }
+.overview-comparison-row dd { display: grid; justify-items: end; gap: 2px; margin: 0; text-align: right; }
+.overview-comparison-row dd strong { color: #383b30; font-size: 12px; }
+.overview-comparison-row dd span { color: #888a7f; font-size: 9px; }
+.overview-comparison-empty { margin: 0; padding: 8px 0 2px; color: #888a7f; font-size: 10px; }
 .overview-stats-section { display: grid; gap: 14px; margin-top: 8px; }
 .overview-stats-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
 .overview-stats-heading .eyebrow { margin-bottom: 5px; color: var(--olive); }
@@ -148,6 +163,13 @@ h1 { margin-bottom: 0; font: 600 28px/1.2 var(--serif); letter-spacing: -.6px; }
 .overview-stat-row:last-child { padding-bottom: 0; border-bottom: 0; }
 .overview-stat-row dt { color: #6f7167; font-size: 11px; line-height: 1.4; }
 .overview-stat-row dd { position: relative; margin: 0; color: #383b30; font-size: 12px; font-weight: 650; text-align: right; white-space: nowrap; }
+.overview-amendment-note { margin: -4px 0 8px; color: #888a7f; font-size: 10px; line-height: 1.4; }
+.overview-amendment-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.overview-amendment-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #f1efe9; }
+.overview-amendment-row:last-child { padding-bottom: 0; border-bottom: 0; }
+.overview-amendment-reason { min-width: 0; color: #6f7167; font-size: 11px; line-height: 1.4; overflow-wrap: anywhere; }
+.overview-amendment-impact { display: grid; flex: 0 0 auto; justify-items: end; gap: 2px; color: #383b30; font-size: 11px; }
+.overview-amendment-impact small { color: #888a7f; font-size: 9px; font-weight: 400; }
 .overview-help { position: relative; display: inline-block; margin-left: 4px; vertical-align: middle; white-space: normal; }
 .overview-help summary { display: grid; width: 15px; height: 15px; place-items: center; padding: 0; color: #77796e; background: #f7f6f1; border: 1px solid #dfe2d7; border-radius: 50%; font-size: 10px; font-weight: 700; line-height: 1; cursor: pointer; list-style: none; }
 .overview-help summary::-webkit-details-marker { display: none; }
@@ -420,6 +442,8 @@ h2 { font: 600 21px/1.25 var(--serif); margin-bottom: 0; letter-spacing: -.2px; 
   .summary-page-heading h1 { flex-basis: 100%; margin-bottom: 4px; }
   .overview-heading { align-items: flex-start; flex-direction: column; gap: 15px; margin-bottom: 18px; }
   .overview-month-nav { width: 100%; justify-content: flex-end; }
+  .overview-comparisons-heading { align-items: flex-start; flex-direction: column; gap: 7px; }
+  .overview-comparison-grid { grid-template-columns: 1fr; }
   .overview-stats-heading { align-items: flex-start; flex-direction: column; gap: 7px; }
   .overview-stat-grid { grid-template-columns: 1fr; }
   .overview-stat-panel { padding: 16px; }

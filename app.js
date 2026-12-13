@@ -74,11 +74,13 @@ const elements = {
   overviewOriginalTotal: document.querySelector("#overview-original-total"),
   overviewFinalMetric: document.querySelector("#overview-final-metric"),
   overviewReductionTotal: document.querySelector("#overview-reduction-total"),
+  overviewComparisons: document.querySelector("#overview-comparisons"),
   overviewWorkTypes: document.querySelector("#overview-work-types"),
   overviewResources: document.querySelector("#overview-resources"),
   overviewTopCrafts: document.querySelector("#overview-top-crafts"),
   overviewTopCraftsByDollars: document.querySelector("#overview-top-crafts-dollars"),
   overviewMaterials: document.querySelector("#overview-materials"),
+  overviewAmendments: document.querySelector("#overview-amendments"),
   calendarMonthLabel: document.querySelector("#calendar-month-label"),
   calendarGrid: document.querySelector("#calendar-grid"),
   previousMonth: document.querySelector("#previous-month"),
@@ -1924,6 +1926,78 @@ function renderOverviewStatRows(container, rows) {
   `).join("");
 }
 
+function overviewAmendmentsByReason(bags) {
+  const amendments = new Map();
+  for (const job of bags) {
+    const amendment = job.priceAmendment;
+    const amendedPrice = Number(amendment?.price);
+    if (amendment?.price === undefined || !Number.isFinite(amendedPrice) || amendedPrice < 0) continue;
+    const reason = priceAmendmentReason(job) || "Unspecified";
+    const entry = amendments.get(reason) || { name: reason, count: 0, netReduction: 0 };
+    entry.count += 1;
+    entry.netReduction += (Number(job.total) || 0) - amendedPrice;
+    amendments.set(reason, entry);
+  }
+  return Array.from(amendments.values())
+    .sort((left, right) => right.count - left.count || right.netReduction - left.netReduction || left.name.localeCompare(right.name));
+}
+
+function renderOverviewAmendments(container, entries) {
+  if (!entries.length) {
+    container.innerHTML = '<li class="overview-stat-empty">No price amendments this month.</li>';
+    return;
+  }
+  container.innerHTML = entries.map((entry) => `
+    <li class="overview-amendment-row">
+      <span class="overview-amendment-reason" title="${escapeHtml(entry.name)}">${escapeHtml(entry.name)}</span>
+      <span class="overview-amendment-impact">
+        <strong>${displayMoney(entry.netReduction)}</strong>
+        <small>${entry.count} ${entry.count === 1 ? "bag" : "bags"}</small>
+      </span>
+    </li>
+  `).join("");
+}
+
+function overviewTrendChange(current, previous, formatValue, numberFormat) {
+  const difference = current - previous;
+  const sign = difference > 0 ? "+" : difference < 0 ? "−" : "";
+  const percentage = previous === 0
+    ? ""
+    : ` (${sign}${numberFormat.format(Math.abs(difference / previous * 100))}%)`;
+  return `${sign}${formatValue(Math.abs(difference))}${percentage}`;
+}
+
+function renderOverviewComparisons(container, currentBags, comparisons, numberFormat) {
+  const currentFinalTotal = currentBags.reduce((sum, job) => sum + finalJobPrice(job), 0);
+  const currentCount = currentBags.length;
+  container.innerHTML = comparisons.map(({ date, bags }) => {
+    if (bags.length === 0) {
+      return `
+        <article class="overview-comparison-card">
+          <h3>${escapeHtml(overviewMonthName(date))}</h3>
+          <p class="overview-comparison-empty">No recorded job bags to compare.</p>
+        </article>
+      `;
+    }
+    const previousFinalTotal = bags.reduce((sum, job) => sum + finalJobPrice(job), 0);
+    return `
+      <article class="overview-comparison-card">
+        <h3>${escapeHtml(overviewMonthName(date))}</h3>
+        <dl>
+          <div class="overview-comparison-row">
+            <dt>Job bags</dt>
+            <dd><strong>${numberFormat.format(currentCount)}</strong><span>${overviewTrendChange(currentCount, bags.length, (value) => numberFormat.format(value), numberFormat)} vs ${numberFormat.format(bags.length)}</span></dd>
+          </div>
+          <div class="overview-comparison-row">
+            <dt>Final total</dt>
+            <dd><strong>${displayMoney(currentFinalTotal)}</strong><span>${overviewTrendChange(currentFinalTotal, previousFinalTotal, displayMoney, numberFormat)} vs ${displayMoney(previousFinalTotal)}</span></dd>
+          </div>
+        </dl>
+      </article>
+    `;
+  }).join("");
+}
+
 function renderOverviewRankList(container, entries, getValue, formatValue, valueDescription) {
   if (!entries.length) {
     container.innerHTML = '<li class="overview-stat-empty">No entries recorded this month.</li>';
@@ -1950,6 +2024,11 @@ async function loadOverview() {
   if (!database || !currentUser || !overviewMonthDate) return;
   const request = ++overviewRequest;
   const monthDates = calendarMonthDates(overviewMonthDate);
+  const previousMonthDate = shiftMonthDateKey(overviewMonthDate, -1);
+  const previousYearMonthDate = shiftMonthDateKey(overviewMonthDate, -12);
+  const previousMonthDates = calendarMonthDates(previousMonthDate);
+  const previousYearMonthDates = calendarMonthDates(previousYearMonthDate);
+  const rangeStart = [monthDates[0], previousMonthDates[0], previousYearMonthDates[0]].sort()[0];
   elements.overviewMonthLabel.textContent = overviewMonthName(overviewMonthDate);
   elements.overviewHero.dataset.month = String(Number(overviewMonthDate.slice(5, 7)));
   elements.overviewHeroMark.textContent = overviewMonthGraphic(overviewMonthDate);
@@ -1961,16 +2040,19 @@ async function loadOverview() {
     const dateRangeQuery = firebaseModules.query(
       firebaseModules.ref(database, "days"),
       firebaseModules.orderByKey(),
-      firebaseModules.startAt(monthDates[0]),
+      firebaseModules.startAt(rangeStart),
       firebaseModules.endAt(monthDates[monthDates.length - 1]),
     );
     const snapshot = await firebaseModules.get(dateRangeQuery);
     if (request !== overviewRequest) return;
     const days = snapshot.val() || {};
     const bags = monthDates.flatMap((date) => dayBagsFromValue(days[date]?.bags));
+    const previousMonthBags = previousMonthDates.flatMap((date) => dayBagsFromValue(days[date]?.bags));
+    const previousYearMonthBags = previousYearMonthDates.flatMap((date) => dayBagsFromValue(days[date]?.bags));
     const originalTotal = bags.reduce((sum, job) => sum + (Number(job.total) || 0), 0);
     const finalTotal = bags.reduce((sum, job) => sum + finalJobPrice(job), 0);
     const priceReduction = originalTotal - finalTotal;
+    const amendmentsByReason = overviewAmendmentsByReason(bags);
     const craftStats = overviewCraftStats(bags);
     const numberFormat = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
 
@@ -1984,6 +2066,11 @@ async function loadOverview() {
     elements.overviewOriginalTotal.textContent = displayMoney(originalTotal);
     elements.overviewFinalMetric.textContent = displayMoney(finalTotal);
     elements.overviewReductionTotal.textContent = displayMoney(priceReduction);
+    renderOverviewAmendments(elements.overviewAmendments, amendmentsByReason);
+    renderOverviewComparisons(elements.overviewComparisons, bags, [
+      { date: previousMonthDate, bags: previousMonthBags },
+      { date: previousYearMonthDate, bags: previousYearMonthBags },
+    ], new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 }));
     renderOverviewStatRows(elements.overviewWorkTypes, [
       { label: "Necklaces repaired", value: numberFormat.format(craftStats.workTypes.necklace) },
       { label: "Rings resized", value: numberFormat.format(craftStats.ringsResized) },
